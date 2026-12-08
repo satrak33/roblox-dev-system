@@ -27,7 +27,7 @@
 - [📜┃License](#license)
 
 <a id="project"></a>
-## `🎮` Project [↑](#top)
+## `🎮` Project [🔼](#top)
 
 This is my personal starting point for Roblox development: a reusable repository template that brings game design, implementation, review, and project memory together. It is designed to work both with Codex and through BB, while keeping the actual game code and decisions in the repository.
 
@@ -36,7 +36,7 @@ This is my personal starting point for Roblox development: a reusable repository
 **Included:** Studio Script Sync, Rokit, Wally, Selene, StyLua, Lune, Luau Language Server, CI, project skills, and an optional Studio MCP connection. The `src/` directory starts empty so I can choose my own game structure.
 
 <a id="requirements"></a>
-## `🧰` Requirements [↑](#top)
+## `🧰` Requirements [🔼](#top)
 
 - [Git](https://git-scm.com/) for version control and worktrees.
 - [Roblox Studio](https://create.roblox.com/) for editing and testing the game.
@@ -45,7 +45,7 @@ This is my personal starting point for Roblox development: a reusable repository
 - Codex or BB for the agent workflow. The EGM plugins and [Studio MCP](https://create.roblox.com/docs/studio/mcp) are optional.
 
 <a id="installation"></a>
-## `🔮` Installation [↑](#top)
+## `🔮` Installation [🔼](#top)
 
 ### `📦┃Project Setup`
 
@@ -62,7 +62,7 @@ lune run check
 Change the package name in `wally.toml` for your game. Keep `wally.lock` in Git; `Packages/` and the downloaded type definitions are generated locally. Run setup again after changing dependencies. Setup creates an empty `src/` if needed, because Git does not preserve empty folders.
 
 <a id="studio-sync"></a>
-## `🔄` Studio Sync [↑](#top)
+## `🔄` Studio Sync [🔼](#top)
 
 ### `🛠️┃Connect the Project`
 
@@ -74,7 +74,7 @@ Change the package name in `wally.toml` for your game. Keep `wally.lock` in Git;
 Script Sync covers scripts and folders, not models, parts, attributes, or tags. Save and manage the place separately. Wally packages in `Packages/` are not automatically installed into Studio; arrange and test their Studio integration before using them in game code. See the [Studio Script Sync documentation](https://create.roblox.com/docs/scripting/sync) for details.
 
 <a id="place-snapshots"></a>
-## `📦` Place Snapshots [↑](#top)
+## `📦` Place Snapshots [🔼](#top)
 
 The installed Lune tool can copy a saved local place into the Git-ignored `builds/` folder. To let an agent save a place before making a snapshot, optionally connect the built-in [Studio MCP server](https://create.roblox.com/docs/studio/mcp): enable it in Studio Assistant's MCP settings and connect your agent host using the official instructions. No additional build tool is needed.
 
@@ -89,7 +89,7 @@ The installed Lune tool can copy a saved local place into the Git-ignored `build
 The output is `builds/my-place-001.rbxl`; the command creates the folder if needed and refuses to replace an existing snapshot. Use `.rbxlx` for both names when the source is `.rbxlx`. This is a byte-for-byte copy of an existing saved file, not a game compiled from `src/`: it cannot include unsaved Studio changes. A place opened from Roblox is saved back to Roblox by `save_place`, not exported to a local file. The command does not publish the game or validate the snapshot in Studio.
 
 <a id="agent-workflow"></a>
-## `🐘` Agent Workflow [↑](#top)
+## `🐘` Agent Workflow [🔼](#top)
 
 ### `💬┃Elephants & Goldfish`
 
@@ -114,7 +114,7 @@ codex plugin add egm@egm
 Start a new session after installation and verify the plugin’s capabilities and isolation requirements before using it. The repository itself does not install EGM.
 
 <a id="bb-setup"></a>
-## `🫧` BB Setup [↑](#top)
+## `🫧` BB Setup [🔼](#top)
 
 1. Add this repository as a local project in BB and open a new chat with a suitable provider, such as Codex. BB reads `.bb/AGENTS.md`; the main project rules are in the root `AGENTS.md`.
 2. Install [Elephant Goldfish for BB](https://github.com/Jehu/bb-elephant-goldfish) from BB Community in plugin settings, or run:
@@ -129,7 +129,7 @@ Start a new session after installation and verify the plugin’s capabilities an
 The BB plugin is a community adaptation, separate from Google’s official Codex plugin. BB project skills are in `.bb/skills/`; keep them identical to `.agents/skills/` when editing them. Codex-specific roles are available only where the selected provider supports them.
 
 <a id="checks"></a>
-## `✅` Checks [↑](#top)
+## `✅` Checks [🔼](#top)
 
 ```sh
 lune run check
@@ -140,7 +140,7 @@ This runs StyLua, Selene on `src`, Luau type analysis on `src/shared` and `src/c
 Lune tests do not exercise the Roblox engine, Script Sync, RemoteEvents, or multiplayer. Only `src/shared` and `src/client` are included in command-line type analysis; for other folder names, adjust `lune/check.luau`. Use Studio’s Script Analysis for server code and test gameplay in Studio. Automated architecture enforcement is not included yet.
 
 <a id="structure"></a>
-## `💽` Structure [↑](#top)
+## `💽` Structure [🔼](#top)
 
 ```text
 src/               Empty starting point for synced scripts
@@ -157,6 +157,6 @@ docs/              Game design, architecture, decisions, and feature briefs
 This template starts locally. If I choose to publish it later, I can create a GitHub repository, push the files, and enable **Template repository** to make **Use this template** available.
 
 <a id="license"></a>
-## `📜` License [↑](#top)
+## `📜` License [🔼](#top)
 
 This project is available under the [MIT License](LICENSE).
