@@ -1,7 +1,6 @@
 Packages/
 ServerPackages/
 build/
-sourcemap.json
 globalTypes.d.luau
 *.rbxl.lock
 .DS_Store

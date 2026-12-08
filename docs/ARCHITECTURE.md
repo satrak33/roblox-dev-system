@@ -1,5 +1,5 @@
 # Architecture
 
-Rojo maps src/shared to ReplicatedStorage/Shared, src/server to ServerScriptService/Server, and src/client to StarterPlayerScripts/Client. Wally Packages are shared in ReplicatedStorage. Server-only dependencies must be mapped separately.
+The src directory starts empty. Choose the folder structure and connect it through Studio Script Sync as described in README. Wally packages are not automatically imported into Studio: choose and verify a package installation workflow before using them there.
 
-Score is a pure demonstration rule: a collectible adds 1–5 points to a non-negative integer score. It is shared between Studio and Lune tests; it does not implement collectibles, persistence or networking. Server-authoritative actions and remote validation are required when networking is added. Studio assets not managed by Rojo require an explicit source-of-truth decision.
+Server-authoritative actions and remote validation are required when networking is added. Studio Script Sync covers scripts and folders only; models and other place data need separate storage and versioning.

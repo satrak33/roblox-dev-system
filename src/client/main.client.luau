@@ -1,3 +1,0 @@
---!strict
-
-print("Client ready")

@@ -1,31 +1,145 @@
-# Roblox Agent Template
+<p align="center" id="top">
+  🎮 &nbsp; 🐘 &nbsp; 🐟
+</p>
 
-Локальная основа Roblox-проекта с Rojo, закреплёнными инструментами Rokit, Wally, проверками и инструкциями для Codex/EGM. Пример Score проверяет правило начисления очков за предмет и загрузку общего кода; сами предметы, интерфейс и сохранение ещё не реализованы.
+<h1 align="center">Roblox Development System</h1>
 
-## Быстрый старт
+<p align="center">
+  My personal foundation for building Roblox games with thoughtful design,<br>
+  focused AI agents, and a workflow that keeps the project in sync.
+</p>
 
-1. Установите Git, [Rokit](https://github.com/rojo-rbx/rokit#installation) и Roblox Studio. Откройте терминал в корне репозитория.
-2. Выполните `rokit install`, затем `lune run setup`. Первая команда устанавливает инструменты из rokit.toml; вторая устанавливает Wally-пакеты и загружает Roblox type definitions для закреплённой версии luau-lsp. Нужен интернет.
-3. Запустите `lune run check`. Команда проверяет формат, Selene, типы исходного кода через luau-lsp с Rojo sourcemap, Lune-тест и сборку Rojo в build/game.rbxlx. Если любая стадия не прошла, команда завершается с ошибкой.
-4. Для Studio установите соответствующий [плагин Rojo](https://rojo.space/docs/v7/getting-started/installation/), запустите `rojo serve`, откройте собранный файл и подключите плагин. Проверьте Output и Play.
+<p align="center">
+  <strong>Roblox Studio</strong> · <strong>Luau</strong> · <strong>Codex</strong> · <strong>BB</strong>
+</p>
 
-На новой машине команды выполняются из корня. Если исполняемые файлы не находятся, перезапустите терминал и проверьте PATH Rokit. Selene получает описание Roblox API через интернет при выполнении проверки. `Packages/`, определения, sourcemap и build генерируются; `wally.lock` следует хранить в Git. Чтобы повторить разрешение зависимостей, запустите setup после изменения wally.toml.
+## `🧭` Table of Contents
 
-## Работа с агентами
+- [🎮┃Project](#project)
+- [🧰┃Requirements](#requirements)
+- [🔮┃Installation](#installation)
+- [🔄┃Studio Sync](#studio-sync)
+- [🐘┃Agent Workflow](#agent-workflow)
+- [🫧┃BB Setup](#bb-setup)
+- [✅┃Checks](#checks)
+- [💽┃Structure](#structure)
+- [📜┃License](#license)
 
-Начните отдельный основной чат Game Elephant и создавайте отдельный основной чат Feature Elephant для каждой фичи. Готовые инструкции для старта, три режима работы, worktree и границы независимого ревью: [docs/AGENT_WORKFLOW.md](docs/AGENT_WORKFLOW.md). Файлы памяти находятся в docs/. Пользовательские роли субагентов лежат в .codex/agents, а проектные skills — в .agents/skills. При необходимости откройте проект как доверенный в Codex и начните новую сессию, чтобы конфигурация и навыки были обнаружены.
+<a id="project"></a>
+## `🎮` Project [↑](#top)
 
-Для официального EGM в desktop установите [плагин EGM](https://chatgpt.com/plugins/plugins_6aeb90f47ec88191a3c107e01d3eb357); для CLI следуйте [инструкции EGM](https://github.com/google/elephant-goldfish-model/blob/main/docs/codex.md):
+This is my personal starting point for Roblox development: a reusable repository template that brings game design, implementation, review, and project memory together. It is designed to work both with Codex and through BB, while keeping the actual game code and decisions in the repository.
+
+**The idea:** one long-running Game Elephant helps shape the game; a separate Feature Elephant coordinates each feature; fresh-context Goldfish reviewers challenge the work when the host supports them. Markdown documents preserve decisions between chats, and Git branches and worktrees help organize parallel work.
+
+**Included:** Studio Script Sync, Rokit, Wally, Selene, StyLua, Lune, Luau Language Server, CI, project skills, and an optional Studio MCP connection. The `src/` directory starts empty so I can choose my own game structure.
+
+<a id="requirements"></a>
+## `🧰` Requirements [↑](#top)
+
+- [Git](https://git-scm.com/) for version control and worktrees.
+- [Roblox Studio](https://create.roblox.com/) for editing and testing the game.
+- [Rokit](https://github.com/rojo-rbx/rokit#installation) for installing the pinned development tools.
+- Internet access for setup and for Selene to retrieve the Roblox API description.
+- Codex or BB for the agent workflow. The EGM plugins and [Studio MCP](https://create.roblox.com/docs/studio/mcp) are optional.
+
+<a id="installation"></a>
+## `🔮` Installation [↑](#top)
+
+### `📦┃Project Setup`
+
+Open a terminal in the repository root and run:
+
+```sh
+rokit install
+lune run setup
+lune run check
+```
+
+`rokit install` installs the tools pinned in `rokit.toml`. Setup installs Wally packages and downloads the Roblox type definitions for the pinned Luau Language Server version. If a command is not found, restart the terminal and check Rokit’s PATH.
+
+Change the package name in `wally.toml` for your game. Keep `wally.lock` in Git; `Packages/` and the downloaded type definitions are generated locally. Run setup again after changing dependencies. Setup creates an empty `src/` if needed, because Git does not preserve empty folders.
+
+<a id="studio-sync"></a>
+## `🔄` Studio Sync [↑](#top)
+
+### `🛠️┃Connect the Project`
+
+1. Open or create a place in Roblox Studio and decide which folders to sync.
+2. Create the corresponding directories inside `src/`. In Explorer, right-click each Studio folder, choose **Script Sync → Sync with Directory…**, and select its matching directory.
+3. Review any differences before applying them and choose the correct source for each change.
+4. Save the place, run Play, and inspect Script Analysis and Output. Script Sync is bidirectional; review conflicts when switching branches or reopening Studio.
+
+Script Sync covers scripts and folders, not models, parts, attributes, or tags. Save and manage the place separately. Wally packages in `Packages/` are not automatically installed into Studio; arrange and test their Studio integration before using them in game code. See the [Studio Script Sync documentation](https://create.roblox.com/docs/scripting/sync) for details.
+
+<a id="agent-workflow"></a>
+## `🐘` Agent Workflow [↑](#top)
+
+### `💬┃Elephants & Goldfish`
+
+1. Start a long-lived **Game Elephant** chat to develop the game concept and record decisions.
+2. Start a separate **Feature Elephant** chat for each approved feature to plan and coordinate the work.
+3. Use focused workers and fresh-context Goldfish reviews where the selected host supports them; check that independent reviews actually ran.
+4. Record decisions and evidence in `docs/`, then integrate changes and run the checks.
+
+Use separate branches and worktrees when parallel work needs them. A fresh chat does not isolate shared project files or automatically create a security sandbox. The complete workflow, example prompts, review modes, and worktree guidance are in [Agent Workflow](docs/AGENT_WORKFLOW.md).
+
+### `✨┃Codex & EGM`
+
+Project skills live in `.agents/skills/`, and Codex-specific subagent roles live in `.codex/agents/`. Open the repository as trusted if needed, then start a new session so Codex can discover the configuration.
+
+For the official Elephant-Goldfish Model, install the [desktop plugin](https://chatgpt.com/plugins/plugins_6aeb90f47ec88191a3c107e01d3eb357), or follow the [Codex CLI instructions](https://github.com/google/elephant-goldfish-model/blob/main/docs/codex.md):
 
 ```sh
 codex plugin marketplace add google/elephant-goldfish-model
 codex plugin add egm@egm
 ```
 
-После установки откройте новую сессию. Используйте официальный EGM только после проверки его требований к инструментам и изоляции. Сами файлы шаблона не устанавливают EGM.
+Start a new session after installation and verify the plugin’s capabilities and isolation requirements before using it. The repository itself does not install EGM.
 
-## Проверка и границы
+<a id="bb-setup"></a>
+## `🫧` BB Setup [↑](#top)
 
-CI запускает те же `lune run setup` и `lune run check`. Автоматическая проверка архитектурных ограничений пока не реализована. Тесты Lune не проверяют Roblox engine, синхронизацию, RemoteEvents и многопользовательскую игру: это отдельные проверки в Studio. Studio MCP подключается по желанию, см. [официальную документацию Roblox](https://create.roblox.com/docs/studio/mcp).
+1. Add this repository as a local project in BB and open a new chat with a suitable provider, such as Codex. BB reads `.bb/AGENTS.md`; the main project rules are in the root `AGENTS.md`.
+2. Install [Elephant Goldfish for BB](https://github.com/Jehu/bb-elephant-goldfish) from BB Community in plugin settings, or run:
 
-В данном проекте template repository ещё локальный. После согласования создайте репозиторий на GitHub, отправьте содержимое и включите настройку Template repository; затем можно использовать GitHub “Use this template”. Не публикуйте без согласия владельца. Поменяйте имя в wally.toml и default.project.json под игру.
+   ```sh
+   bb plugin install elephant-goldfish@bb-community
+   ```
+
+3. Open a new chat, register an existing Markdown spec in **Spec workspace**, select relevant context files, and start a review from the **Elephant Goldfish** tab.
+4. Read the findings and proposed diff before confirming any changes. The plugin asks for separate consent before its first BB worker review; workers have the tool and file permissions of their BB environment. The optional tool-less API reviewer needs separate configuration.
+
+The BB plugin is a community adaptation, separate from Google’s official Codex plugin. BB project skills are in `.bb/skills/`; keep them identical to `.agents/skills/` when editing them. Codex-specific roles are available only where the selected provider supports them.
+
+<a id="checks"></a>
+## `✅` Checks [↑](#top)
+
+```sh
+lune run check
+```
+
+This runs StyLua, Selene on `src`, Luau type analysis on `src/shared` and `src/client`, the Lune tests, and a consistency check for the BB project skills. Empty or missing source directories and tests are reported as skipped. CI uses the same setup and check commands.
+
+Lune tests do not exercise the Roblox engine, Script Sync, RemoteEvents, or multiplayer. Only `src/shared` and `src/client` are included in command-line type analysis; for other folder names, adjust `lune/check.luau`. Use Studio’s Script Analysis for server code and test gameplay in Studio. Automated architecture enforcement is not included yet.
+
+<a id="structure"></a>
+## `💽` Structure [↑](#top)
+
+```text
+src/               Empty starting point for synced scripts
+tests/             Lune tests, once added
+lune/              Setup and check scripts
+docs/              Game design, architecture, decisions, and feature briefs
+.agents/skills/    Project skills for compatible agents
+.bb/               BB instructions and matching project skills
+.codex/agents/     Codex-specific subagent roles
+.github/workflows/ CI configuration
+```
+
+This template starts locally. If I choose to publish it later, I can create a GitHub repository, push the files, and enable **Template repository** to make **Use this template** available.
+
+<a id="license"></a>
+## `📜` License [↑](#top)
+
+This project is available under the [MIT License](LICENSE).

@@ -3,6 +3,11 @@ local process = require("@lune/process")
 local net = require("@lune/net")
 local fs = require("@lune/fs")
 
+-- Git does not preserve empty directories in a fresh clone.
+if not fs.isDir("src") then
+	fs.writeDir("src")
+end
+
 local result = process.exec("wally", { "install" }, { stdio = "inherit" })
 if not result.ok then
 	error("wally install failed with exit code " .. tostring(result.code))
