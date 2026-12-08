@@ -33,7 +33,7 @@ This is my personal starting point for Roblox development: a reusable repository
 
 **The idea:** one long-running Game Elephant helps shape the game; a separate Feature Elephant coordinates each feature; fresh-context Goldfish reviewers challenge the work when the host supports them. Markdown documents preserve decisions between chats, and Git branches and worktrees help organize parallel work.
 
-**Included:** Studio Script Sync, Rokit, Wally, Selene, StyLua, Lune, Luau Language Server, CI, project skills, and an optional Studio MCP connection. The `src/` directory starts empty so I can choose my own game structure.
+**Included:** Studio Script Sync, Rokit, Wally, Selene, StyLua, Lune, Luau Language Server, project skills, and an optional Studio MCP connection. The `src/` directory starts empty so I can choose my own game structure.
 
 <a id="requirements"></a>
 ## `🧰` Requirements [🔼](#top)
@@ -135,7 +135,7 @@ The BB plugin is a community adaptation, separate from Google’s official Codex
 lune run check
 ```
 
-This runs StyLua, Selene on `src`, Luau type analysis on `src/shared` and `src/client`, the Lune tests, and a consistency check for the BB project skills. Empty or missing source directories and tests are reported as skipped. CI uses the same setup and check commands.
+This runs StyLua, Selene on `src`, Luau type analysis on `src/shared` and `src/client`, the Lune tests, and a consistency check for the BB project skills. Empty or missing source directories and tests are reported as skipped.
 
 Lune tests do not exercise the Roblox engine, Script Sync, RemoteEvents, or multiplayer. Only `src/shared` and `src/client` are included in command-line type analysis; for other folder names, adjust `lune/check.luau`. Use Studio’s Script Analysis for server code and test gameplay in Studio. Automated architecture enforcement is not included yet.
 
@@ -151,7 +151,6 @@ docs/              Game design, architecture, decisions, and feature briefs
 .agents/skills/    Project skills for compatible agents
 .bb/               BB instructions and matching project skills
 .codex/agents/     Codex-specific subagent roles
-.github/workflows/ CI configuration
 ```
 
 This template starts locally. If I choose to publish it later, I can create a GitHub repository, push the files, and enable **Template repository** to make **Use this template** available.

@@ -1,4 +1,4 @@
--- Runs the same checks locally and in CI; execute from repository root.
+-- Run project checks from the repository root.
 local process = require("@lune/process")
 local fs = require("@lune/fs")
 
