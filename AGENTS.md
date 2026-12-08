@@ -4,6 +4,14 @@ EGM artifact directory: docs/egm
 
 Read docs/ARCHITECTURE.md and relevant feature documents before changing a feature. Preserve game decisions in docs/GAME_DESIGN.md and docs/decisions/. The Game Elephant and Feature Elephant are separate primary chats: see docs/AGENT_WORKFLOW.md.
 
+Before editing, check Git status and preserve unrelated changes. Review the diff after the work; if a commit is authorized, include only the intended changes. If a relevant change appears to have been unintentionally reverted, compare the affected files with Git history, tell the user, and do not restore it automatically without understanding why it changed.
+
+Follow the project's actual structure and the user's current Studio Script Sync mappings. Edit synced scripts through their project files. When asked to change scene objects or UI, make the requested persistent changes in Studio's edit mode when Studio tools are available; do not substitute changes visible only during play. Save and restore the edit-mode camera's position, focus, and type when temporarily changing it for a capture. Report when Studio access or testing is unavailable.
+
+When the project has enough structure to benefit from it, create or update docs/PROJECT_STRUCTURE.md with significant directories and their Studio mappings. Document agreed UI conventions in docs/GUI.md when useful, and update these documents when relevant decisions change. Do not create speculative game folders or invent design decisions.
+
+When the user requests a build, follow the local place snapshot workflow in the README. Save the correct local place first, then copy it into builds/ with a new name; never claim that a cloud save, an unsaved place, or a copy of an older file contains the latest Studio changes. Ask for the local path or the necessary manual save when unavailable.
+
 When a feature needs functionality that existing dependencies or a well-established library can provide, consider reusing it instead of building and maintaining a custom solution. Check that the library fits the requirements, Roblox runtime and project architecture, and assess its maintenance, documentation, license and relevant risks. Prefer existing dependencies when suitable; add a new one only when its benefits justify its cost. Verify how it will be installed in Studio, and test the integration. For simple or specialized needs, a small project-owned implementation may be preferable.
 
 Use server authority; validate every remote input and rate limit sensitive actions. Never trust client state. Keep shared code free of server-only dependencies. Use strict Luau for new code. Do not treat Lune tests as Roblox engine or multiplayer tests. Run lune run check from the repository root and report failures and untested behavior. Do not commit or merge without authorization. Never publish without the owner's explicit consent.

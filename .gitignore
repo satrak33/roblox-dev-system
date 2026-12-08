@@ -1,6 +1,7 @@
 Packages/
 ServerPackages/
 build/
+builds/
 globalTypes.d.luau
 *.rbxl.lock
 .DS_Store

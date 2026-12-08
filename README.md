@@ -19,6 +19,7 @@
 - [🧰┃Requirements](#requirements)
 - [🔮┃Installation](#installation)
 - [🔄┃Studio Sync](#studio-sync)
+- [📦┃Place Snapshots](#place-snapshots)
 - [🐘┃Agent Workflow](#agent-workflow)
 - [🫧┃BB Setup](#bb-setup)
 - [✅┃Checks](#checks)
@@ -71,6 +72,21 @@ Change the package name in `wally.toml` for your game. Keep `wally.lock` in Git;
 4. Save the place, run Play, and inspect Script Analysis and Output. Script Sync is bidirectional; review conflicts when switching branches or reopening Studio.
 
 Script Sync covers scripts and folders, not models, parts, attributes, or tags. Save and manage the place separately. Wally packages in `Packages/` are not automatically installed into Studio; arrange and test their Studio integration before using them in game code. See the [Studio Script Sync documentation](https://create.roblox.com/docs/scripting/sync) for details.
+
+<a id="place-snapshots"></a>
+## `📦` Place Snapshots [↑](#top)
+
+The installed Lune tool can copy a saved local place into the Git-ignored `builds/` folder. To let an agent save a place before making a snapshot, optionally connect the built-in [Studio MCP server](https://create.roblox.com/docs/studio/mcp): enable it in Studio Assistant's MCP settings and connect your agent host using the official instructions. No additional build tool is needed.
+
+1. Open the correct **local** `.rbxl` or `.rbxlx` file in Studio. For a cloud place or a new place, use Studio's **File → Save to File** or **Download a Copy** first, and open that local file. Save and verify the latest edits there.
+2. Save the local place in Studio, or ask a connected agent to use Studio MCP's `save_place` and verify success. This updates the opened file. If Studio reports that manual action is needed, complete it first.
+3. From the repository root, copy the saved file with a new snapshot name:
+
+   ```sh
+   lune run build "path/to/my-place.rbxl" my-place-001.rbxl
+   ```
+
+The output is `builds/my-place-001.rbxl`; the command creates the folder if needed and refuses to replace an existing snapshot. Use `.rbxlx` for both names when the source is `.rbxlx`. This is a byte-for-byte copy of an existing saved file, not a game compiled from `src/`: it cannot include unsaved Studio changes. A place opened from Roblox is saved back to Roblox by `save_place`, not exported to a local file. The command does not publish the game or validate the snapshot in Studio.
 
 <a id="agent-workflow"></a>
 ## `🐘` Agent Workflow [↑](#top)
@@ -130,6 +146,7 @@ Lune tests do not exercise the Roblox engine, Script Sync, RemoteEvents, or mult
 src/               Empty starting point for synced scripts
 tests/             Lune tests, once added
 lune/              Setup and check scripts
+builds/            Local place snapshots, ignored by Git
 docs/              Game design, architecture, decisions, and feature briefs
 .agents/skills/    Project skills for compatible agents
 .bb/               BB instructions and matching project skills
