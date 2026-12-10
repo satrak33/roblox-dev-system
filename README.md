@@ -102,7 +102,7 @@ Use separate branches and worktrees when parallel work needs them. A fresh chat 
 
 ### `✨┃Codex & EGM`
 
-Project skills live in `.agents/skills/`, and Codex-specific subagent roles live in `.codex/agents/`. Open the repository as trusted if needed, then start a new session so Codex can discover the configuration.
+Project skills live in `.agents/skills/`. Open the repository as trusted if needed, then start a new session so Codex can discover the configuration.
 
 For the official Elephant-Goldfish Model, install the [desktop plugin](https://chatgpt.com/plugins/plugins_6aeb90f47ec88191a3c107e01d3eb357), or follow the [Codex CLI instructions](https://github.com/google/elephant-goldfish-model/blob/main/docs/codex.md):
 
@@ -126,7 +126,7 @@ Start a new session after installation and verify the plugin’s capabilities an
 3. Open a new chat, register an existing Markdown spec in **Spec workspace**, select relevant context files, and start a review from the **Elephant Goldfish** tab.
 4. Read the findings and proposed diff before confirming any changes. The plugin asks for separate consent before its first BB worker review; workers have the tool and file permissions of their BB environment. The optional tool-less API reviewer needs separate configuration.
 
-The BB plugin is a community adaptation, separate from Google’s official Codex plugin. BB project skills are in `.bb/skills/`; keep them identical to `.agents/skills/` when editing them. Codex-specific roles are available only where the selected provider supports them.
+The BB plugin is a community adaptation, separate from Google’s official Codex plugin. BB project skills are in `.bb/skills/`; keep them identical to `.agents/skills/` when editing them.
 
 <a id="checks"></a>
 ## `✅` Checks [🔼](#top)
@@ -152,7 +152,6 @@ builds/            Local place snapshots (contents ignored by Git)
 docs/              Game design, architecture, decisions, and feature briefs
 .agents/skills/    Project skills for compatible agents
 .bb/               BB instructions and matching project skills
-.codex/agents/     Codex-specific subagent roles
 ```
 
 This template starts locally. If I choose to publish it later, I can create a GitHub repository, push the files, and enable **Template repository** to make **Use this template** available.

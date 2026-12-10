@@ -14,7 +14,7 @@ For each approved feature, start a separate primary chat in the same repository:
 
 An EGM Goldfish is a fresh-context reviewer. Verify actual host support and follow the installed plugin's isolation preflight. Fresh chat context does not isolate AGENTS.md, the filesystem or memory; report the limits. The local worker is an implementation role, not an official EGM reviewer. Custom agent definitions apply to subagents, not automatic activation of primary chats.
 
-In BB, `.bb/AGENTS.md` supplies provider-neutral project instructions and `.bb/skills` exposes project skills. Keep them aligned with their `.agents/skills` counterparts; the check command verifies this. Plugin reviews use fresh BB workers with the selected environment's tool permissions, after explicit installation-wide consent, or a separately configured tool-less endpoint. The plugin's spec changes are proposed and require explicit confirmation. See the [BB plugin](https://github.com/Jehu/bb-elephant-goldfish) for its actual workflow. `.codex/agents` definitions apply only when supported by the selected Codex provider; do not claim other providers loaded them.
+In BB, `.bb/AGENTS.md` supplies provider-neutral project instructions and `.bb/skills` exposes project skills. Keep them aligned with their `.agents/skills` counterparts; the check command verifies this. Plugin reviews use fresh BB workers with the selected environment's tool permissions, after explicit installation-wide consent, or a separately configured tool-less endpoint. The plugin's spec changes are proposed and require explicit confirmation. See the [BB plugin](https://github.com/Jehu/bb-elephant-goldfish) for its actual workflow.
 
 ## Branches and worktrees
 
