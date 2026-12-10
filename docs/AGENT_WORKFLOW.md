@@ -20,7 +20,7 @@ Add the repository as a BB project and start a new main chat. Ask it to act as t
 Example for a PowerShell-based BB chat, after confirming the variables and workspace with `bb status --json`:
 
 ```powershell
-bb thread spawn --project $env:BB_PROJECT_ID --parent-self --environment $env:BB_ENVIRONMENT_ID --provider codex --model gpt-6.1-terra --reasoning-level high --title "Feature Elephant" --prompt "Plan and coordinate the requested feature. Follow docs/AGENT_WORKFLOW.md; report the result to your parent." --json
+bb thread spawn --project $env:BB_PROJECT_ID --parent-self --environment $env:BB_ENVIRONMENT_ID --provider codex --model gpt-6.1-terra --reasoning-level xhigh --title "Feature Elephant" --prompt "Plan and coordinate the requested feature. Follow docs/AGENT_WORKFLOW.md; report the result to your parent." --json
 ```
 
 Replace the example prompt with the actual task, relevant decisions, acceptance criteria and constraints. Pass relevant Plane page links and current context to children; verify their access when they need to read a page. For a reviewer, include the specific plan and give read-only instructions; for a worker, include its owned files. Use `--prompt-file` for longer prompts. Inspect the returned child and its environment, wait for completion with `bb thread wait`, then read `bb thread output` and verify the reported work. Handle failures or blocked children explicitly; do not treat dispatch as completion. See `bb guide thread-inspection` for current commands. If BB or its context variables are unavailable, say so and use a direct, non-independent fallback rather than pretending a review happened.
