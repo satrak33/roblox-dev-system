@@ -19,6 +19,7 @@
 - [🧰┃Requirements](#requirements)
 - [🔮┃Installation](#installation)
 - [🔄┃Studio Sync](#studio-sync)
+- [📚┃Game Documentation](#game-documentation)
 - [📦┃Place Snapshots](#place-snapshots)
 - [🐘┃Agent Workflow](#agent-workflow)
 - [🫧┃BB Setup](#bb-setup)
@@ -29,9 +30,9 @@
 <a id="project"></a>
 ## `🎮` Project [🔼](#top)
 
-This is my personal starting point for Roblox development: a reusable repository template that brings game design, implementation, review, and project memory together. It is designed for use with BB, while keeping game code and decisions in the repository.
+This is my personal starting point for Roblox development: a reusable repository template that brings game design, implementation, review, and project memory together. It is designed for use with BB, Roblox Studio, and shared game documentation in Plane.
 
-**The idea:** one long-running Game Elephant knows the game and starts a Feature Elephant child for substantial tasks. A fresh Goldfish child reviews the plan, and focused workers help implement it when useful. Markdown documents preserve decisions between chats.
+**The idea:** one long-running Game Elephant knows the game and starts a Feature Elephant child for substantial tasks. A fresh Goldfish child reviews the plan, and focused workers help implement it when useful. Plane pages preserve shared game decisions; local Markdown keeps the technical architecture and agent workflow.
 
 **Included:** Studio Script Sync, Rokit, Wally, Selene, StyLua, Lune, Luau Language Server, project skills, and an optional Studio MCP connection. The `src/` directory starts empty so I can choose my own game structure.
 
@@ -43,6 +44,7 @@ This is my personal starting point for Roblox development: a reusable repository
 - [Rokit](https://github.com/rojo-rbx/rokit#installation) for installing the pinned development tools.
 - Internet access for setup and for Selene to retrieve the Roblox API description.
 - BB for the agent workflow. [Studio MCP](https://create.roblox.com/docs/studio/mcp) is optional.
+- A shared [Plane](https://plane.so/) project for game documentation, plus a Plane connection available to the agent.
 
 <a id="installation"></a>
 ## `🔮` Installation [🔼](#top)
@@ -73,6 +75,13 @@ Change the package name in `wally.toml` for your game. Keep `wally.lock` in Git;
 
 Script Sync covers scripts and folders, not models, parts, attributes, or tags. Save and manage the place separately. Wally packages in `Packages/` are not automatically installed into Studio; arrange and test their Studio integration before using them in game code. See the [Studio Script Sync documentation](https://create.roblox.com/docs/scripting/sync) for details.
 
+<a id="game-documentation"></a>
+## `📚` Game Documentation [🔼](#top)
+
+Keep the game's design, roadmap, feature briefs and game decisions in shared Plane pages. Create the pages in your Plane project, give collaborators access, and enter their links in [the page index](docs/PLANE_PAGES.md). Configure a Plane connection for the agent in BB; see [Plane's MCP documentation](https://developers.plane.so/dev-tools/mcp-server) and your installed BB version's connection instructions. The template does not configure or verify that connection. Keep credentials out of the repository.
+
+The agent reads the relevant current pages before work and records agreed updates in Plane. It reports unavailable pages, failed updates or possible conflicts. Local `docs/` contains technical architecture, project structure, Studio mappings, technical decisions and agent instructions. The page index contains links only: neither it nor local technical documents automatically syncs with Plane or between computers. Share updates to these local files separately if both collaborators need them. No automatic file synchronization is included.
+
 <a id="place-snapshots"></a>
 ## `📦` Place Snapshots [🔼](#top)
 
@@ -96,7 +105,7 @@ The output is `builds/my-place-001.rbxl`; the command creates the folder if need
 1. Start a long-lived **Game Elephant** chat and describe the game or task.
 2. For substantial work, the Game Elephant starts a **Feature Elephant** child to plan and coordinate the task.
 3. A fresh **Goldfish** child reviews the plan; the Feature Elephant addresses findings and assigns focused workers when useful.
-4. Review the result, record important decisions in `docs/`, and run the checks. Simple changes can be handled directly.
+4. Review the result, record game decisions in Plane and technical decisions in `docs/`, and run the checks. Simple changes can be handled directly.
 
 The workflow uses BB child chats and needs no Elephant Goldfish plugin. A fresh chat does not isolate shared project files or create a security sandbox. See [Agent Workflow](docs/AGENT_WORKFLOW.md) for child-chat setup, workspace safety, and worktree guidance.
 
@@ -130,7 +139,7 @@ localization/      Local localization CSV tables (CSV files ignored by Git)
 tests/             Lune tests, once added
 lune/              Setup and check scripts
 builds/            Local place snapshots (contents ignored by Git)
-docs/              Game design, architecture, decisions, and feature briefs
+docs/              Plane page index, local technical architecture and agent workflow
 .bb/               BB instructions and project skills
 ```
 

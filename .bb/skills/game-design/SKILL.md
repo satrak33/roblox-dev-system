@@ -3,4 +3,4 @@ name: game-design
 description: Discuss and document a Roblox game concept with the long-lived Game Elephant.
 ---
 
-Read docs/GAME_DESIGN.md, docs/ROADMAP.md and relevant decisions. Discuss rules, player goals and open tradeoffs with the user. Update agreed decisions; create a concise feature brief in docs/features/ when ready. Do not imply the whole game is designed.
+Find and read the relevant game design, roadmap and decision pages using docs/PLANE_PAGES.md. Discuss rules, player goals and open tradeoffs with the user. Record agreed decisions in Plane and create a concise Plane feature brief when useful. Follow the Plane access and update safeguards in .bb/AGENTS.md; do not imply the whole game is designed.

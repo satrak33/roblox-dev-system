@@ -11,7 +11,7 @@ This is a lightweight, project-owned workflow inspired by Elephant and Goldfish.
 
 For a small, straightforward request, the Game Elephant may work directly; do not create a team for a one-line fix. For a substantial task: plan → fresh Goldfish review → address findings → implement → verify → report. Do not invent review results. Follow the user's approval requirements and do not ask for plan approval unless requested or genuinely necessary.
 
-Keep agreed game decisions in `docs/GAME_DESIGN.md`, `docs/ARCHITECTURE.md`, the roadmap and relevant decisions or feature documents. A long-lived chat is useful context, but repository documents remain the durable source of truth. Don't create lengthy specifications for simple tasks.
+Keep shared game design, roadmap, feature briefs and game decisions in Plane; find their pages through `docs/PLANE_PAGES.md`. Read the relevant current pages before planning or implementation and record agreed changes there. Before an authorized update, reread the page and preserve collaborators' edits. If access is unavailable or a conflict is uncertain, report it rather than inventing content or claiming an update succeeded. Keep technical architecture, folder structure, Studio mappings and technical decisions locally in `docs/`. Don't create lengthy specifications for simple tasks.
 
 ## Using child chats in BB
 
@@ -23,7 +23,7 @@ Example for a PowerShell-based BB chat, after confirming the variables and works
 bb thread spawn --project $env:BB_PROJECT_ID --parent-self --environment $env:BB_ENVIRONMENT_ID --provider codex --model gpt-6.1-terra --reasoning-level high --title "Feature Elephant" --prompt "Plan and coordinate the requested feature. Follow docs/AGENT_WORKFLOW.md; report the result to your parent." --json
 ```
 
-Replace the example prompt with the actual task, relevant decisions, acceptance criteria and constraints. For a reviewer, include the specific plan and give read-only instructions; for a worker, include its owned files. Use `--prompt-file` for longer prompts. Inspect the returned child and its environment, wait for completion with `bb thread wait`, then read `bb thread output` and verify the reported work. Handle failures or blocked children explicitly; do not treat dispatch as completion. See `bb guide thread-inspection` for current commands. If BB or its context variables are unavailable, say so and use a direct, non-independent fallback rather than pretending a review happened.
+Replace the example prompt with the actual task, relevant decisions, acceptance criteria and constraints. Pass relevant Plane page links and current context to children; verify their access when they need to read a page. For a reviewer, include the specific plan and give read-only instructions; for a worker, include its owned files. Use `--prompt-file` for longer prompts. Inspect the returned child and its environment, wait for completion with `bb thread wait`, then read `bb thread output` and verify the reported work. Handle failures or blocked children explicitly; do not treat dispatch as completion. See `bb guide thread-inspection` for current commands. If BB or its context variables are unavailable, say so and use a direct, non-independent fallback rather than pretending a review happened.
 
 ## Workspaces and integration
 
