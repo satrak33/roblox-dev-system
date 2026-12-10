@@ -1,6 +1,5 @@
 Packages/
 ServerPackages/
-build/
 builds/*
 !builds/.gitkeep
 globalTypes.d.luau
