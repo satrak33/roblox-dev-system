@@ -127,7 +127,11 @@ lune run check
 
 This runs StyLua, Selene on `src`, Luau type analysis on `src/shared` and `src/client`, and the Lune tests. Empty or missing source directories and tests are reported as skipped.
 
-Lune tests do not exercise the Roblox engine, Script Sync, RemoteEvents, or multiplayer. Only `src/shared` and `src/client` are included in command-line type analysis; for other folder names, adjust `lune/check.luau`. Use Studio’s Script Analysis for server code and test gameplay in Studio. Automated architecture enforcement is not included yet.
+### `🧪┃Unit Tests`
+
+Add Lune test scripts with the `.luau` extension directly inside `tests/`; `lune run check` runs each one, and a failing script fails the check. The current runner does not discover tests in subfolders. Use tests for meaningful game rules, their boundaries and regression cases when practical, rather than adding tests for every trivial change. The template starts with no game code or unit tests.
+
+Lune tests are useful for logic that can run outside Roblox, but do not exercise the Roblox engine, UI, Script Sync, RemoteEvents, or multiplayer. Test those behaviors in Studio and report anything that could not be checked. Only `src/shared` and `src/client` are included in command-line type analysis; for other folder names, adjust `lune/check.luau`. Use Studio’s Script Analysis for server code. Automated architecture enforcement is not included yet.
 
 <a id="structure"></a>
 ## `💽` Structure [🔼](#top)

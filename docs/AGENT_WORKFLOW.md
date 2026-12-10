@@ -31,6 +31,10 @@ BB may create a new worktree by default. For a plan reviewer or coordinated non-
 
 For larger independent tasks, use separate worktrees only when useful. Ensure they start from the intended current commit; uncommitted files are not automatically shared. Assign exclusive ownership, inspect each branch and integrate sequentially. Never discard uncommitted work. Only the coordinating agent creates the final task commit; a worker may commit in its own worktree only when explicitly assigned to do so. Do not merge or push without the user's authorization.
 
+## Tests
+
+Plan meaningful checks for significant gameplay logic, including expected behavior and important boundary or invalid-input cases. Add regression tests for bug fixes when practical; avoid tests that only duplicate implementation or add no useful coverage. Put Lune test scripts directly in `tests/` and run `lune run check`. Report passed, failed, skipped and unavailable checks, including when a useful test cannot run. Use Studio for behavior that depends on the Roblox engine or multiplayer.
+
 ## Studio
 
 For engine verification, connect folders through Studio Script Sync and optionally use Studio MCP. Assign a single integration owner per Studio session; do not sync multiple worktrees to the same Studio folder concurrently. Check the relevant client/server behavior and Studio Output, and report anything not tested. Command-line checks do not validate Studio or multiplayer behavior.
