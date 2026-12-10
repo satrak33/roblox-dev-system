@@ -16,25 +16,6 @@ end
 if not fs.isDir("Packages") then
 	error("Missing Packages: run lune run setup first")
 end
-local projectSkills = fs.readDir(".agents/skills")
-table.sort(projectSkills)
-for _, name in projectSkills do
-	local original = ".agents/skills/" .. name .. "/SKILL.md"
-	if fs.isFile(original) then
-		local bbCopy = ".bb/skills/" .. name .. "/SKILL.md"
-		assert(fs.isFile(bbCopy), "Missing BB project skill: " .. bbCopy)
-		assert(fs.readFile(original) == fs.readFile(bbCopy), "BB skill differs from " .. original)
-	end
-end
-for _, name in fs.readDir(".bb/skills") do
-	local bbCopy = ".bb/skills/" .. name .. "/SKILL.md"
-	if fs.isFile(bbCopy) then
-		assert(
-			fs.isFile(".agents/skills/" .. name .. "/SKILL.md"),
-			"Unmatched BB project skill: " .. bbCopy
-		)
-	end
-end
 local function hasLuauFiles(path)
 	if not fs.isDir(path) then
 		return false

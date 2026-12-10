@@ -103,7 +103,7 @@ Use separate branches and worktrees when parallel work needs them. A fresh chat 
 <a id="bb-setup"></a>
 ## `🫧` BB Setup [🔼](#top)
 
-1. Add this repository as a local project in BB and open a new chat with a suitable provider. BB reads `.bb/AGENTS.md`; the main project rules are in the root `AGENTS.md`.
+1. Add this repository as a local project in BB and open a new chat with a suitable provider. BB reads project instructions from `.bb/AGENTS.md`.
 2. Install [Elephant Goldfish for BB](https://github.com/Jehu/bb-elephant-goldfish) from BB Community in plugin settings, or run:
 
    ```sh
@@ -122,7 +122,7 @@ BB project skills are in `.bb/skills/`.
 lune run check
 ```
 
-This runs StyLua, Selene on `src`, Luau type analysis on `src/shared` and `src/client`, the Lune tests, and a consistency check for the BB project skills. Empty or missing source directories and tests are reported as skipped.
+This runs StyLua, Selene on `src`, Luau type analysis on `src/shared` and `src/client`, and the Lune tests. Empty or missing source directories and tests are reported as skipped.
 
 Lune tests do not exercise the Roblox engine, Script Sync, RemoteEvents, or multiplayer. Only `src/shared` and `src/client` are included in command-line type analysis; for other folder names, adjust `lune/check.luau`. Use Studio’s Script Analysis for server code and test gameplay in Studio. Automated architecture enforcement is not included yet.
 
