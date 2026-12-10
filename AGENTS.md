@@ -10,7 +10,9 @@ Follow the project's actual structure and the user's current Studio Script Sync 
 
 When the project has enough structure to benefit from it, create or update docs/PROJECT_STRUCTURE.md with significant directories and their Studio mappings. Document agreed UI conventions in docs/GUI.md when useful, and update these documents when relevant decisions change. Do not create speculative game folders or invent design decisions.
 
-When the user requests a build, follow the local place snapshot workflow in the README. Save the correct local place first, then copy it into builds/ with a new name; never claim that a cloud save, an unsaved place, or a copy of an older file contains the latest Studio changes. Ask for the local path or the necessary manual save when unavailable.
+Save generated image assets intended for the project under assets/images/; use descriptive names and add subfolders when useful. Keep project code under src/ and follow the actual Studio Script Sync mappings. Store local localization CSV tables under localization/; CSV files there are ignored by Git.
+
+When the user requests a build or before serious changes to a place, follow the local place snapshot workflow in the README. Save the correct local place first, then copy it into builds/ with a new name; never claim that a cloud save, an unsaved place, or a copy of an older file contains the latest Studio changes. Ask for the local path or the necessary manual save when unavailable.
 
 When a feature needs functionality that existing dependencies or a well-established library can provide, consider reusing it instead of building and maintaining a custom solution. Check that the library fits the requirements, Roblox runtime and project architecture, and assess its maintenance, documentation, license and relevant risks. Prefer existing dependencies when suitable; add a new one only when its benefits justify its cost. Verify how it will be installed in Studio, and test the integration. For simple or specialized needs, a small project-owned implementation may be preferable.
 

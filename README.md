@@ -59,7 +59,7 @@ lune run check
 
 `rokit install` installs the tools pinned in `rokit.toml`. Setup installs Wally packages and downloads the Roblox type definitions for the pinned Luau Language Server version. If a command is not found, restart the terminal and check Rokit’s PATH.
 
-Change the package name in `wally.toml` for your game. Keep `wally.lock` in Git; `Packages/` and the downloaded type definitions are generated locally. Run setup again after changing dependencies. Setup creates an empty `src/` if needed, because Git does not preserve empty folders.
+Change the package name in `wally.toml` for your game. Keep `wally.lock` in Git; `Packages/` and the downloaded type definitions are generated locally. Run setup again after changing dependencies. The template tracks placeholder files to preserve the starting directories; setup also recreates `src/` if needed.
 
 <a id="studio-sync"></a>
 ## `🔄` Studio Sync [🔼](#top)
@@ -76,7 +76,7 @@ Script Sync covers scripts and folders, not models, parts, attributes, or tags. 
 <a id="place-snapshots"></a>
 ## `📦` Place Snapshots [🔼](#top)
 
-The installed Lune tool can copy a saved local place into the Git-ignored `builds/` folder. To let an agent save a place before making a snapshot, optionally connect the built-in [Studio MCP server](https://create.roblox.com/docs/studio/mcp): enable it in Studio Assistant's MCP settings and connect your agent host using the official instructions. No additional build tool is needed.
+On request or before serious changes to a place, use this workflow to copy the latest saved local place into `builds/`. Snapshot contents are ignored by Git; only the folder placeholder is tracked. The installed Lune tool can copy a saved local place into this folder. To let an agent save a place before making a snapshot, optionally connect the built-in [Studio MCP server](https://create.roblox.com/docs/studio/mcp): enable it in Studio Assistant's MCP settings and connect your agent host using the official instructions. No additional build tool is needed.
 
 1. Open the correct **local** `.rbxl` or `.rbxlx` file in Studio. For a cloud place or a new place, use Studio's **File → Save to File** or **Download a Copy** first, and open that local file. Save and verify the latest edits there.
 2. Save the local place in Studio, or ask a connected agent to use Studio MCP's `save_place` and verify success. This updates the opened file. If Studio reports that manual action is needed, complete it first.
@@ -143,10 +143,12 @@ Lune tests do not exercise the Roblox engine, Script Sync, RemoteEvents, or mult
 ## `💽` Structure [🔼](#top)
 
 ```text
-src/               Empty starting point for synced scripts
+src/               Starting point for project code and synced scripts
+assets/images/     Generated images intended for the project
+localization/      Local localization CSV tables (CSV files ignored by Git)
 tests/             Lune tests, once added
 lune/              Setup and check scripts
-builds/            Local place snapshots, ignored by Git
+builds/            Local place snapshots (contents ignored by Git)
 docs/              Game design, architecture, decisions, and feature briefs
 .agents/skills/    Project skills for compatible agents
 .bb/               BB instructions and matching project skills

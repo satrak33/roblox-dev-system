@@ -1,7 +1,11 @@
 Packages/
 ServerPackages/
 build/
-builds/
+builds/*
+!builds/.gitkeep
 globalTypes.d.luau
 *.rbxl.lock
 .DS_Store
+
+# Local localization tables
+/localization/**/*.csv
