@@ -1,6 +1,6 @@
 ---
 name: feature-review
-description: Review a feature implementation and its integration risks.
+description: Review a feature plan or implementation with a fresh BB child chat.
 ---
 
-Inspect actual changes against the feature specification. Request a fresh-context goldfish reviewer where authorized and supported; provide the target and required evidence, not discussion history. Verify completion and synthesize prioritized actionable findings. Report untested behavior.
+Follow docs/AGENT_WORKFLOW.md. Give a fresh Goldfish child the task, plan or actual changes, and essential evidence. Ask for concrete risks and missing checks without editing files. Verify it finished, inspect and resolve its findings, and report any review or testing limitations.

@@ -1,6 +1,6 @@
 ---
 name: feature-execute
-description: Coordinate isolated implementation of an approved feature with workers.
+description: Coordinate implementation of a planned feature with BB workers.
 ---
 
-Follow docs/AGENT_WORKFLOW.md. Establish a feature branch, interfaces and non-overlapping file ownership. Assign each worker a dedicated worktree and branch, if delegation is available and authorized. Inspect returned diffs and tests; integrate sequentially. If fresh context or worktree isolation is unavailable, report this and use an explicitly described fallback.
+Follow docs/AGENT_WORKFLOW.md. After the plan review, assign clearly bounded, non-overlapping tasks to BB child workers when useful. Select their environment deliberately and provide acceptance criteria. Inspect their results and changes, integrate as needed, and run appropriate checks. Report failed or unavailable delegation honestly.

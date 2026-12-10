@@ -31,7 +31,7 @@
 
 This is my personal starting point for Roblox development: a reusable repository template that brings game design, implementation, review, and project memory together. It is designed for use with BB, while keeping game code and decisions in the repository.
 
-**The idea:** one long-running Game Elephant helps shape the game; a separate Feature Elephant coordinates each feature; fresh-context Goldfish reviewers challenge the work when the host supports them. Markdown documents preserve decisions between chats, and Git branches and worktrees help organize parallel work.
+**The idea:** one long-running Game Elephant knows the game and starts a Feature Elephant child for substantial tasks. A fresh Goldfish child reviews the plan, and focused workers help implement it when useful. Markdown documents preserve decisions between chats.
 
 **Included:** Studio Script Sync, Rokit, Wally, Selene, StyLua, Lune, Luau Language Server, project skills, and an optional Studio MCP connection. The `src/` directory starts empty so I can choose my own game structure.
 
@@ -42,7 +42,7 @@ This is my personal starting point for Roblox development: a reusable repository
 - [Roblox Studio](https://create.roblox.com/) for editing and testing the game.
 - [Rokit](https://github.com/rojo-rbx/rokit#installation) for installing the pinned development tools.
 - Internet access for setup and for Selene to retrieve the Roblox API description.
-- BB for the agent workflow. The Elephant Goldfish plugin and [Studio MCP](https://create.roblox.com/docs/studio/mcp) are optional.
+- BB for the agent workflow. [Studio MCP](https://create.roblox.com/docs/studio/mcp) is optional.
 
 <a id="installation"></a>
 ## `🔮` Installation [🔼](#top)
@@ -93,27 +93,21 @@ The output is `builds/my-place-001.rbxl`; the command creates the folder if need
 
 ### `💬┃Elephants & Goldfish`
 
-1. Start a long-lived **Game Elephant** chat to develop the game concept and record decisions.
-2. Start a separate **Feature Elephant** chat for each approved feature to plan and coordinate the work.
-3. Use focused workers and fresh-context Goldfish reviews where the selected host supports them; check that independent reviews actually ran.
-4. Record decisions and evidence in `docs/`, then integrate changes and run the checks.
+1. Start a long-lived **Game Elephant** chat and describe the game or task.
+2. For substantial work, the Game Elephant starts a **Feature Elephant** child to plan and coordinate the task.
+3. A fresh **Goldfish** child reviews the plan; the Feature Elephant addresses findings and assigns focused workers when useful.
+4. Review the result, record important decisions in `docs/`, and run the checks. Simple changes can be handled directly.
 
-Use separate branches and worktrees when parallel work needs them. A fresh chat does not isolate shared project files or automatically create a security sandbox. The complete workflow, example prompts, review modes, and worktree guidance are in [Agent Workflow](docs/AGENT_WORKFLOW.md).
+The workflow uses BB child chats and needs no Elephant Goldfish plugin. A fresh chat does not isolate shared project files or create a security sandbox. See [Agent Workflow](docs/AGENT_WORKFLOW.md) for child-chat setup, workspace safety, and worktree guidance.
 
 <a id="bb-setup"></a>
 ## `🫧` BB Setup [🔼](#top)
 
 1. Add this repository as a local project in BB and open a new chat with a suitable provider. BB reads project instructions from `.bb/AGENTS.md`.
-2. Install [Elephant Goldfish for BB](https://github.com/Jehu/bb-elephant-goldfish) from BB Community in plugin settings, or run:
+2. Ask the chat to act as Game Elephant and describe your game or the task. For substantial work, it can create visible child chats through BB; it should report if delegation is unavailable.
+3. Follow the plan, reviewer findings and implementation in the child chats. The coordinator checks the results and reports back.
 
-   ```sh
-   bb plugin install elephant-goldfish@bb-community
-   ```
-
-3. Open a new chat, register an existing Markdown spec in **Spec workspace**, select relevant context files, and start a review from the **Elephant Goldfish** tab.
-4. Read the findings and proposed diff before confirming any changes. The plugin asks for separate consent before its first BB worker review; workers have the tool and file permissions of their BB environment. The optional tool-less API reviewer needs separate configuration.
-
-BB project skills are in `.bb/skills/`.
+BB project skills are in `.bb/skills/`. No additional workflow plugin is required.
 
 <a id="checks"></a>
 ## `✅` Checks [🔼](#top)
