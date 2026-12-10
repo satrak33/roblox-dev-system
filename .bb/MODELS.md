@@ -7,7 +7,7 @@ Edit this file to change the model and reasoning level used when the project cre
 | Game Elephant | Codex | `gpt-6.1-terra` | `xhigh` |
 | Feature Elephant | Codex | `gpt-6.1-terra` | `xhigh` |
 | Goldfish reviewer | Codex | `gpt-6.1-terra` | `xhigh` |
-| Worker | Codex | `gpt-6.1-terra` | `xhigh` |
+| Worker | Codex | `gpt-6-luna` | `xhigh` |
 
 For a particularly complex task, use `max` or `ultra` when helpful and supported by the selected model and provider. Do not use a stronger model or the `fast` service tier unless the user explicitly changes this preference. Avoid unnecessary children, repeated reviews and oversized context to conserve usage. Reasoning level and number of calls affect usage; these settings do not guarantee a specific cost.
 
