@@ -107,7 +107,7 @@ The workflow uses BB child chats and needs no Elephant Goldfish plugin. A fresh 
 2. Ask the chat to act as Game Elephant and describe your game or the task. For substantial work, it can create visible child chats through BB; it should report if delegation is unavailable.
 3. Follow the plan, reviewer findings and implementation in the child chats. The coordinator checks the results and reports back.
 
-BB project skills are in `.bb/skills/`. No additional workflow plugin is required.
+BB project skills are in `.bb/skills/`. Edit `.bb/MODELS.md` to adjust the model preferences for each role; select the main chat's model in BB. No additional workflow plugin is required.
 
 <a id="checks"></a>
 ## `✅` Checks [🔼](#top)

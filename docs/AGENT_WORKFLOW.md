@@ -15,12 +15,12 @@ Keep agreed game decisions in `docs/GAME_DESIGN.md`, `docs/ARCHITECTURE.md`, the
 
 ## Using child chats in BB
 
-Add the repository as a BB project and start a new main chat. Ask it to act as the Game Elephant and describe the game or task. It delegates through BB's CLI when available: consult `bb guide threads` and `bb guide thread-inspection` for the installed version. Within the parent chat, use `bb thread spawn` with the current project, `--parent-self`, an explicit environment and a focused prompt. A child Feature Elephant can use the same mechanism to create its reviewer and workers. Keep children visible by default so they are easy to follow.
+Add the repository as a BB project and start a new main chat. Ask it to act as the Game Elephant and describe the game or task. It delegates through BB's CLI when available: consult `bb guide threads` and `bb guide thread-inspection` for the installed version. Within the parent chat, use `bb thread spawn` with the current project, `--parent-self`, an explicit environment, the role's provider, model and reasoning from `.bb/MODELS.md`, and a focused prompt. A child Feature Elephant can use the same mechanism to create its reviewer and workers. Keep children visible by default so they are easy to follow.
 
 Example for a PowerShell-based BB chat, after confirming the variables and workspace with `bb status --json`:
 
 ```powershell
-bb thread spawn --project $env:BB_PROJECT_ID --parent-self --environment $env:BB_ENVIRONMENT_ID --title "Feature Elephant" --prompt "Plan and coordinate the requested feature. Follow docs/AGENT_WORKFLOW.md; report the result to your parent." --json
+bb thread spawn --project $env:BB_PROJECT_ID --parent-self --environment $env:BB_ENVIRONMENT_ID --provider codex --model gpt-6.1-terra --reasoning-level high --title "Feature Elephant" --prompt "Plan and coordinate the requested feature. Follow docs/AGENT_WORKFLOW.md; report the result to your parent." --json
 ```
 
 Replace the example prompt with the actual task, relevant decisions, acceptance criteria and constraints. For a reviewer, include the specific plan and give read-only instructions; for a worker, include its owned files. Use `--prompt-file` for longer prompts. Inspect the returned child and its environment, wait for completion with `bb thread wait`, then read `bb thread output` and verify the reported work. Handle failures or blocked children explicitly; do not treat dispatch as completion. See `bb guide thread-inspection` for current commands. If BB or its context variables are unavailable, say so and use a direct, non-independent fallback rather than pretending a review happened.

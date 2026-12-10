@@ -1,6 +1,6 @@
 # BB project instructions
 
-Read docs/AGENT_WORKFLOW.md before working. Project skills are maintained in .bb/skills.
+Read docs/AGENT_WORKFLOW.md and .bb/MODELS.md before working. Project skills are maintained in .bb/skills. When spawning BB children, apply the role's model preferences explicitly.
 
 Use the lightweight BB workflow in docs/AGENT_WORKFLOW.md: the long-lived Game Elephant delegates substantial tasks to a Feature Elephant child chat, which has a fresh Goldfish child review the plan before implementation and may assign clear, non-overlapping parts to worker children. A child follows its assigned role rather than starting the workflow over. Use direct execution for small changes. These are roles in BB chats, not claims of the official EGM plugin or security isolation. Verify child results; if delegation is unavailable, explain and continue with an honest fallback.
 
