@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <strong>Roblox Studio</strong> · <strong>Luau</strong> · <strong>Codex</strong> · <strong>BB</strong>
+  <strong>Roblox Studio</strong> · <strong>Luau</strong> · <strong>BB</strong>
 </p>
 
 ## `🧭` Table of Contents
@@ -29,7 +29,7 @@
 <a id="project"></a>
 ## `🎮` Project [🔼](#top)
 
-This is my personal starting point for Roblox development: a reusable repository template that brings game design, implementation, review, and project memory together. It is designed to work both with Codex and through BB, while keeping the actual game code and decisions in the repository.
+This is my personal starting point for Roblox development: a reusable repository template that brings game design, implementation, review, and project memory together. It is designed for use with BB, while keeping game code and decisions in the repository.
 
 **The idea:** one long-running Game Elephant helps shape the game; a separate Feature Elephant coordinates each feature; fresh-context Goldfish reviewers challenge the work when the host supports them. Markdown documents preserve decisions between chats, and Git branches and worktrees help organize parallel work.
 
@@ -42,7 +42,7 @@ This is my personal starting point for Roblox development: a reusable repository
 - [Roblox Studio](https://create.roblox.com/) for editing and testing the game.
 - [Rokit](https://github.com/rojo-rbx/rokit#installation) for installing the pinned development tools.
 - Internet access for setup and for Selene to retrieve the Roblox API description.
-- Codex or BB for the agent workflow. The EGM plugins and [Studio MCP](https://create.roblox.com/docs/studio/mcp) are optional.
+- BB for the agent workflow. The Elephant Goldfish plugin and [Studio MCP](https://create.roblox.com/docs/studio/mcp) are optional.
 
 <a id="installation"></a>
 ## `🔮` Installation [🔼](#top)
@@ -100,23 +100,10 @@ The output is `builds/my-place-001.rbxl`; the command creates the folder if need
 
 Use separate branches and worktrees when parallel work needs them. A fresh chat does not isolate shared project files or automatically create a security sandbox. The complete workflow, example prompts, review modes, and worktree guidance are in [Agent Workflow](docs/AGENT_WORKFLOW.md).
 
-### `✨┃Codex & EGM`
-
-Project skills live in `.agents/skills/`. Open the repository as trusted if needed, then start a new session so Codex can discover the configuration.
-
-For the official Elephant-Goldfish Model, install the [desktop plugin](https://chatgpt.com/plugins/plugins_6aeb90f47ec88191a3c107e01d3eb357), or follow the [Codex CLI instructions](https://github.com/google/elephant-goldfish-model/blob/main/docs/codex.md):
-
-```sh
-codex plugin marketplace add google/elephant-goldfish-model
-codex plugin add egm@egm
-```
-
-Start a new session after installation and verify the plugin’s capabilities and isolation requirements before using it. The repository itself does not install EGM.
-
 <a id="bb-setup"></a>
 ## `🫧` BB Setup [🔼](#top)
 
-1. Add this repository as a local project in BB and open a new chat with a suitable provider, such as Codex. BB reads `.bb/AGENTS.md`; the main project rules are in the root `AGENTS.md`.
+1. Add this repository as a local project in BB and open a new chat with a suitable provider. BB reads `.bb/AGENTS.md`; the main project rules are in the root `AGENTS.md`.
 2. Install [Elephant Goldfish for BB](https://github.com/Jehu/bb-elephant-goldfish) from BB Community in plugin settings, or run:
 
    ```sh
@@ -126,7 +113,7 @@ Start a new session after installation and verify the plugin’s capabilities an
 3. Open a new chat, register an existing Markdown spec in **Spec workspace**, select relevant context files, and start a review from the **Elephant Goldfish** tab.
 4. Read the findings and proposed diff before confirming any changes. The plugin asks for separate consent before its first BB worker review; workers have the tool and file permissions of their BB environment. The optional tool-less API reviewer needs separate configuration.
 
-The BB plugin is a community adaptation, separate from Google’s official Codex plugin. BB project skills are in `.bb/skills/`; keep them identical to `.agents/skills/` when editing them.
+BB project skills are in `.bb/skills/`.
 
 <a id="checks"></a>
 ## `✅` Checks [🔼](#top)
@@ -150,8 +137,7 @@ tests/             Lune tests, once added
 lune/              Setup and check scripts
 builds/            Local place snapshots (contents ignored by Git)
 docs/              Game design, architecture, decisions, and feature briefs
-.agents/skills/    Project skills for compatible agents
-.bb/               BB instructions and matching project skills
+.bb/               BB instructions and project skills
 ```
 
 This template starts locally. If I choose to publish it later, I can create a GitHub repository, push the files, and enable **Template repository** to make **Use this template** available.
