@@ -12,7 +12,7 @@ Follow the project's actual structure and the user's current Studio Script Sync 
 
 When the project has enough structure to benefit from it, create or update docs/PROJECT_STRUCTURE.md with significant directories and their Studio mappings. Document agreed UI conventions in docs/GUI.md when useful, and update these documents when relevant decisions change. Do not create speculative game folders or invent design decisions.
 
-Save generated image assets intended for the project under assets/images/; use descriptive names and add subfolders when useful. Keep project code under src/ and follow the actual Studio Script Sync mappings. Store local localization CSV tables under localization/; CSV files there are ignored by Git.
+Save generated image assets intended for the project under assets/images/; use descriptive names and add subfolders when useful. When generating or editing Roblox interface icons, use .bb/skills/roblox-icon/SKILL.md. Keep project code under src/ and follow the actual Studio Script Sync mappings. Store local localization CSV tables under localization/; CSV files there are ignored by Git.
 
 When the user requests a build or before serious changes to a place, follow the local place snapshot workflow in the README. Save the correct local place first, then copy it into builds/ with a new name; never claim that a cloud save, an unsaved place, or a copy of an older file contains the latest Studio changes. Ask for the local path or the necessary manual save when unavailable.
 
