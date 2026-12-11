@@ -11,6 +11,8 @@ This is a lightweight, project-owned workflow inspired by Elephant and Goldfish.
 
 For a small, straightforward request with clear existing behavior, the Game Elephant starts one worker to make the change and perform focused checks. Skip a separate Feature Elephant, written plan, Goldfish review, extra workers and unnecessary documentation. The Game Elephant inspects the result, commits the task's changes and reports the checks and limitations. If an active Feature Elephant already owns the relevant mechanic, it may handle a small follow-up directly without restarting the full cycle. Escalate to the substantial workflow if the change reveals significant uncertainty, broader effects or security-sensitive risks.
 
+For these small changes, give the worker only the task, relevant files and necessary current decisions. Read only context needed to implement the change safely; still consult the relevant Plane page when it is needed to understand or update a game decision. Prefer one appropriate focused check; do not add tests just to increase coverage. After a successful check, do not rerun it or expand verification unless code changes, a failure or a specific unresolved risk justifies it. If a check fails, fix the issue and rerun the affected check when feasible; otherwise report the failure. The coordinator reviews the worker's evidence without duplicating its successful checks. Give a short report of the change, the check and any limitation.
+
 For a substantial task: plan → fresh Goldfish review → address findings → implement → verify → report. Do not invent review results. Follow the user's approval requirements and do not ask for plan approval unless requested or genuinely necessary.
 
 Keep shared game design, roadmap, feature briefs and game decisions in Plane; find their pages through `docs/PLANE_PAGES.md`. Read the relevant current pages before planning or implementation and record agreed changes there. Before an authorized update, reread the page and preserve collaborators' edits. If access is unavailable or a conflict is uncertain, report it rather than inventing content or claiming an update succeeded. Keep technical architecture, folder structure, Studio mappings and technical decisions locally in `docs/`. Don't create lengthy specifications for simple tasks.
@@ -35,7 +37,7 @@ For larger independent tasks, use separate worktrees only when useful. Ensure th
 
 ## Tests
 
-Plan meaningful checks for significant gameplay logic, including expected behavior and important boundary or invalid-input cases. Add regression tests for bug fixes when practical; avoid tests that only duplicate implementation or add no useful coverage. Put Lune test scripts directly in `tests/` and run `lune run check`. Report passed, failed, skipped and unavailable checks, including when a useful test cannot run. Use Studio for behavior that depends on the Roblox engine or multiplayer.
+Plan meaningful checks for significant gameplay logic, including expected behavior and important boundary or invalid-input cases. Add regression tests for bug fixes when practical; avoid tests that only duplicate implementation or add no useful coverage. Put Lune test scripts directly in `tests/`. Run `lune run check` for substantial changes; for small, low-risk changes a focused check can be sufficient. Run Studio checks when needed for behavior that depends on the Roblox engine or multiplayer. Report passed, failed, skipped and unavailable checks, including when a useful test cannot run.
 
 ## Studio
 
