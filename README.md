@@ -32,7 +32,7 @@
 
 This is my personal starting point for Roblox development: a reusable repository template that brings game design, implementation, review, and project memory together. It is designed for use with BB, Roblox Studio, and shared game documentation in Plane.
 
-**The idea:** one long-running Game Elephant knows the game and starts a Feature Elephant child for substantial tasks. A fresh Goldfish child reviews the plan, and focused workers help implement it when useful. Plane pages preserve shared game decisions; local Markdown keeps the technical architecture and agent workflow.
+**The idea:** one long-running Game Elephant knows the game and coordinates the work. It delegates small changes to one worker and starts a Feature Elephant for substantial tasks. A fresh Goldfish child reviews substantial plans, and focused workers help implement them when useful. Plane pages preserve shared game decisions; local Markdown keeps the technical architecture and agent workflow.
 
 **Included:** Studio Script Sync, Rokit, Wally, Selene, StyLua, Lune, Luau Language Server, project skills, and an optional Studio MCP connection. The `src/` directory starts empty so I can choose my own game structure.
 
@@ -105,7 +105,7 @@ The output is `builds/my-place-001.rbxl`; the command creates the folder if need
 1. Start a long-lived **Game Elephant** chat and describe the game or task.
 2. For substantial work, the Game Elephant starts a **Feature Elephant** child to plan and coordinate the task.
 3. A fresh **Goldfish** child reviews the plan; the Feature Elephant addresses findings and assigns focused workers when useful.
-4. Review the result, record game decisions in Plane and technical decisions in `docs/`, and run the checks. Simple changes can be handled directly.
+4. Review the result, record game decisions in Plane and technical decisions in `docs/`, and run the checks. For a simple change, the Game Elephant delegates directly to one worker for implementation and focused verification. An active Feature Elephant can handle a small follow-up in its own scope without restarting the full cycle.
 
 The workflow uses BB child chats and needs no Elephant Goldfish plugin. A fresh chat does not isolate shared project files or create a security sandbox. See [Agent Workflow](docs/AGENT_WORKFLOW.md) for child-chat setup, workspace safety, and worktree guidance.
 
