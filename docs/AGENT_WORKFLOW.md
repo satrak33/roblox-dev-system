@@ -1,6 +1,6 @@
 # Simple BB agent workflow
 
-Describe the desired behavior in a project chat. For all but truly trivial edits, use [grill-me](../.bb/skills/grill-me/SKILL.md): inspect relevant code or Studio behavior and resolve open choices one at a time. If the user has already settled a choice, do not ask again.
+Describe the desired behavior in a project chat. For all but truly trivial edits, use [grill-me](../.bb/skills/grill-me/SKILL.md): inspect relevant code or Studio behavior and resolve open choices one at a time. Questions and answers are part of Grill Me; ask through BB's question interface as required by the skill. If the user has already settled a choice, do not ask again.
 
 Write a short plan covering the change and its verification. Implement the work the user has authorized, then always check the result and report what changed, checks run and limitations. Match the checks to the task: one focused check can be enough for a minor change; significant gameplay changes need meaningful tests when feasible and appropriate Studio checks. Automated tests are not mandatory for every small edit.
 

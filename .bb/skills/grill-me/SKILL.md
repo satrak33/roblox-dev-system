@@ -5,6 +5,8 @@ description: Interview the user relentlessly about a plan or design until reachi
 
 Interview me relentlessly about every aspect of this plan until we reach a shared understanding. Walk down each branch of the design tree, resolving dependencies between decisions one-by-one. For each question, provide your recommended answer.
 
-Ask the questions one at a time.
+Ask the questions one at a time using the user-question interface provided to the current agent by BB. Questions and the user's answers are part of Grill Me. Do not substitute an ordinary chat message for the BB question interface.
+
+If the BB question interface is unavailable, report the obstacle without presenting a chat message as a BB question. Pause work that depends on the missing answers; continue independent authorized work when possible. The `bb thread interactions answer` command answers an existing question; it does not create one.
 
 If a question can be answered by exploring the codebase, explore the codebase instead.
