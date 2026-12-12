@@ -1,6 +1,6 @@
 ---
 name: feature-execute
-description: Implement and verify a reviewed feature as the Feature Elephant.
+description: Implement and verify an authorized feature or change.
 ---
 
-Follow docs/AGENT_WORKFLOW.md. Start implementation after Goldfish review and the user's explicit approval of the plan. Use a Worker for a quick, specific investigation or an independent task that can run in parallel. Give each Worker a bounded scope and assign exclusive files for edits. Inspect the results and change diff, then verify the integrated behavior. Return to planning and obtain approval again if the scope, behavior, or risks materially change.
+Follow docs/AGENT_WORKFLOW.md. Implement the authorized plan and verify the integrated behavior with checks suited to the change. Use a worker or reviewer only when useful; give each a bounded scope and exclusive files for edits, and inspect their results. Clarify material scope or behavior changes with the user when needed.

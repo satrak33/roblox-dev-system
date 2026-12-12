@@ -16,7 +16,10 @@ end
 local function check(expectedSuccess: boolean, expectedOutput: string): string
 	local result = process.exec("lune", { "run", "check" }, { cwd = fixture })
 	local output = result.stdout .. result.stderr
-	assert(result.ok == expectedSuccess, "Unexpected check result:\n" .. output)
+	assert(
+		result.ok == expectedSuccess,
+		("Unexpected check result (expected %q):\n%s"):format(expectedOutput, output)
+	)
 	assert(
 		output:find(expectedOutput, 1, true),
 		("Missing %q in:\n%s"):format(expectedOutput, output)
@@ -77,6 +80,19 @@ event:FireServer(rules.score)
 	write(nestedSpecPath, 'error("nested failure reached")\n')
 	check(false, "nested failure reached")
 	fs.removeFile(fixture .. "/" .. nestedSpecPath)
+
+	local inferredPath = "src/server/Inferred.luau"
+	local inferredCode = 'local value = workspace:FindFirstChild("Part")\nreturn value.Position\n'
+	write(inferredPath, inferredCode)
+	check(true, "Available checks passed")
+	fs.removeFile(fixture .. "/" .. inferredPath)
+
+	local modeCode = 'local value\nvalue = 1\nreturn "hello " + value\n'
+	write(inferredPath, modeCode)
+	check(true, "Available checks passed")
+	write(inferredPath, "--!strict\n" .. modeCode)
+	check(false, "TypeError")
+	fs.removeFile(fixture .. "/" .. inferredPath)
 
 	local invalidType = 'local function score(): number\n\treturn "wrong"\nend\n\nreturn score\n'
 	for _, path in { "src/server/TypeProbe.luau", "src/custom/deep/TypeProbe.lua" } do

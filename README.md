@@ -32,7 +32,7 @@
 
 This is my personal starting point for Roblox development: a reusable repository template that brings game design, implementation, review, and project memory together. It is designed for use with BB, Roblox Studio, and shared game documentation in Plane.
 
-**The idea:** work directly with a Feature Elephant for each feature. A fresh Goldfish child reviews the plan before implementation. A Worker helps when a quick investigation or independent parallel task would save time. Plane pages preserve shared game decisions, and local Markdown keeps the technical architecture and agent workflow.
+**The idea:** clarify the task, make a short plan, implement it and verify the result. An independent reviewer or worker can help when useful. Plane pages preserve shared game decisions, and local Markdown keeps the technical architecture and agent workflow.
 
 **Included:** Studio Script Sync, Rokit, Wally, Selene, StyLua, Lune, Luau Language Server, project skills, and an optional Studio MCP connection. The `src/` directory starts empty so I can choose my own game structure.
 
@@ -100,25 +100,24 @@ On request or before serious changes to a place, use this workflow to copy the l
 The output is `builds/my-place-001.rbxl`; the command creates the folder if needed and refuses to replace an existing snapshot. Use `.rbxlx` for both names when the source is `.rbxlx`. This is a byte-for-byte copy of an existing saved file, not a game compiled from `src/`: it cannot include unsaved Studio changes. A place opened from Roblox is saved back to Roblox by `save_place`, not exported to a local file. The command does not publish the game or validate the snapshot in Studio.
 
 <a id="agent-workflow"></a>
-## `🐘` Agent Workflow [🔼](#top)
+## `🧭` Agent Workflow [🔼](#top)
 
-### `💬┃Feature Elephant, Goldfish & Worker`
+### `💬┃From Idea to Checked Change`
 
-1. Open a **Feature Elephant** chat and describe the behavior you want. It uses the bundled [grill-me skill](.bb/skills/grill-me/SKILL.md) to clarify open decisions, then writes a short plan.
-2. A fresh **Goldfish** child reviews the plan. The Feature Elephant addresses the findings and shows you the resulting plan.
-3. Approve the plan in the Feature Elephant chat to start implementation. A **Worker** can help with a quick investigation or independent parallel task when needed.
-4. The Feature Elephant verifies the result and shows what changed and which checks ran. Keep small follow-ups covered by the approved plan in the same chat.
+1. Describe the task. Except for trivial edits, the agent uses [grill-me](.bb/skills/grill-me/SKILL.md) to clarify open choices, without repeating settled answers.
+2. The agent writes a short plan and implements the authorized work.
+3. The agent verifies the result with checks appropriate to the change and reports the outcome and limitations. A separate reviewer or worker can help when useful.
 
-The workflow uses BB child chats and needs no Elephant Goldfish plugin. A fresh chat does not isolate shared project files or create a security sandbox. See [Agent Workflow](docs/AGENT_WORKFLOW.md) for child-chat setup, workspace safety, and worktree guidance.
+See [Agent Workflow](docs/AGENT_WORKFLOW.md) for child-chat setup, workspace safety, and worktree guidance.
 
 <a id="bb-setup"></a>
 ## `🫧` BB Setup [🔼](#top)
 
 1. Add this repository as a local project in BB and open a new chat with a suitable provider. BB reads project instructions from `.bb/AGENTS.md`.
-2. Describe the feature directly to the Feature Elephant. Its Goldfish review and any Worker tasks appear in visible BB child chats.
-3. Check the result with the Feature Elephant in the original chat.
+2. Describe the task in the project chat and resolve any open choices.
+3. Review the implementation and verification results in that chat.
 
-BB project skills are in `.bb/skills/`. See [model preferences](.bb/MODELS.md) for model selection, including ChatGPT and Muse/Ember. Select the Feature Elephant's model in BB. The workflow uses BB's built-in child chats.
+BB project skills are in `.bb/skills/`. See [model preferences](.bb/MODELS.md) for model selection, including ChatGPT and Muse/Ember. Child chats are optional.
 
 <a id="checks"></a>
 ## `✅` Checks [🔼](#top)
@@ -128,6 +127,8 @@ lune run check
 ```
 
 This runs StyLua, Selene and Luau type analysis across `src/`, and the Lune tests. Empty or missing source directories and tests are reported as skipped. The analyzer checks every source directory, including directories outside the Script Sync mappings.
+
+The default Luau analysis mode is `nonstrict`; explicit `--!strict` directives still apply to individual files. Type analysis remains enabled and can report real type errors.
 
 The generated sourcemap describes the mapped scripts and folders. When accessing an object that exists only in the place, you can use `WaitForChild` and an `IsA` check to give the type analyzer its class. Check the actual object and hierarchy in Studio.
 
