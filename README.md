@@ -118,7 +118,7 @@ The workflow uses BB child chats and needs no Elephant Goldfish plugin. A fresh 
 2. Describe the feature directly to the Feature Elephant. Its Goldfish review and any Worker tasks appear in visible BB child chats.
 3. Check the result with the Feature Elephant in the original chat.
 
-BB project skills are in `.bb/skills/`. See [model preferences](.bb/MODELS.md) for role defaults and optional choices, including Muse Ember through OpenCode. Select the Feature Elephant's model in BB. The workflow uses BB's built-in child chats.
+BB project skills are in `.bb/skills/`. See [model preferences](.bb/MODELS.md) for model selection, including ChatGPT and Muse/Ember. Select the Feature Elephant's model in BB. The workflow uses BB's built-in child chats.
 
 <a id="checks"></a>
 ## `✅` Checks [🔼](#top)
