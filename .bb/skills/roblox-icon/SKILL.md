@@ -5,7 +5,9 @@ description: Generate or edit icons for a Roblox game's interface.
 
 # Roblox icons
 
-Create or edit the requested icon using the available image-generation tool. Follow the user's reference and the game's existing visual style, proportions, and color palette when provided.
+Create or edit the requested icon using ChatGPT Image Generation. Follow the user's reference and the game's existing visual style, proportions, and color palette when provided.
+
+When generating multiple icons, prefer generating them together as an atlas where practical, with consistent sizing and enough separation to extract individual icons if needed.
 
 Unless the user asks for a background or a design that requires one, request an icon with a transparent background. Explicitly tell the image generator that all intended empty spaces and holes inside the icon must also be transparent, with no white or colored fills or fake checkerboard background. Preserve intentional white or light-colored parts of the artwork. Use a transparent-background setting when the tool offers one.
 
