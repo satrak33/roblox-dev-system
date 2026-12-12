@@ -3,6 +3,7 @@ ServerPackages/
 builds/*
 !builds/.gitkeep
 globalTypes.d.luau
+/.check-*.sourcemap.json
 *.rbxl.lock
 .DS_Store
 

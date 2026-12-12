@@ -73,6 +73,8 @@ Change the package name in `wally.toml` for your game. Keep `wally.lock` in Git;
 3. Review any differences before applying them and choose the correct source for each change.
 4. Save the place, run Play, and inspect Script Analysis and Output. Script Sync is bidirectional; review conflicts when switching branches or reopening Studio.
 
+List the same folder mappings in [script-sync.json](script-sync.json) so the command-line analyzer can resolve requires through the Studio hierarchy. Each key is a directory under `src/` and each value is a slash-separated path starting with a Studio service name. The starter mappings are `src/shared` → `ReplicatedStorage`, `src/client` → `StarterPlayer/StarterPlayerScripts`, and `src/server` → `ServerScriptService`. Replace or remove entries to match your place. Use `{}` if you have no mapped folders yet. Directories that do not exist are skipped.
+
 Script Sync covers scripts and folders, not models, parts, attributes, or tags. Save and manage the place separately. Wally packages in `Packages/` are not automatically installed into Studio; arrange and test their Studio integration before using them in game code. See the [Studio Script Sync documentation](https://create.roblox.com/docs/scripting/sync) for details.
 
 <a id="game-documentation"></a>
@@ -125,13 +127,15 @@ BB project skills are in `.bb/skills/`. See [model preferences](.bb/MODELS.md) f
 lune run check
 ```
 
-This runs StyLua, Selene on `src`, Luau type analysis on `src/shared` and `src/client`, and the Lune tests. Empty or missing source directories and tests are reported as skipped.
+This runs StyLua, Selene and Luau type analysis across `src/`, and the Lune tests. Empty or missing source directories and tests are reported as skipped. The analyzer checks every source directory, including directories outside the Script Sync mappings.
+
+The generated sourcemap describes the mapped scripts and folders. When accessing an object that exists only in the place, you can use `WaitForChild` and an `IsA` check to give the type analyzer its class. Check the actual object and hierarchy in Studio.
 
 ### `🧪┃Unit Tests`
 
-Add Lune test scripts with the `.luau` extension directly inside `tests/`; `lune run check` runs each one, and a failing script fails the check. The current runner does not discover tests in subfolders. Use tests for meaningful game rules, their boundaries and regression cases when practical, rather than adding tests for every trivial change. The template starts with no game code or unit tests.
+Name Lune test scripts `*.spec.luau` anywhere under `tests/`. The check runs them in path order and returns an error when a test fails. Put helper modules in `tests/helpers/` and require them from your tests. If you used an older version of this template, rename your existing test scripts from `*.luau` to `*.spec.luau`. The runner prints a warning for skipped root-level `.luau` files. The template starts with no game code or unit tests.
 
-Lune tests are useful for logic that can run outside Roblox, but do not exercise the Roblox engine, UI, Script Sync, RemoteEvents, or multiplayer. Test those behaviors in Studio and report anything that could not be checked. Only `src/shared` and `src/client` are included in command-line type analysis; for other folder names, adjust `lune/check.luau`. Use Studio’s Script Analysis for server code. Automated architecture enforcement is not included yet.
+Use Lune to test game rules, edge cases and regressions. Test the Roblox engine, UI, Script Sync, RemoteEvents and multiplayer in Studio. To run the template checker's own regression suite after setup, use `lune run lune/tests/check.spec.luau`.
 
 <a id="structure"></a>
 ## `💽` Structure [🔼](#top)
@@ -141,7 +145,8 @@ src/               Starting point for project code and synced scripts
 assets/images/     Generated images intended for the project
 localization/      Local localization CSV tables (CSV files ignored by Git)
 tests/             Lune tests, once added
-lune/              Setup and check scripts
+lune/              Setup and check scripts, plus checker regression tests
+script-sync.json   Folder mappings for command-line analysis
 builds/            Local place snapshots (contents ignored by Git)
 docs/              Plane page index, local technical architecture and agent workflow
 .bb/               BB instructions and project skills

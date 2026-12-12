@@ -39,7 +39,7 @@ For larger independent tasks, use separate worktrees when useful. Start them fro
 
 ## Tests
 
-Plan meaningful checks for gameplay logic and add regression tests for bug fixes when practical. Put Lune test scripts directly in `tests/`. Run `lune run check` for substantial changes and use Studio for engine or multiplayer behavior. When a focused check covers a small change, rerun it only after a code change, failure or specific unresolved risk. Report passed, failed, skipped and unavailable checks to the user.
+Plan meaningful checks for gameplay logic and add regression tests for bug fixes when practical. Name Lune test scripts `*.spec.luau` anywhere under `tests/`. Run `lune run check` for substantial changes and use Studio for engine or multiplayer behavior. When a focused check covers a small change, rerun it only after a code change, failure or specific unresolved risk. Report passed, failed, skipped and unavailable checks to the user.
 
 ## Studio
 
