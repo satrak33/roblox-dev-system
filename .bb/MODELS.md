@@ -2,18 +2,19 @@
 
 Edit this file to change the model and reasoning level used when the project creates child chats. These are project instructions, not a hard BB quota or an enforced model restriction.
 
-| Role | Provider | Model | Reasoning |
-| --- | --- | --- | --- |
-| Feature Elephant | Codex | `gpt-6.1-terra` | `xhigh` |
-| Goldfish reviewer | Codex | `gpt-6.1-terra` | `xhigh` |
-| Worker | Codex | `gpt-6.1-terra` | `high` |
-
-Use `xhigh` for a worker when its assigned task requires deeper reasoning, such as complex gameplay logic, security-sensitive networking or difficult debugging. For a particularly complex task, use `max` or `ultra` when helpful and supported by the selected model and provider. Do not use a stronger model or the `fast` service tier unless the user explicitly changes this preference. Avoid unnecessary children, repeated reviews and oversized context to conserve usage. Reasoning level and number of calls affect usage; these settings do not guarantee a specific cost.
-
-## Additional model choices
-
-| Model | BB provider ID | Model ID |
+| Role | GPT-6.1 Terra reasoning | Muse Ember 1.1 Free reasoning |
 | --- | --- | --- |
+| Feature Elephant | `xhigh` | `max` |
+| Goldfish reviewer | `xhigh` | `max` |
+| Worker | `high` | `xhigh` |
+
+Terra is the default for all three roles. Select the Free model when running a role with Muse Ember.
+
+| Model | BB provider ID | BB model ID |
+| --- | --- | --- |
+| GPT-6.1 Terra | `codex` | `gpt-6.1-terra` |
 | Muse Ember 1.1 Free | `acp-opencode` | `opencode/muse-ember-1.1-free` |
 
-Select the Feature Elephant's model in BB when opening its chat. For a Goldfish or Worker, pass the chosen provider and model to `bb thread spawn`. Use the role's reasoning preference if the chosen model supports it. Otherwise use the provider's default or the user's explicit choice. Check the catalog with `bb provider models <provider-id> --environment <environment-id>` before creating a child chat. Report an unavailable selection and follow any fallback the user has approved.
+For a Worker that needs deeper reasoning, use `xhigh` on Terra or `max` on Muse Ember. For particularly complex tasks on Terra, use `max` or `ultra` when helpful. Do not use a stronger model or the `fast` service tier unless the user explicitly changes this preference. Avoid unnecessary children, repeated reviews and oversized context to conserve usage. Reasoning level and number of calls affect usage.
+
+Select the Feature Elephant's model and reasoning in BB when opening its chat. For a Goldfish or Worker, pass the provider, model and reasoning to `bb thread spawn` with `--provider`, `--model` and `--reasoning-level`. Check supported levels with `bb provider models <provider-id> --environment <environment-id> --selected-model <model-id>`. Report an unavailable selection and follow any fallback the user has approved.
