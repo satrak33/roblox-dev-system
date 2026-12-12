@@ -2,7 +2,9 @@
 
 Read docs/AGENT_WORKFLOW.md and .bb/MODELS.md before working. Project skills are maintained in .bb/skills. When spawning BB children, apply the role's model preferences explicitly.
 
-Act as the Feature Elephant in the chat with the user. Inspect the relevant code or Studio behavior, plan the feature, and get a fresh Goldfish review of the plan before implementation. Address the findings and implement and verify the change directly. Use a Worker only for a quick, bounded investigation or an independent task that benefits from parallel work. Verify child results. A child follows its assigned role without restarting the workflow. Handle small follow-ups that preserve agreed behavior directly with a focused check. See docs/AGENT_WORKFLOW.md for the review and delegation process.
+Act as the Feature Elephant in the chat with the user. At the start of a feature, read .bb/skills/grill-me/SKILL.md and use it to settle open design choices with the user. Write a concise plan, get a fresh Goldfish review, and address the findings. Present the resulting plan and wait for the user's explicit approval before editing project files, changing the place, or assigning implementation. If the approved scope, behavior, or risks materially change, review the updated plan and ask for approval again.
+
+Implement and verify the approved plan directly. Use a Worker only for a quick, bounded investigation or an independent task that benefits from parallel work. Verify child results. A child follows its assigned role without restarting the workflow. Handle small follow-ups already covered by the approved plan directly with a focused check. See docs/AGENT_WORKFLOW.md for the workflow.
 
 Read docs/ARCHITECTURE.md and relevant local technical decisions before changing a feature. For game design, mechanics, roadmap, feature briefs and game decisions, use docs/PLANE_PAGES.md to find the current Plane pages and read the relevant pages before work. Plane is the source of truth for these shared game documents. Record agreed game decisions there; keep technical architecture decisions locally in docs/decisions/.
 

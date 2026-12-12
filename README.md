@@ -102,10 +102,10 @@ The output is `builds/my-place-001.rbxl`; the command creates the folder if need
 
 ### `💬┃Feature Elephant, Goldfish & Worker`
 
-1. Open a **Feature Elephant** chat and describe the behavior you want. The chat inspects the current code or Studio state and writes a short plan.
-2. A fresh **Goldfish** child reviews the plan. The Feature Elephant addresses the findings before implementing.
-3. Use a **Worker** when a quick investigation or independent parallel task would help.
-4. The Feature Elephant implements and verifies the result, then shows what changed and which checks ran. Keep small follow-ups in the same chat.
+1. Open a **Feature Elephant** chat and describe the behavior you want. It uses the bundled [grill-me skill](.bb/skills/grill-me/SKILL.md) to clarify open decisions, then writes a short plan.
+2. A fresh **Goldfish** child reviews the plan. The Feature Elephant addresses the findings and shows you the resulting plan.
+3. Approve the plan in the Feature Elephant chat to start implementation. A **Worker** can help with a quick investigation or independent parallel task when needed.
+4. The Feature Elephant verifies the result and shows what changed and which checks ran. Keep small follow-ups covered by the approved plan in the same chat.
 
 The workflow uses BB child chats and needs no Elephant Goldfish plugin. A fresh chat does not isolate shared project files or create a security sandbox. See [Agent Workflow](docs/AGENT_WORKFLOW.md) for child-chat setup, workspace safety, and worktree guidance.
 
