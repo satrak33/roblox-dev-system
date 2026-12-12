@@ -1,6 +1,6 @@
 ---
 name: feature-review
-description: Review a feature plan or implementation with a fresh BB child chat.
+description: Get a fresh Goldfish review of a feature plan.
 ---
 
-Follow docs/AGENT_WORKFLOW.md. Give a fresh Goldfish child the task, plan or actual changes, and essential evidence. Ask for concrete risks and missing checks without editing files. Verify it finished, inspect and resolve its findings, and report any review or testing limitations.
+Follow docs/AGENT_WORKFLOW.md. Give a fresh Goldfish child the task, plan and essential evidence. Ask for concrete gaps in behavior, risks and missing checks. Goldfish reports findings without editing files. The Feature Elephant reads and addresses those findings before implementing. Review the final diff separately when the user requests it or the change leaves a specific risk unresolved.

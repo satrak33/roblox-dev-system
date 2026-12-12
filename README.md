@@ -32,7 +32,7 @@
 
 This is my personal starting point for Roblox development: a reusable repository template that brings game design, implementation, review, and project memory together. It is designed for use with BB, Roblox Studio, and shared game documentation in Plane.
 
-**The idea:** one long-running Game Elephant knows the game and coordinates the work. It delegates small changes to one worker and starts a Feature Elephant for substantial tasks. A fresh Goldfish child reviews substantial plans, and focused workers help implement them when useful. Plane pages preserve shared game decisions; local Markdown keeps the technical architecture and agent workflow.
+**The idea:** work directly with a Feature Elephant for each feature. A fresh Goldfish child reviews the plan before implementation. A Worker helps when a quick investigation or independent parallel task would save time. Plane pages preserve shared game decisions, and local Markdown keeps the technical architecture and agent workflow.
 
 **Included:** Studio Script Sync, Rokit, Wally, Selene, StyLua, Lune, Luau Language Server, project skills, and an optional Studio MCP connection. The `src/` directory starts empty so I can choose my own game structure.
 
@@ -100,12 +100,12 @@ The output is `builds/my-place-001.rbxl`; the command creates the folder if need
 <a id="agent-workflow"></a>
 ## `🐘` Agent Workflow [🔼](#top)
 
-### `💬┃Elephants & Goldfish`
+### `💬┃Feature Elephant, Goldfish & Worker`
 
-1. Start a long-lived **Game Elephant** chat and describe the game or task.
-2. For substantial work, the Game Elephant starts a **Feature Elephant** child to plan and coordinate the task.
-3. A fresh **Goldfish** child reviews the plan; the Feature Elephant addresses findings and assigns focused workers when useful.
-4. Review the result, record game decisions in Plane and technical decisions in `docs/`, and run the checks. For a simple change, the Game Elephant delegates directly to one worker for implementation and focused verification. An active Feature Elephant can handle a small follow-up in its own scope without restarting the full cycle.
+1. Open a **Feature Elephant** chat and describe the behavior you want. The chat inspects the current code or Studio state and writes a short plan.
+2. A fresh **Goldfish** child reviews the plan. The Feature Elephant addresses the findings before implementing.
+3. Use a **Worker** when a quick investigation or independent parallel task would help.
+4. The Feature Elephant implements and verifies the result, then shows what changed and which checks ran. Keep small follow-ups in the same chat.
 
 The workflow uses BB child chats and needs no Elephant Goldfish plugin. A fresh chat does not isolate shared project files or create a security sandbox. See [Agent Workflow](docs/AGENT_WORKFLOW.md) for child-chat setup, workspace safety, and worktree guidance.
 
@@ -113,10 +113,10 @@ The workflow uses BB child chats and needs no Elephant Goldfish plugin. A fresh 
 ## `🫧` BB Setup [🔼](#top)
 
 1. Add this repository as a local project in BB and open a new chat with a suitable provider. BB reads project instructions from `.bb/AGENTS.md`.
-2. Ask the chat to act as Game Elephant and describe your game or the task. For substantial work, it can create visible child chats through BB; it should report if delegation is unavailable.
-3. Follow the plan, reviewer findings and implementation in the child chats. The coordinator checks the results and reports back.
+2. Describe the feature directly to the Feature Elephant. Its Goldfish review and any Worker tasks appear in visible BB child chats.
+3. Check the result with the Feature Elephant in the original chat.
 
-BB project skills are in `.bb/skills/`. Edit `.bb/MODELS.md` to adjust the model preferences for each role; select the main chat's model in BB. No additional workflow plugin is required.
+BB project skills are in `.bb/skills/`. See [model preferences](.bb/MODELS.md) for role defaults and optional choices, including Muse Ember through OpenCode. Select the Feature Elephant's model in BB. The workflow uses BB's built-in child chats.
 
 <a id="checks"></a>
 ## `✅` Checks [🔼](#top)

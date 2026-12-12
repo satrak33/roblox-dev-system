@@ -1,6 +1,6 @@
 ---
 name: feature-execute
-description: Coordinate implementation of a planned feature with BB workers.
+description: Implement and verify a reviewed feature as the Feature Elephant.
 ---
 
-Follow docs/AGENT_WORKFLOW.md. After the plan review, assign clearly bounded, non-overlapping tasks to BB child workers when useful. Select their environment deliberately and provide acceptance criteria. Inspect their results and changes, integrate as needed, and run appropriate checks. Report failed or unavailable delegation honestly.
+Follow docs/AGENT_WORKFLOW.md. Implement the plan after Goldfish review. Use a Worker for a quick, specific investigation or an independent task that can run in parallel. Give each Worker a bounded scope and assign exclusive files for edits. Inspect the results and change diff, then verify the integrated behavior.
