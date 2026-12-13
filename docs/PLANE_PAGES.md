@@ -1,8 +1,8 @@
 # Shared game documentation in Plane
 
-Plane is the source of truth for the shared game documents below. This file is only an index; it does not sync page contents. Create the pages in your Plane project and replace each placeholder with its link. Add feature pages and update links here as the game grows. Give collaborators and the agent account appropriate access.
+Plane is the source of truth for the shared game documents below. This file indexes the pages. Create them in your Plane project and replace each placeholder with its link. If the connector supplies IDs without a link, record the workspace slug, project ID, and page ID. Add feature pages and update references here as the game grows. Give collaborators and the agent account appropriate access.
 
-| Page | Purpose | Link |
+| Page | Purpose | Plane reference |
 | --- | --- | --- |
 | Game design | Vision, audience, core loop, rules and open questions | Not configured |
 | Roadmap | Agreed milestones and priorities | Not configured |

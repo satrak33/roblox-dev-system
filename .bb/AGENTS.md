@@ -14,9 +14,9 @@ Follow the project's actual structure and the user's current Studio Script Sync 
 
 When the project has enough structure to benefit from it, create or update docs/PROJECT_STRUCTURE.md with significant directories and their Studio mappings. Document agreed UI conventions in docs/GUI.md when useful, and update these documents when relevant decisions change. Do not create speculative game folders or invent design decisions.
 
-Save generated image assets intended for the project under assets/images/ with descriptive names. For Roblox game covers, 16:9 thumbnails and 1:1 game icons, use .bb/skills/roblox-thumbnail/SKILL.md. Prioritize 16:9 when preparing both. For in-game interface icons, use .bb/skills/roblox-icon/SKILL.md.
+Save generated image assets under `assets/images/` with descriptive names. Use `.bb/skills/roblox-thumbnail/SKILL.md` for game covers, 16:9 thumbnails and 1:1 store icons. Prioritize 16:9 when preparing both formats. Use `.bb/skills/roblox-icon/SKILL.md` for in-game interface icons.
 
-Keep project code under src/ and follow the actual Studio Script Sync mappings. Store local localization CSV tables under localization/; CSV files there are ignored by Git.
+Keep project code under `src/` and follow the actual Studio Script Sync mappings. Store local CSV and JSON localization exports under `localization/`, where Git ignores both formats.
 
 When the user requests a build or before serious changes to a place, follow the local place snapshot workflow in the README. Save the correct local place first, then copy it into builds/ with a new name; never claim that a cloud save, an unsaved place, or a copy of an older file contains the latest Studio changes. Ask for the local path or the necessary manual save when unavailable.
 
@@ -26,4 +26,6 @@ For significant gameplay logic, add meaningful unit tests for expected behavior 
 
 Use server authority; validate every remote input and rate limit sensitive actions. Never trust client state. Keep shared code free of server-only dependencies. Luau defaults to nonstrict; use explicit types or a file's --!strict directive when useful. Do not treat Lune tests as Roblox engine or multiplayer tests. Choose checks proportional to the change: for a small, low-risk change, use one focused check when it covers the relevant behavior; for substantial changes, run lune run check from the repository root and add Studio checks when needed. Do not repeat successful checks without a new change, failure or unresolved concern. Report passed, failed, skipped and unavailable checks and untested behavior. Do not merge without authorization. Never push or publish without the owner's explicit consent.
 
-When dispatching a reviewer, use a new BB chat, supply the plan and necessary evidence, and verify it actually returned a review. A fresh conversation does not isolate project instructions, files or permissions; describe it as a fresh-context review, not a security sandbox or official EGM review.
+Handle `pcall` failures explicitly. Recover if the failure is expected and there is a defined fallback, log unexpected failures with context, or return the error to the caller that handles it. In cleanup, prefer checking the relevant state before invoking the operation.
+
+When the user asks for a subagent or reviewer in BB, use a new BB thread (`bb thread spawn`) and apply `.bb/MODELS.md`. Give reviewers the plan and necessary evidence, and verify that they returned a review. A fresh BB thread shares project instructions, files, and permissions.

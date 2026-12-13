@@ -37,9 +37,9 @@ local function verify()
 	for _, filename in
 		{
 			".luaurc",
+			".styluaignore",
 			"globalTypes.d.luau",
 			"rokit.toml",
-			"script-sync.json",
 			"selene.toml",
 			"stylua.toml",
 			"lune/check.luau",
@@ -52,6 +52,14 @@ local function verify()
 		fs.copy("roblox.yml", fixture .. "/roblox.yml")
 	end
 	fs.writeDir(fixture .. "/Packages")
+	fs.writeFile(
+		fixture .. "/script-sync.json",
+		serde.encode("json", {
+			["src/shared"] = "ReplicatedStorage",
+			["src/client"] = "StarterPlayer/StarterPlayerScripts",
+			["src/server"] = "ServerScriptService",
+		})
+	)
 	local emptyOutput = check(true, "skipping Selene and Luau type analysis")
 	assert(emptyOutput:find("No Lune tests found", 1, true))
 
@@ -67,6 +75,9 @@ event:FireServer(rules.score)
 	write(client, clientCode("Rules"))
 	write("src/shared/Rules/init.luau", "return { score = require(script.Bonus) }\n")
 	write("src/shared/Rules/Bonus.luau", "return 5\n")
+	local dependencyCode = 'local unused:number = "wrong"\nreturn 5\n'
+	write("src/shared/Packages/Dependency.luau", dependencyCode)
+	write("src/server/ServerPackages/Dependency.luau", dependencyCode)
 	write("tests/A.spec.luau", 'print("root spec ran")\n')
 	write("tests/unit/B.spec.luau", 'print("nested spec ran")\n')
 	write("tests/legacy.luau", 'error("legacy script executed")\n')
