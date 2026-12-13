@@ -22,10 +22,16 @@ A [third-party survey of 905 chart thumbnails](https://dev.to/clipclip/what-the-
 
 Choose a gameplay capture when the spatial puzzle itself is the hook. Use a staged render for a fleeting expression or hard-to-capture interaction. An illustration can simplify a noisy environment if it preserves the game's recognizable shapes and capabilities. For text, try the scene without words first. A short phrase earns space when it communicates a real rule the picture cannot show.
 
+## From wide scene to square icon
+
+Keep one distinctive shape and one color relationship across both formats. For the bridge example, the wide frame shows the switch, the gap and both players. In the square, bring the avatar's hand and yellow switch forward, with the matching bridge folding up behind them against blue. A center crop would keep the gap and lose both players.
+
+The [Roblox icon guide](https://create.roblox.com/docs/production/publishing/experience-icons) calls for a square image of at least 512×512 pixels. At 150×150, check whether the game's identity survives without reading fine text. Roblox displays one game icon per locale. Home thumbnail personalization applies to the wide images.
+
 ## Review before delivery
 
-1. View the image at roughly 320×180 and then 160×90. These are practical review sizes. Can you name the action and its consequence without the title? If the answer is only “a surprised avatar,” enlarge the cause or redirect the gaze.
-2. Hide the bottom strip to simulate metadata. Check whether the route, object, expression and necessary words survive. Roblox warns about overlap without specifying a universal safe percentage in its [thumbnail guide](https://create.roblox.com/docs/production/publishing/thumbnails).
+1. View wide thumbnails at roughly 320×180 and then 160×90. These are practical review sizes. Can you name the action and its consequence without the title? If the answer is only “a surprised avatar,” enlarge the cause or redirect the gaze.
+2. Hide the bottom strip of each wide thumbnail to simulate metadata. Check whether the route, object, expression and necessary words survive. Roblox warns about overlap without specifying a universal safe percentage in its [thumbnail guide](https://create.roblox.com/docs/production/publishing/thumbnails).
 3. Compare the frame with the actual release. Remove impossible scales, fake UI, giveaways and borrowed branding. Follow [Roblox discovery guidance](https://create.roblox.com/docs/discovery) on originality and accurate expectations.
 4. Check the guide's broad-audience rules even for a mature game. Avoid graphic horror, violent contact, crosshairs, depictions of gambling in use and other restricted imagery. Use the current official list for edge cases.
 

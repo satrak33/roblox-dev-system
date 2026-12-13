@@ -14,7 +14,7 @@ Follow the project's actual structure and the user's current Studio Script Sync 
 
 When the project has enough structure to benefit from it, create or update docs/PROJECT_STRUCTURE.md with significant directories and their Studio mappings. Document agreed UI conventions in docs/GUI.md when useful, and update these documents when relevant decisions change. Do not create speculative game folders or invent design decisions.
 
-Save generated image assets intended for the project under assets/images/ with descriptive names. For Roblox game covers and wide 16:9 thumbnails, use .bb/skills/roblox-thumbnail/SKILL.md. For Roblox interface icons, use .bb/skills/roblox-icon/SKILL.md. Neither workflow covers square game icons.
+Save generated image assets intended for the project under assets/images/ with descriptive names. For Roblox game covers, 16:9 thumbnails and 1:1 game icons, use .bb/skills/roblox-thumbnail/SKILL.md. Prioritize 16:9 when preparing both. For in-game interface icons, use .bb/skills/roblox-icon/SKILL.md.
 
 Keep project code under src/ and follow the actual Studio Script Sync mappings. Store local localization CSV tables under localization/; CSV files there are ignored by Git.
 

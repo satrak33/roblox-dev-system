@@ -119,9 +119,11 @@ See [Agent Workflow](docs/AGENT_WORKFLOW.md) for child-chat setup, workspace saf
 
 BB project skills are in `.bb/skills/`. See [model preferences](.bb/MODELS.md) for model selection, including ChatGPT and Muse/Ember. Child chats are optional.
 
-### Game thumbnails
+### Game thumbnails and icons
 
-Ask “Make a cover for our Roblox game” or “Сделай обложку для нашей игры”. The [roblox-thumbnail skill](.bb/skills/roblox-thumbnail/SKILL.md) reviews project materials and current games with similar mechanics. It shows three separate 16:9 sketches with short explanations, references and a recommendation. Choose one or more, for example “Finish A and C”. The agent saves only the selected finals to `assets/images/thumbnails/`. Uploading is a separate action.
+Ask “Make a cover for our Roblox game” or “Сделай обложку для нашей игры”. The [roblox-thumbnail skill](.bb/skills/roblox-thumbnail/SKILL.md) reviews project materials and similar games, then shows three separate 16:9 sketches with explanations, references, a recommendation and a proposed square composition for each. Choose one or more, for example “Finish A and C, use C for the icon”.
+
+The agent finishes wide thumbnails first in `assets/images/thumbnails/`, then creates one matching 1:1 game icon in `assets/images/game-icons/` from the first selected idea unless you specify another. Request a single format to get three sketches and selected finals in that format alone. Uploading is a separate action.
 
 See the [research and examples](.bb/skills/roblox-thumbnail/references/research.md) for composition and testing advice. Use [roblox-icon](.bb/skills/roblox-icon/SKILL.md) for in-game interface icons.
 
