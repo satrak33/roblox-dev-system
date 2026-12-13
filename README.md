@@ -117,7 +117,7 @@ See [Agent Workflow](docs/AGENT_WORKFLOW.md) for child-chat setup, workspace saf
 2. Describe the task in the project chat and resolve any open choices.
 3. Review the implementation and verification results in that chat.
 
-BB project skills are in `.bb/skills/`. See [model preferences](.bb/MODELS.md) for model selection, including ChatGPT and Muse/Ember. Child chats are optional.
+BB project skills are in `.bb/skills/`, including [game thumbnails and store icons](.bb/skills/roblox-thumbnail/SKILL.md), [in-game UI icons](.bb/skills/roblox-icon/SKILL.md), and [localization](.bb/skills/roblox-localization/SKILL.md). See [model preferences](.bb/MODELS.md) for model selection, including ChatGPT and Muse/Ember. Child chats are optional.
 
 <a id="checks"></a>
 ## `✅` Checks [🔼](#top)
@@ -126,7 +126,7 @@ BB project skills are in `.bb/skills/`. See [model preferences](.bb/MODELS.md) f
 lune run check
 ```
 
-This runs StyLua, Selene and Luau type analysis across `src/`, and the Lune tests. Empty or missing source directories and tests are reported as skipped. The analyzer checks every source directory, including directories outside the Script Sync mappings.
+This runs StyLua, Selene, Luau type analysis, and the Lune tests. Empty or missing source directories and tests are reported as skipped. The analyzer checks source directories outside the Script Sync mappings too. All three tools skip Wally's `Packages/` and `ServerPackages/` directories. If your project contains other vendored or generated code, set precise paths in `.styluaignore`, `selene.toml`, or `lune/check.luau` for the checks that need exclusions.
 
 The default Luau analysis mode is `nonstrict`; explicit `--!strict` directives still apply to individual files. Type analysis remains enabled and can report real type errors.
 
@@ -144,7 +144,7 @@ Use Lune to test game rules, edge cases and regressions. Test the Roblox engine,
 ```text
 src/               Starting point for project code and synced scripts
 assets/images/     Generated images intended for the project
-localization/      Local localization CSV tables (CSV files ignored by Git)
+localization/      Local localization exports (CSV and JSON ignored by Git)
 tests/             Lune tests, once added
 lune/              Setup and check scripts, plus checker regression tests
 script-sync.json   Folder mappings for command-line analysis
