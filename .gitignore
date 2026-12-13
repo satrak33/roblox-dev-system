@@ -5,6 +5,7 @@ builds/*
 globalTypes.d.luau
 /.check-*.sourcemap.json
 /roblox.yml
+/.bb/local/lihfolk-vault/
 *.rbxl.lock
 .DS_Store
 

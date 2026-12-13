@@ -10,6 +10,8 @@ The bundled grill-me skill comes from [Matt Pocock's standalone version](https:/
 
 Consult `docs/PLANE_PAGES.md` when a task depends on a game design decision, roadmap or feature brief. Record agreed game decisions in the relevant Plane page and technical decisions in `docs/`. Reread a Plane page before updating it and preserve collaborators' edits. Report missing access, failed updates or potential conflicts that affect the task.
 
+For Roblox tasks that benefit from practical examples or troubleshooting, follow the [LihFolk Vault skill](../.bb/skills/lihfolk-vault/SKILL.md) during research. [Optional local setup](../README.md#lihfolk-vault) is shared by the agents working in this checkout.
+
 ## Workspaces and integration
 
 Give workers exclusive files in a shared workspace and serialize overlapping edits. For larger independent tasks, use separate worktrees when useful; provide any needed uncommitted context, inspect results and integrate sequentially. Preserve unrelated work. The coordinating agent commits the task's changes. Merge or push only with the user's authorization.

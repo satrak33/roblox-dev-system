@@ -119,6 +119,28 @@ See [Agent Workflow](docs/AGENT_WORKFLOW.md) for child-chat setup, workspace saf
 
 BB project skills are in `.bb/skills/`, including [game thumbnails and store icons](.bb/skills/roblox-thumbnail/SKILL.md), [in-game UI icons](.bb/skills/roblox-icon/SKILL.md), and [localization](.bb/skills/roblox-localization/SKILL.md). See [model preferences](.bb/MODELS.md) for model selection, including ChatGPT and Muse/Ember. Child chats are optional.
 
+### LihFolk Vault
+
+The [LihFolk Vault skill](.bb/skills/lihfolk-vault/SKILL.md) gives BB agents searchable Roblox examples and troubleshooting notes. It is optional and separate from game setup. The checkout, ZIP, extracted files and local settings can all live under the Git-ignored `.bb/local/lihfolk-vault/` directory.
+
+To install the tested release from the project root, run:
+
+```sh
+git clone --depth 1 --branch v2.5.0 https://github.com/lihfolk-cy/v2-vault.git .bb/local/lihfolk-vault/repo
+```
+
+You can also put a downloaded archive at `.bb/local/lihfolk-vault/vault.zip`. To point the agent at an existing checkout, a ZIP elsewhere or a download link, create `.bb/local/lihfolk-vault/settings.json` and fill in the fields you need. Relative paths start at the project root.
+
+```json
+{
+  "repositoryPath": "",
+  "zipPath": "",
+  "zipUrl": ""
+}
+```
+
+The agent prefers a valid local copy, then tries the ZIP. If it needs the vault and no usable source is available, it asks where to get it. Python 3 enables ranked search. The Markdown index works with `rg` alone. See the [upstream license](https://github.com/lihfolk-cy/v2-vault/blob/v2.5.0/LICENSE.md) for the notes, tools and asset pack.
+
 ### Game thumbnails and icons
 
 Ask “Make a cover for our Roblox game” or “Сделай обложку для нашей игры”. The [roblox-thumbnail skill](.bb/skills/roblox-thumbnail/SKILL.md) reviews project materials and similar games, then shows three separate 16:9 sketches with explanations, references, a recommendation and a proposed square composition for each. Choose one or more, for example “Finish A and C, use C for the icon”.

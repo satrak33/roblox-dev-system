@@ -1,5 +1,7 @@
 # BB project instructions
 
+For Roblox research where practical examples, failure modes or implementation tradeoffs would help, use the [LihFolk Vault skill](skills/lihfolk-vault/SKILL.md). Use Creator Docs for current platform facts and follow the project's decisions and Studio mappings.
+
 Read docs/AGENT_WORKFLOW.md and .bb/MODELS.md before working. Project skills are maintained in .bb/skills. When spawning BB children, apply the role's model preferences explicitly.
 
 For every task except a truly trivial edit, read .bb/skills/grill-me/SKILL.md and use it to resolve open design choices; do not re-ask questions already answered. Write a short plan, implement the authorized work, and always verify the result with checks appropriate to the change. Use a separate reviewer or worker when useful for a complex task, not as a mandatory step; verify their results. A child follows its assignment without restarting the workflow. See docs/AGENT_WORKFLOW.md.
