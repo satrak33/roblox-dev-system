@@ -117,7 +117,7 @@ See [Agent Workflow](docs/AGENT_WORKFLOW.md) for child-chat setup, workspace saf
 2. Describe the task in the project chat and resolve any open choices.
 3. Review the implementation and verification results in that chat.
 
-BB project skills are in `.bb/skills/`, including [game thumbnails and store icons](.bb/skills/roblox-thumbnail/SKILL.md), [in-game UI icons](.bb/skills/roblox-icon/SKILL.md), and [localization](.bb/skills/roblox-localization/SKILL.md). See [model preferences](.bb/MODELS.md) for model selection, including ChatGPT and Muse/Ember. Child chats are optional.
+BB project skills are in `.bb/skills/`, including [in-game UI icons](.bb/skills/roblox-icon/SKILL.md) and [localization](.bb/skills/roblox-localization/SKILL.md). See [model preferences](.bb/MODELS.md) for model selection, including ChatGPT and Muse/Ember. Child chats are optional.
 
 ### LihFolk Vault
 
@@ -144,14 +144,6 @@ You can also put a downloaded archive at `.bb/local/lihfolk-vault/vault.zip`. To
 The agent prefers a valid local copy, then tries the ZIP. If it needs the vault and no usable source is available, it asks where to get it. Python 3 enables ranked search. The Markdown index works with `rg` alone. See the [upstream license](https://github.com/lihfolk-cy/v2-vault/blob/v2.5.0/LICENSE.md) for the notes, tools and asset pack.
 
 **Full asset pack.** Ask BB to install the full LihFolk package when you need the models, materials, skies, animations or VFX. BB can download the [1.31 GB release ZIP](https://github.com/lihfolk-cy/v2-vault/releases/tag/v2.5.0), verify it, then extract it locally. If you already have it, put `LIH.FOLK.VAULT.V2.FULL.zip` under `.bb/local/lihfolk-vault/`, or set `assetPackZipPath` in `settings.json`. Set `assetPackPath` to reuse an already extracted pack. Both fields are optional. The agent waits for the transfer and validates the extracted catalogues before using the assets.
-
-### Game thumbnails and icons
-
-Ask “Make a cover for our Roblox game” or “Сделай обложку для нашей игры”. The [roblox-thumbnail skill](.bb/skills/roblox-thumbnail/SKILL.md) reviews project materials and similar games, then shows three separate 16:9 sketches with explanations, references, a recommendation and a proposed square composition for each. Choose one or more, for example “Finish A and C, use C for the icon”.
-
-The agent finishes wide thumbnails first in `assets/images/thumbnails/`, then creates one matching 1:1 game icon in `assets/images/game-icons/` from the first selected idea unless you specify another. Request a single format to get three sketches and selected finals in that format alone. Uploading is a separate action.
-
-See the [research and examples](.bb/skills/roblox-thumbnail/references/research.md) for composition and testing advice. Use [roblox-icon](.bb/skills/roblox-icon/SKILL.md) for in-game interface icons.
 
 <a id="checks"></a>
 ## `✅` Checks [🔼](#top)
