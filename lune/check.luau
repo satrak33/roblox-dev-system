@@ -66,6 +66,10 @@ if hasLuauFiles("src") then
 		"analyze",
 		"--platform=roblox",
 		"--definitions:@roblox=globalTypes.d.luau",
+		"--ignore",
+		"**/Packages/**",
+		"--ignore",
+		"**/ServerPackages/**",
 	}
 	local map = sourcemap.generate()
 	if map then

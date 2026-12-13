@@ -1,1 +1,3 @@
 std = "roblox"
+roblox-std-source = "pinned"
+exclude = ["**/Packages/**", "**/ServerPackages/**"]

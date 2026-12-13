@@ -1,0 +1,3 @@
+# Wally package directories, including copies placed under src for Studio.
+**/Packages/**
+**/ServerPackages/**

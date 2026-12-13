@@ -4,8 +4,10 @@ builds/*
 !builds/.gitkeep
 globalTypes.d.luau
 /.check-*.sourcemap.json
+/roblox.yml
 *.rbxl.lock
 .DS_Store
 
-# Local localization tables
+# Local localization exports
 /localization/**/*.csv
+/localization/**/*.json
