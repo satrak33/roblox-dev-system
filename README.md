@@ -135,11 +135,15 @@ You can also put a downloaded archive at `.bb/local/lihfolk-vault/vault.zip`. To
 {
   "repositoryPath": "",
   "zipPath": "",
-  "zipUrl": ""
+  "zipUrl": "",
+  "assetPackPath": "",
+  "assetPackZipPath": ""
 }
 ```
 
 The agent prefers a valid local copy, then tries the ZIP. If it needs the vault and no usable source is available, it asks where to get it. Python 3 enables ranked search. The Markdown index works with `rg` alone. See the [upstream license](https://github.com/lihfolk-cy/v2-vault/blob/v2.5.0/LICENSE.md) for the notes, tools and asset pack.
+
+**Full asset pack.** Ask BB to install the full LihFolk package when you need the models, materials, skies, animations or VFX. BB can download the [1.31 GB release ZIP](https://github.com/lihfolk-cy/v2-vault/releases/tag/v2.5.0), verify it, then extract it locally. If you already have it, put `LIH.FOLK.VAULT.V2.FULL.zip` under `.bb/local/lihfolk-vault/`, or set `assetPackZipPath` in `settings.json`. Set `assetPackPath` to reuse an already extracted pack. Both fields are optional. The agent waits for the transfer and validates the extracted catalogues before using the assets.
 
 ### Game thumbnails and icons
 

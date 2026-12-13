@@ -1,6 +1,6 @@
 # BB project instructions
 
-For Roblox research where practical examples, failure modes or implementation tradeoffs would help, use the [LihFolk Vault skill](skills/lihfolk-vault/SKILL.md). Use Creator Docs for current platform facts and follow the project's decisions and Studio mappings.
+For Roblox research where practical examples, failure modes or implementation tradeoffs would help, use the [LihFolk Vault skill](skills/lihfolk-vault/SKILL.md). Use its asset pack workflow when the user asks for LihFolk assets or to install the full package. Use Creator Docs for current platform facts and follow the project's decisions and Studio mappings.
 
 Read docs/AGENT_WORKFLOW.md and .bb/MODELS.md before working. Project skills are maintained in .bb/skills. When spawning BB children, apply the role's model preferences explicitly.
 
