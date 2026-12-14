@@ -12,3 +12,10 @@ globalTypes.d.luau
 # Local localization exports
 /localization/**/*.csv
 /localization/**/*.json
+
+# Local Open Cloud credentials and private analytics
+.env
+.env.*
+!.env.example
+/analytics/
+__pycache__/

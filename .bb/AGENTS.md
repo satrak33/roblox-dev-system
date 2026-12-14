@@ -20,6 +20,8 @@ Save generated image assets under `assets/images/` with descriptive names. Use `
 
 Keep project code under `src/` and follow the actual Studio Script Sync mappings. Store local CSV and JSON localization exports under `localization/`, where Git ignores both formats.
 
+For Roblox experience statistics and insights use [.bb/skills/roblox-analytics](skills/roblox-analytics/SKILL.md). Keep Open Cloud keys in the root `.env` or process environment. Never print secrets or put them in chat, synced files, reports or Git. Keep analytics exports under `analytics/`.
+
 When the user requests a build or before serious changes to a place, follow the local place snapshot workflow in the README. Save the correct local place first, then copy it into builds/ with a new name; never claim that a cloud save, an unsaved place, or a copy of an older file contains the latest Studio changes. Ask for the local path or the necessary manual save when unavailable.
 
 When a feature needs functionality that existing dependencies or a well-established library can provide, consider reusing it instead of building and maintaining a custom solution. Check that the library fits the requirements, Roblox runtime and project architecture, and assess its maintenance, documentation, license and relevant risks. Prefer existing dependencies when suitable; add a new one only when its benefits justify its cost. Verify how it will be installed in Studio, and test the integration. For simple or specialized needs, a small project-owned implementation may be preferable.

@@ -119,6 +119,26 @@ See [Agent Workflow](docs/AGENT_WORKFLOW.md) for child-chat setup, workspace saf
 
 BB project skills are in `.bb/skills/`, including [in-game UI icons](.bb/skills/roblox-icon/SKILL.md) and [localization](.bb/skills/roblox-localization/SKILL.md). See [model preferences](.bb/MODELS.md) for model selection, including ChatGPT and Muse/Ember. Child chats are optional.
 
+### Open Cloud keys and experience analytics
+
+For a new checkout, copy [.env.example](.env.example) to `.env` at the repository root if it does not exist. Fill in the needed fields locally, one `NAME=value` per line. Keep unused fields empty. Never share keys in chat, commit them or put them in Studio scripts.
+
+- Set `ROBLOX_UNIVERSE_ID` to the experience's Universe ID from Creator Dashboard.
+- For [localization](.bb/skills/roblox-localization/SKILL.md), set `ROBLOX_LOCALIZATION_TABLE_ID` and `ROBLOX_LOCALIZATION_API_KEY` as needed. Use `ROBLOX_LEGACY_UNIVERSE_MANAGE_API_KEY` for a separate key with `legacy-universe:manage` only where the [endpoint requires it](https://create.roblox.com/docs/cloud/reference/scopes).
+- For [analytics](.bb/skills/roblox-analytics/SKILL.md), [create a separate API key](https://create.roblox.com/docs/cloud/auth/api-keys) with `universe.analytics:read` for the selected experience. Set `ROBLOX_ANALYTICS_API_KEY`. Process environment variables override the file.
+
+Ask BB to collect Roblox analytics and explain the main changes, or run the collector directly with Python 3.11+ (standard library only). With uv, replace `python` with `uv run --no-project python`.
+
+```sh
+python .bb/skills/roblox-analytics/collect.py --list
+python .bb/skills/roblox-analytics/collect.py
+python .bb/skills/roblox-analytics/collect.py --metric DailyActiveUsers --days 28
+```
+
+`--list` works offline. The default run queries the [metrics catalog](https://create.roblox.com/docs/cloud/guides/analytics/metrics) for 56 completed UTC days with selected breakdowns. Expect hundreds of requests. Availability depends on retention, access and events logged by the experience. Each run creates a private `analytics/<universe>/<run>/` folder with numbered JSON responses, `manifest.json`, `points.csv` and `report.md`. The report is in Russian and compares two complete weeks when possible. Check the manifest for missing data and errors. Run `python tests/test_roblox_analytics.py` for the offline collector tests.
+
+Every run also writes `funnels.csv` with a row per returned funnel data point. A full run discovers funnel names and steps, saves all ten funnel metrics when available, and compares adjacent numeric steps per funnel in the report. The general CSV includes all returned categories.
+
 ### LihFolk Vault
 
 The [LihFolk Vault skill](.bb/skills/lihfolk-vault/SKILL.md) gives BB agents searchable Roblox examples and troubleshooting notes. It is optional and separate from game setup. The checkout, ZIP, extracted files and local settings can all live under the Git-ignored `.bb/local/lihfolk-vault/` directory.
@@ -160,7 +180,7 @@ The generated sourcemap describes the mapped scripts and folders. When accessing
 
 ### `🧪┃Unit Tests`
 
-Name Lune test scripts `*.spec.luau` anywhere under `tests/`. The check runs them in path order and returns an error when a test fails. Put helper modules in `tests/helpers/` and require them from your tests. If you used an older version of this template, rename your existing test scripts from `*.luau` to `*.spec.luau`. The runner prints a warning for skipped root-level `.luau` files. The template starts with no game code or unit tests.
+Name Lune test scripts `*.spec.luau` anywhere under `tests/`. The check runs them in path order and returns an error when a test fails. Put helper modules in `tests/helpers/` and require them from your tests. If you used an older version of this template, rename your existing test scripts from `*.luau` to `*.spec.luau`. The runner prints a warning for skipped root-level `.luau` files. The template starts with no game code or Lune tests.
 
 Use Lune to test game rules, edge cases and regressions. Test the Roblox engine, UI, Script Sync, RemoteEvents and multiplayer in Studio. To run the template checker's own regression suite after setup, use `lune run lune/tests/check.spec.luau`.
 
@@ -171,7 +191,8 @@ Use Lune to test game rules, edge cases and regressions. Test the Roblox engine,
 src/               Starting point for project code and synced scripts
 assets/images/     Generated images intended for the project
 localization/      Local localization exports (CSV and JSON ignored by Git)
-tests/             Lune tests, once added
+analytics/         Local Open Cloud reports and raw responses (ignored by Git)
+tests/             Python collector tests and any Lune game tests
 lune/              Setup and check scripts, plus checker regression tests
 script-sync.json   Folder mappings for command-line analysis
 builds/            Local place snapshots (contents ignored by Git)
