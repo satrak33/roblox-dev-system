@@ -41,6 +41,72 @@ class Analytics(unittest.TestCase):
             with self.assertRaises(ValueError):
                 api.credentials(env)
 
+    @patch.dict(os.environ, {}, clear=True)
+    @patch("collect.Client.query")
+    @patch("collect.shutil.which", return_value="bb")
+    @patch("collect.subprocess.run")
+    def test_secure_form_batches_missing_fields_and_checks_before_export(self, run, which, query):
+        def fill(command, **kwargs):
+            self.assertEqual(command[:5], ["bb", "secret", "request", api.UNIVERSE, api.KEY])
+            self.assertEqual(command[5:7], ["--write-env", ".env"])
+            self.assertEqual(kwargs["cwd"], self.root)
+            self.assertNotIn("fake-key", str(command))
+            self.assertNotIn("private", str(command))
+            (self.root / ".env").write_text(f'{api.UNIVERSE}="123"\n{api.KEY}="fake-key"\n')
+            return Mock(returncode=0)
+
+        (self.root / ".env").write_text("ROBLOX_LOCALIZATION_API_KEY=private\n")
+        run.side_effect = fill
+        query.return_value = {"response": {"values": []}}
+        with patch.object(api, "ROOT", self.root), patch.object(sys, "argv", ["collect", "--bb", "--check-access"]):
+            self.assertEqual(api.main(), 0)
+        run.assert_called_once()
+        query.assert_called_once()
+        self.assertEqual(query.call_args.args[1]["metric"], DAU)
+        self.assertFalse((self.root / "analytics").exists())
+
+    @patch.dict(os.environ, {api.UNIVERSE: "123", api.KEY: "fake-key"})
+    @patch("collect.Client.query")
+    @patch("collect.request_credentials")
+    def test_rejected_key_rechecked_once_and_network_errors_never_prompt(self, request, query):
+        with patch.object(api, "ROOT", self.root):
+            (self.root / ".env").write_text(f"{api.KEY}=new-key\n")
+            query.side_effect = [api.QueryError("HTTP 401"), {"response": {}}]
+            universe, client = api.check_access(TODAY, True)
+            request.assert_called_once_with([api.KEY])
+            self.assertEqual((universe, client.headers["x-api-key"]), ("123", "new-key"))
+            self.assertEqual(query.call_args.args[1]["startTime"], "2026-08-30T00:00:00Z")
+            request.reset_mock()
+            query.side_effect = api.QueryError("HTTP 403")
+            with self.assertRaisesRegex(api.QueryError, "403"):
+                api.check_access(TODAY, True)
+            request.assert_called_once_with([api.KEY])
+            request.reset_mock()
+            for error in ("HTTP 429", "Network failure", "HTTP 500", "HTTP 400"):
+                query.side_effect = api.QueryError(error)
+                with self.assertRaises(api.QueryError):
+                    api.check_access(TODAY, True)
+            request.assert_not_called()
+
+    @patch.dict(os.environ, {api.UNIVERSE: "123", api.KEY: ".ROBLOSECURITY=invalid"})
+    @patch("collect.Client.query")
+    @patch("collect.shutil.which", return_value="bb")
+    @patch("collect.subprocess.run", return_value=Mock(returncode=1, stderr=b""))
+    def test_cookie_rejected_and_cancel_stops_before_network(self, run, which, query):
+        with patch.object(api, "ROOT", self.root):
+            with self.assertRaises(api.MissingCredentials):
+                api.check_access(TODAY, False)
+            run.assert_not_called()
+            with self.assertRaisesRegex(api.QueryError, "cancelled"):
+                api.check_access(TODAY, True)
+            self.assertFalse((self.root / "analytics").exists())
+        run.assert_called_once()
+        self.assertEqual(run.call_args.args[0][3:5], [api.KEY, "--write-env"])
+        run.return_value.stderr = b"UV_HANDLE_CLOSING"
+        with self.assertRaisesRegex(api.QueryError, "CLI crashed"):
+            api.request_credentials([api.KEY])
+        query.assert_not_called()
+
     @patch("collect.time.sleep")
     @patch("collect.http.client.HTTPSConnection")
     def test_retry_then_poll(self, connect, sleep):

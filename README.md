@@ -129,8 +129,11 @@ For a new checkout, copy [.env.example](.env.example) to `.env` at the repositor
 
 Ask BB to collect Roblox analytics and explain the main changes, or run the collector directly with Python 3.11+ (standard library only). With uv, replace `python` with `uv run --no-project python`.
 
+The BB skill passes `--bb` to enable the secure `bb secret request` form for missing or invalid fields. Before creating an export, the collector checks access with one day of [DAU data](https://create.roblox.com/docs/cloud/guides/analytics). On HTTP 401/403 it offers a replacement key. One form is allowed per run. Submitted fields in `.env` override process settings for that run. Cancelling stops collection. Use `--bb --check-access` in BB to verify setup without exporting. Outside BB, omit `--bb` and configure credentials privately. Browser cookies are never required.
+
 ```sh
 python .bb/skills/roblox-analytics/collect.py --list
+python .bb/skills/roblox-analytics/collect.py --check-access
 python .bb/skills/roblox-analytics/collect.py
 python .bb/skills/roblox-analytics/collect.py --metric DailyActiveUsers --days 28
 ```

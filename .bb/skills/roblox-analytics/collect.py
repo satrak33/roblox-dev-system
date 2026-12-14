@@ -7,6 +7,8 @@ import json
 import math
 import os
 import re
+import shutil
+import subprocess
 import sys
 import time
 from collections import Counter, defaultdict
@@ -40,6 +42,12 @@ SLICES = {
     "ItemMonetizationRevenue": "ProductType",
 }
 LAG = {"ForwardD1Retention": 1, "ForwardD7Retention": 7, "ForwardD30Retention": 30}
+UNIVERSE = "ROBLOX_UNIVERSE_ID"
+KEY = "ROBLOX_ANALYTICS_API_KEY"
+FIELDS = {
+    UNIVERSE: "Roblox Universe ID from Creator Dashboard",
+    KEY: "Open Cloud API key with universe.analytics:read for this experience. No cookies.",
+}
 
 
 def catalog():
@@ -47,23 +55,55 @@ def catalog():
         return {metric: row for row in csv.DictReader(file) for metric in row["metrics"].split()}
 
 
-def credentials(path):
-    names = ("ROBLOX_UNIVERSE_ID", "ROBLOX_ANALYTICS_API_KEY")
+class MissingCredentials(ValueError):
+    def __init__(self, names):
+        self.names = names
+        super().__init__("Missing or invalid " + ", ".join(names) + ". Use --bb or configure .env privately.")
+
+
+def credentials(path, submitted=()):
     settings = {}
     if path.exists():
         for line in path.read_text(encoding="utf-8-sig").splitlines():
             name, sep, value = line.partition("=")
-            if sep and name.strip() in names:
+            if sep and name.strip() in FIELDS:
                 value = value.strip()
                 if len(value) >= 2 and value[0] == value[-1] and value[0] in "'\"":
                     value = value[1:-1]
                 settings[name.strip()] = value
-    universe, key = (os.environ.get(name, settings.get(name, "")).strip() for name in names)
-    if not re.fullmatch(r"[1-9][0-9]{0,18}", universe):
-        raise ValueError("Set ROBLOX_UNIVERSE_ID to a positive numeric Universe ID.")
-    if not re.fullmatch(r"[!-~]+", key):
-        raise ValueError("Set ROBLOX_ANALYTICS_API_KEY in .env or the process environment.")
+    for name in FIELDS:
+        if name in os.environ and name not in submitted:
+            settings[name] = os.environ[name].strip()
+    universe, key = (settings.get(name, "") for name in (UNIVERSE, KEY))
+    missing = []
+    if not re.fullmatch(r"[1-9][0-9]{0,18}", universe) or int(universe) > 2**63 - 1:
+        missing.append(UNIVERSE)
+    # Key length is not an authentication contract. Verify access with Roblox below.
+    if (not re.fullmatch(r"[!-~]+", key) or ".ROBLOSECURITY" in key.upper()
+            or key.startswith("_|") or key.lower() in {"null", "none", "changeme", "your_api_key"}):
+        missing.append(KEY)
+    if missing:
+        raise MissingCredentials(missing)
     return universe, key
+
+
+def request_credentials(names):
+    cli = shutil.which("bb.cmd" if os.name == "nt" else "bb")
+    if not cli:
+        raise QueryError("BB CLI unavailable. Run in BB or configure .env privately.")
+    command = [cli, "secret", "request", *names, "--write-env", ".env",
+               "--purpose", "Verify read access to Roblox analytics before collection"]
+    for name in names:
+        command.extend(["--describe", name, FIELDS[name]])
+    try:
+        result = subprocess.run(command, cwd=ROOT, capture_output=True)
+    except OSError:
+        raise QueryError("Cannot start the BB secure form.") from None
+    if result.returncode and b"UV_HANDLE_CLOSING" in result.stderr:
+        raise QueryError("BB CLI crashed on Windows (UV_HANDLE_CLOSING). "
+                         "Form result unconfirmed. Check BB and Node.js before retrying.")
+    if result.returncode:
+        raise QueryError("BB secure form cancelled or unavailable. Collection stopped.")
 
 
 class QueryError(Exception):
@@ -133,6 +173,35 @@ class Client:
                 raise QueryError("Operation timed out")
             time.sleep(2)
             data = self.request(QUERY + path)
+
+
+def check_access(today, use_bb):
+    submitted = ()
+    while True:
+        try:
+            universe, key = credentials(ROOT / ".env", submitted)
+            client = Client(universe, key)
+            data = client.query("metrics", {
+                "metric": "DailyActiveUsers", "granularity": "OneDay",
+                "startTime": f"{today - DAY}T00:00:00Z", "endTime": f"{today}T00:00:00Z",
+            })
+            validate("metrics", data["response"].get("values", []))
+            return universe, client
+        except MissingCredentials as error:
+            if not use_bb or submitted:
+                raise
+            needed = error.names
+        except QueryError as error:
+            if str(error) not in ("HTTP 401", "HTTP 403"):
+                raise
+            message = f"{error}. Check Universe ID, key and universe.analytics:read access."
+            if not use_bb or submitted:
+                raise QueryError(message) from None
+            print(message, file=sys.stderr, flush=True)
+            needed = [KEY]
+        request_credentials(needed)
+        # One form per run. Read only the submitted fields from disk over stale overrides.
+        submitted = needed
 
 
 def breakdowns(metric, spec, extra):
@@ -453,6 +522,8 @@ def main():
     parser.add_argument("--breakdown", action="append", default=[], help="Extra dimension, repeatable")
     parser.add_argument("--benchmarks", action="store_true", help="Add experimental benchmarks for key metrics")
     parser.add_argument("--list", action="store_true", help="List the offline catalog and exit")
+    parser.add_argument("--bb", action="store_true", help="Request missing or rejected credentials securely in BB")
+    parser.add_argument("--check-access", action="store_true", help="Verify read access without creating an export")
     args = parser.parse_args()
     if args.list:
         for name, spec in metrics.items():
@@ -470,17 +541,20 @@ def main():
         if not any([dim] in breakdowns(name, spec, [dim]) for name, spec in selected.items()):
             parser.error("Unsupported extra breakdown for this selection. See --list.")
     try:
-        universe, key = credentials(ROOT / ".env")
+        universe, client = check_access(today, args.bb)
+        if args.check_access:
+            print("Roblox analytics read access verified.")
+            return 0
         directory = ROOT / "analytics" / universe / now.strftime("%Y%m%dT%H%M%S%fZ")
         directory.mkdir(parents=True)
         print(f"Export: {directory}", flush=True)
         output = Export(directory, last - (args.days - 1) * DAY, last, today)
-        code = output.run(Client(universe, key), universe, selected, args.breakdown, args.benchmarks)
+        code = output.run(client, universe, selected, args.breakdown, args.benchmarks)
         print(f"{output.count} rows. See report.md and manifest.json.")
         return code
     except (OSError, UnicodeError):
         sys.exit("Cannot read .env or write the export. Check permissions and UTF-8 encoding.")
-    except ValueError as error:
+    except (MissingCredentials, QueryError) as error:
         sys.exit(str(error))
 
 

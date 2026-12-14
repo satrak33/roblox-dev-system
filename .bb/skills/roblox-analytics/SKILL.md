@@ -9,14 +9,16 @@ description: Collect Roblox experience statistics via Open Cloud, compare period
 
 Work from the repository root. Use the user's language for the chat summary. Keep all exports local. For a request to analyze an existing export, start with that run's `manifest.json` and skip network collection unless fresh data was requested.
 
-1. Identify the intended experience and time range from context. The collector reads `ROBLOX_UNIVERSE_ID` and `ROBLOX_ANALYTICS_API_KEY` from the environment, then the root `.env` for missing variables. Check the ID against the intended universe when known. A place ID is different. Never display the file, environment, headers or credentials. Use only [universe.analytics:read](https://create.roblox.com/docs/cloud/guides/analytics) on this experience. If missing, explain [key setup](https://create.roblox.com/docs/cloud/auth/api-keys) and ask the owner to fill the local fields privately. Avoid cookies, legacy credentials and write access.
+1. Identify the intended experience and time range from context. Use a Universe ID and an [Open Cloud API key](https://create.roblox.com/docs/cloud/auth/api-keys) with only [universe.analytics:read](https://create.roblox.com/docs/cloud/guides/analytics) on that experience. Never request browser cookies, passwords or legacy keys. Never print the environment, credentials, headers or the contents of `.env`.
 2. Use Python 3.11+ with the standard library. With uv, replace `python` with `uv run --no-project python`. Run `--list` offline for the exact metric IDs, categories, bucket sizes, retention days and eligible dimensions in [metrics.csv](metrics.csv). Check the [official catalog](https://create.roblox.com/docs/cloud/guides/analytics/metrics) for changes when queries fail or coverage matters.
-3. Run [collect.py](collect.py). Default to the full catalog for a broad review. Use a focused request for a specific question. Never put a key on the command line.
+3. In BB always include `--bb` when running [collect.py](collect.py) for fresh data. The built-in access check runs before any export. Use `--bb --check-access` alone for a setup or access check. Default to the full catalog for a broad review. Use a focused request for a specific question. Never put a key on the command line.
+
+The collector checks `ROBLOX_UNIVERSE_ID` and `ROBLOX_ANALYTICS_API_KEY` in the process environment and root `.env`, then probes one completed UTC day of DAU. It uses `bb secret request` to collect missing or malformed fields together, or to request a replacement analytics key on HTTP 401/403. BB writes to the root `.env`. Wait for the pending form to complete. Submitted fields take precedence for that run. The collector retries access once. If cancelled, unavailable or still rejected, stop and explain the issue. Do not open another form automatically or ask for secrets in chat. Check scope, experience and stale process overrides on repeated failures. Network failures and rate limits do not require new credentials.
 
 ```sh
-python .bb/skills/roblox-analytics/collect.py
-python .bb/skills/roblox-analytics/collect.py --days 28 --end 2026-07-31 --metric DailyActiveUsers --metric ForwardD1Retention --breakdown Country
-python .bb/skills/roblox-analytics/collect.py --metric ClientCrashRate15m --breakdown PlaceVersion
+python .bb/skills/roblox-analytics/collect.py --bb
+python .bb/skills/roblox-analytics/collect.py --bb --days 28 --end 2026-07-31 --metric DailyActiveUsers --metric ForwardD1Retention --breakdown Country
+python .bb/skills/roblox-analytics/collect.py --bb --metric ClientCrashRate15m --breakdown PlaceVersion
 ```
 
 The default window covers the last 56 completed UTC days including yesterday. `--end` is inclusive. Use 1–400 days per run. For longer history request consecutive non-overlapping windows. Some metrics expire earlier. The collector clips the start to the first complete day inside the retention period. It uses daily buckets where available, otherwise a range aggregate. Compare two separate runs for range aggregates. Weekly cohort retention uses the range aggregate with CohortWeek.
