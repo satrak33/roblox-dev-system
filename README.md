@@ -87,13 +87,13 @@ The agent reads the relevant current pages before work and records agreed update
 <a id="place-snapshots"></a>
 ## `📦` Place Snapshots [🔼](#top)
 
-Download the latest saved cloud version into `builds/` using the [place-download skill](.bb/skills/place-download/SKILL.md). Configure `ROBLOX_PLACE_ID` and `ROBLOX_PLACE_DOWNLOAD_API_KEY` in the root `.env`. The key needs `universe.place:read` and `legacy-asset:manage` for the place. Keep the key private. The script needs Python 3.11+ and the `zstd` executable for Zstandard responses.
+Download the latest saved cloud version into `builds/` using the [place-download skill](.bb/skills/place-download/SKILL.md). Open the place in Roblox Studio and grant its MCP Assistant the `universe.place:read` and `legacy-asset:manage` permissions. The script connects to Studio MCP without a separate API key. It needs Python 3.11+ and the `zstd` executable for Zstandard responses.
 
 ```sh
-uv run --no-project python .bb/skills/place-download/download.py --place-id PLACE_ID
+uv run --no-project python .bb/skills/place-download/download.py
 ```
 
-The script looks up the latest saved version, downloads it through Open Cloud and creates a new `.rbxl` in `builds/`. It does not include unsaved Studio edits or publish the place. Snapshot contents are ignored by Git.
+If several places are open in Studio, add `--place-id PLACE_ID`. The script looks up the latest saved version through MCP, downloads it and creates a new `.rbxl` in `builds/`. It does not include unsaved Studio edits or publish the place. Snapshot contents are ignored by Git.
 
 <a id="agent-workflow"></a>
 ## `🧭` Agent Workflow [🔼](#top)
