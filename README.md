@@ -87,17 +87,13 @@ The agent reads the relevant current pages before work and records agreed update
 <a id="place-snapshots"></a>
 ## `📦` Place Snapshots [🔼](#top)
 
-On request or before serious changes to a place, use this workflow to copy the latest saved local place into `builds/`. Snapshot contents are ignored by Git; only the folder placeholder is tracked. The installed Lune tool can copy a saved local place into this folder. To let an agent save a place before making a snapshot, optionally connect the built-in [Studio MCP server](https://create.roblox.com/docs/studio/mcp): enable it in Studio Assistant's MCP settings and connect your agent host using the official instructions. No additional build tool is needed.
+Download the latest saved cloud version into `builds/` using the [place-download skill](.bb/skills/place-download/SKILL.md). Configure `ROBLOX_PLACE_ID` and `ROBLOX_PLACE_DOWNLOAD_API_KEY` in the root `.env`. The key needs `universe.place:read` and `legacy-asset:manage` for the place. Keep the key private. The script needs Python 3.11+ and the `zstd` executable for Zstandard responses.
 
-1. Open the correct **local** `.rbxl` or `.rbxlx` file in Studio. For a cloud place or a new place, use Studio's **File → Save to File** or **Download a Copy** first, and open that local file. Save and verify the latest edits there.
-2. Save the local place in Studio, or ask a connected agent to use Studio MCP's `save_place` and verify success. This updates the opened file. If Studio reports that manual action is needed, complete it first.
-3. From the repository root, copy the saved file with a new snapshot name:
+```sh
+uv run --no-project python .bb/skills/place-download/download.py --place-id PLACE_ID
+```
 
-   ```sh
-   lune run build "path/to/my-place.rbxl" my-place-001.rbxl
-   ```
-
-The output is `builds/my-place-001.rbxl`; the command creates the folder if needed and refuses to replace an existing snapshot. Use `.rbxlx` for both names when the source is `.rbxlx`. This is a byte-for-byte copy of an existing saved file, not a game compiled from `src/`: it cannot include unsaved Studio changes. A place opened from Roblox is saved back to Roblox by `save_place`, not exported to a local file. The command does not publish the game or validate the snapshot in Studio.
+The script looks up the latest saved version, downloads it through Open Cloud and creates a new `.rbxl` in `builds/`. It does not include unsaved Studio edits or publish the place. Snapshot contents are ignored by Git.
 
 <a id="agent-workflow"></a>
 ## `🧭` Agent Workflow [🔼](#top)
