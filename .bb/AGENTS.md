@@ -20,7 +20,7 @@ Save generated image assets under `assets/images/` with descriptive names. Use `
 
 Keep project code under `src/` and follow the actual Studio Script Sync mappings. Store local CSV and JSON localization exports under `localization/`, where Git ignores both formats.
 
-For Roblox experience statistics and insights use [.bb/skills/roblox-analytics](skills/roblox-analytics/SKILL.md). Keep Open Cloud keys in the root `.env` or process environment. Never print secrets or put them in chat, synced files, reports or Git. Keep analytics exports under `analytics/`.
+Keep Open Cloud keys in the root `.env` or process environment. Never print secrets or put them in chat, synced files, reports or Git. Keep analytics exports under `analytics/`.
 
 When the user requests a place download or before serious changes to a place, follow the place snapshot workflow in the README. Cloud downloads contain the saved version, not unsaved Studio changes. Ask for a save when the current edits need to be included and cannot be saved safely.
 
