@@ -12,6 +12,37 @@ local result = process.exec("wally", { "install" }, { stdio = "inherit" })
 if not result.ok then
 	error("wally install failed with exit code " .. tostring(result.code))
 end
+
+-- Script Sync does not interpret Wally/Rojo package manifests. Copy only
+-- the selected package scripts into generated, Git-ignored sync folders.
+local function copyScripts(source: string, destination: string)
+	if not fs.isDir(destination) then
+		fs.writeDir(destination)
+	end
+	for _, name in fs.readDir(source) do
+		local from = source .. "/" .. name
+		local to = destination .. "/" .. name
+		if fs.isDir(from) then
+			copyScripts(from, to)
+		elseif name:match("%.luau?$") then
+			fs.writeFile(to, fs.readFile(from))
+		end
+	end
+end
+for _, directory in
+	{ "src/shared", "src/shared/Packages", "src/server", "src/server/ServerPackages" }
+do
+	if not fs.isDir(directory) then
+		fs.writeDir(directory)
+	end
+end
+copyScripts("Packages/_Index/ffrostflame_bytenet@0.4.6/bytenet/src", "src/shared/Packages/ByteNet")
+fs.writeFile(
+	"src/server/ServerPackages/ProfileStore.luau",
+	fs.readFile(
+		"ServerPackages/_Index/lm-loleris_profilestore@1.0.3/profilestore/ProfileStore.luau"
+	)
+)
 local url =
 	"https://raw.githubusercontent.com/JohnnyMorganz/luau-lsp/1.68.1/scripts/globalTypes.d.luau"
 local response = net.request({ url = url })

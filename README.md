@@ -34,7 +34,7 @@ This is my personal starting point for Roblox development: a reusable repository
 
 **The idea:** clarify the task, make a short plan, implement it and verify the result. An independent reviewer or worker can help when useful. Plane pages preserve shared game decisions, and local Markdown keeps the technical architecture and agent workflow.
 
-**Included:** Studio Script Sync, Rokit, Wally, Selene, StyLua, Lune, Luau Language Server, project skills, and an optional Studio MCP connection. The `src/` directory starts empty so I can choose my own game structure.
+**Included:** Studio Script Sync, Rokit, Wally, Selene, StyLua, Lune, Luau Language Server, ByteNet, server-side ProfileStore integration, a dormant analytics interface, project skills, and an optional Studio MCP connection.
 
 <a id="requirements"></a>
 ## `🧰` Requirements [🔼](#top)
@@ -75,7 +75,13 @@ Change the package name in `wally.toml` for your game. Keep `wally.lock` in Git;
 
 List the same folder mappings in [script-sync.json](script-sync.json) so the command-line analyzer can resolve requires through the Studio hierarchy. Each key is a directory under `src/` and each value is a slash-separated path starting with a Studio service name. The starter mappings are `src/shared` → `ReplicatedStorage`, `src/client` → `StarterPlayer/StarterPlayerScripts`, and `src/server` → `ServerScriptService`. Replace or remove entries to match your place. Use `{}` if you have no mapped folders yet. Directories that do not exist are skipped.
 
-Script Sync covers scripts and folders, not models, parts, attributes, or tags. Save and manage the place separately. Wally packages in `Packages/` are not automatically installed into Studio; arrange and test their Studio integration before using them in game code. See the [Studio Script Sync documentation](https://create.roblox.com/docs/scripting/sync) for details.
+Script Sync covers scripts and folders, not models, parts, attributes, or tags. Save and manage the place separately. Setup copies ByteNet into `src/shared/Packages/ByteNet` and ProfileStore into `src/server/ServerPackages/ProfileStore.luau` for Script Sync. These generated, Git-ignored files must not be edited directly. The other Wally packages are not copied automatically. See the [Studio Script Sync documentation](https://create.roblox.com/docs/scripting/sync) for details.
+
+### Player profiles and analytics
+
+The server starts ProfileStore sessions on join and ends them on leave. Profiles are server-only and start without game fields; add defaults to `src/server/ProfileConfig.luau`. Unavailable or lost sessions disconnect the player instead of loading empty data. Studio uses ProfileStore's temporary mock by default. To test a real DataStore in Studio, enable `useLiveDataInStudio` deliberately and use a separate test experience or store. Configure a distinct `storeName` for each published environment; changing it selects a different store and does not migrate existing data. Consumers can require `PlayerProfiles` and call `get(player)`; it returns nil until the profile is loaded or after its session ends.
+
+ByteNet is available in `ReplicatedStorage.Packages.ByteNet`; no packets or example remotes are configured. Validate and rate-limit client requests on the server. Analytics is dormant until explicitly connected; see [analytics setup and limitations](docs/ANALYTICS.md).
 
 <a id="game-documentation"></a>
 ## `📚` Game Documentation [🔼](#top)
