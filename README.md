@@ -147,6 +147,13 @@ The agent prefers a valid local copy, then tries the ZIP. If it needs the vault 
 
 **Full asset pack.** Ask BB to install the full LihFolk package when you need the models, materials, skies, animations or VFX. BB can download the [1.31 GB release ZIP](https://github.com/lihfolk-cy/v2-vault/releases/tag/v2.5.0), verify it, then extract it locally. If you already have it, put `LIH.FOLK.VAULT.V2.FULL.zip` under `.bb/local/lihfolk-vault/`, or set `assetPackZipPath` in `settings.json`. Set `assetPackPath` to reuse an already extracted pack. Both fields are optional. The agent waits for the transfer and validates the extracted catalogues before using the assets.
 
+**Using the vault in a task.** Describe the result you want and ask the agent to consult LihFolk Vault. The agent searches the notes using English Roblox terms, reads the relevant examples and checks current platform details against Creator Docs. The notes are useful on their own; the full asset pack is only needed when a task calls for its assets.
+
+- **3D models:** for example, ask: “Use LihFolk Vault to find a suitable building model and help integrate it into the place.” The agent can search the notes for modeling and import guidance and, when using a vault asset, search the pack's `Models/Kits/CATALOG.csv` for candidates. Before integration, check the asset's license and suitability, including scale, collisions and performance, and adapt it to the existing place.
+- **GUI:** for example, ask: “Use LihFolk Vault examples to build a responsive inventory GUI.” The agent can search the notes for terms such as `ScreenGui`, `UIListLayout` and responsive layout, then adapt the relevant examples to the project's UI conventions, screen sizes and localization. The notes do not require the full asset pack.
+
+For either task, the agent follows the [vault skill](.bb/skills/lihfolk-vault/SKILL.md) to locate and search the local copy. If the necessary notes or assets are unavailable, it reports what is missing rather than inventing examples or assets.
+
 <a id="checks"></a>
 ## `✅` Checks [🔼](#top)
 
