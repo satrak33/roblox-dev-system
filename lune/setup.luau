@@ -30,15 +30,23 @@ local function copyScripts(source: string, destination: string)
 	end
 end
 for _, directory in
-	{ "src/shared", "src/shared/Packages", "src/server", "src/server/ServerPackages" }
+	{
+		"src/ReplicatedStorage",
+		"src/ReplicatedStorage/Packages",
+		"src/ServerScriptService",
+		"src/ServerScriptService/ServerPackages",
+	}
 do
 	if not fs.isDir(directory) then
 		fs.writeDir(directory)
 	end
 end
-copyScripts("Packages/_Index/ffrostflame_bytenet@0.4.6/bytenet/src", "src/shared/Packages/ByteNet")
+copyScripts(
+	"Packages/_Index/ffrostflame_bytenet@0.4.6/bytenet/src",
+	"src/ReplicatedStorage/Packages/ByteNet"
+)
 fs.writeFile(
-	"src/server/ServerPackages/ProfileStore.luau",
+	"src/ServerScriptService/ServerPackages/ProfileStore.luau",
 	fs.readFile(
 		"ServerPackages/_Index/lm-loleris_profilestore@1.0.3/profilestore/ProfileStore.luau"
 	)

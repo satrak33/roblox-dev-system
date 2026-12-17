@@ -1,7 +1,7 @@
 Packages/
 ServerPackages/
-/src/shared/Packages/
-/src/server/ServerPackages/
+/src/ReplicatedStorage/Packages/
+/src/ServerScriptService/ServerPackages/
 builds/*
 !builds/.gitkeep
 globalTypes.d.luau

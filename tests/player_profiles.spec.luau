@@ -60,8 +60,10 @@ local environment = {
 		end,
 	},
 }
-local manager =
-	luau.load(fs.readFile("src/server/PlayerProfiles.luau"), { environment = environment })()
+local manager = luau.load(
+	fs.readFile("src/ServerScriptService/PlayerProfiles.luau"),
+	{ environment = environment }
+)()
 local player = {
 	UserId = 123,
 	Parent = players,

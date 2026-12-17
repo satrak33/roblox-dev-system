@@ -1,5 +1,10 @@
 {
-  "src/shared": "ReplicatedStorage",
-  "src/client": "StarterPlayer/StarterPlayerScripts",
-  "src/server": "ServerScriptService"
+    "src/ReplicatedStorage":  "ReplicatedStorage",
+    "src/ReplicatedFirst":  "ReplicatedFirst",
+    "src/ServerScriptService":  "ServerScriptService",
+    "src/ServerStorage":  "ServerStorage",
+    "src/StarterGui":  "StarterGui",
+    "src/StarterPack":  "StarterPack",
+    "src/StarterPlayer/StarterPlayerScripts":  "StarterPlayer/StarterPlayerScripts",
+    "src/StarterPlayer/StarterCharacterScripts":  "StarterPlayer/StarterCharacterScripts"
 }

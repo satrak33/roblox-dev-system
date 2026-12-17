@@ -1,7 +1,7 @@
 local fs = require("@lune/fs")
 local luau = require("@lune/luau")
-local analytics = luau.load(fs.readFile("src/server/Analytics.luau"))()
-local adapter = luau.load(fs.readFile("src/server/RoClicksAdapter.luau"), {
+local analytics = luau.load(fs.readFile("src/ServerScriptService/Analytics.luau"))()
+local adapter = luau.load(fs.readFile("src/ServerScriptService/RoClicksAdapter.luau"), {
 	environment = {
 		script = { Parent = { Analytics = "analytics" } },
 		require = function()
