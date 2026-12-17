@@ -10,3 +10,7 @@ Ask the questions one at a time using the user-question interface provided to th
 If the BB question interface is unavailable, report the obstacle without presenting a chat message as a BB question. Pause work that depends on the missing answers; continue independent authorized work when possible. The `bb thread interactions answer` command answers an existing question; it does not create one.
 
 If a question can be answered by exploring the codebase, explore the codebase instead.
+
+When discussing game or system design, clarify ambiguous terms and test the agreed rules against concrete edge cases. Check relevant code and existing decisions for contradictions; raise material conflicts with the user. Create a glossary only when it is useful.
+
+Record agreed game decisions in the relevant Plane pages indexed by `docs/PLANE_PAGES.md`, and technical decisions in `docs/decisions/` when useful. Follow the access and concurrent-edit safeguards in `.bb/AGENTS.md`; do not record unresolved proposals as decisions.
