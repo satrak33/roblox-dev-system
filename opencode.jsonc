@@ -1,0 +1,10 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "providers": {
+    "opencode": {
+      "models": {
+        "muse-ember-1.1-free": {}
+      }
+    }
+  }
+}
