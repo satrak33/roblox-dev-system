@@ -1,11 +1,20 @@
-# Project structure
+# Project structure (shared-links prototype)
 
-The default Studio Script Sync mappings are listed in `script-sync.json`:
+`places.json` is the source of truth for places and shared units. It replaces the single-place `script-sync.json`.
 
-- `src/ReplicatedStorage` → `ReplicatedStorage`; generated `Packages/ByteNet` is available to both sides.
-- `src/StarterPlayer/StarterPlayerScripts` → `StarterPlayer/StarterPlayerScripts`.
-- `src/ServerScriptService` → `ServerScriptService`; profile lifecycle, analytics interface, RoClicks adapter and generated server-only ProfileStore live here.
-- `src/ReplicatedFirst` and `src/ServerStorage` map to the services of the same name.
-- `src/StarterPlayer/StarterCharacterScripts` maps to `StarterPlayer/StarterCharacterScripts`.
+- `src/shared/` — canonical shared code laid out by Studio service path, e.g. `ReplicatedStorage/Shared`, `ReplicatedStorage/Packages`, `ServerScriptService/ServerPackages`. Generated Wally packages are copied here by `setup`, not tracked by Git.
+- `src/main/` — dummy main place with its own synced service folders (`ReplicatedStorage`, `ServerScriptService`, `StarterPlayer/StarterPlayerScripts`).
+- `src/maps/arena/` — dummy map place with its own service folders (`ReplicatedStorage`, `StarterPlayer/StarterPlayerScripts`).
+- Generated directory junctions (Windows) or symlinks (POSIX) inside place folders point into `src/shared/`. They are created by `lune run links` and ignored by Git; do not edit them as independent files.
 
-Run `lune run setup` before syncing. Generated package scripts are ignored by Git; `wally.toml` and `wally.lock` record the dependencies. Models and other non-script place data are not covered by Script Sync.
+Each `places.json` entry has:
+
+- `sync`: place-relative directory → Studio path, mirroring Studio Script Sync mappings.
+- `shared`: explicit list of `src/shared` folders linked into that place at the matching relative path.
+
+The dummy places demonstrate:
+
+- `main` gets `ReplicatedStorage/Shared`, generated `ReplicatedStorage/Packages` and generated `ServerScriptService/ServerPackages`.
+- `maps/arena` gets `ReplicatedStorage/Shared` and `ReplicatedStorage/Packages`, but not server packages.
+
+`lune run check` analyzes the canonical `src/shared` tree and each place separately, with shared nodes in each place sourcemap pointing at the canonical files. `selene.toml` and `.gitignore` contain managed blocks written by `lune run links`. See [SHARED_LINKS_PROTOTYPE.md](SHARED_LINKS_PROTOTYPE.md) and [the decision record](decisions/2026-12-23-shared-links-prototype.md).

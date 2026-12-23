@@ -32,6 +32,8 @@
 
 This is my personal starting point for Roblox development: a reusable repository template that brings game design, implementation, review, and project memory together. It is designed for use with BB, Roblox Studio, and shared game documentation in Plane.
 
+> **Shared-links prototype branch:** this branch replaces the single-place `src/` tree with dummy `main` and `maps/arena` places to try the symlink/junction template described in [SHARED_LINKS_PROTOTYPE.md](docs/SHARED_LINKS_PROTOTYPE.md). The template's server/profile/analytics code is not migrated here; the main checkout is unchanged.
+
 **The idea:** clarify the task, make a short plan, implement it and verify the result. An independent reviewer or worker can help when useful. Plane pages preserve shared game decisions, and local Markdown keeps the technical architecture and agent workflow.
 
 **Included:** Studio Script Sync, Rokit, Wally, Selene, StyLua, Lune, Luau Language Server, ByteNet, React Lua dependencies, server-side ProfileStore integration, a dormant analytics interface, project skills, and an optional Studio MCP connection.
@@ -66,24 +68,18 @@ Change the package name in `wally.toml` for your game. Keep `wally.lock` in Git;
 <a id="studio-sync"></a>
 ## `🔄` Studio Sync [🔼](#top)
 
-### `🛠️┃Connect the Project`
+### `🛠️┃Connect a Place`
 
-1. Open or create a place in Roblox Studio and decide which folders to sync.
-2. Create the corresponding directories inside `src/`. In Explorer, right-click each Studio folder, choose **Script Sync → Sync with Directory…**, and select its matching directory.
-3. Review any differences before applying them and choose the correct source for each change.
+1. Run `lune run setup` (or at least `lune run links`) before opening Studio. Generated links point from each place folder into `src/shared/`.
+2. Open a place in Roblox Studio and mirror that place's `sync` entries from `places.json`. For example, `main` maps `src/main/ReplicatedStorage` to `ReplicatedStorage`, `src/main/ServerScriptService` to `ServerScriptService`, and `src/main/StarterPlayer/StarterPlayerScripts` to `StarterPlayer/StarterPlayerScripts`.
+3. Shared folders inside a mapped service are junctions/symlinks to canonical files in `src/shared/`; Studio Script Sync sees ordinary folders there.
 4. Save the place, run Play, and inspect Script Analysis and Output. Script Sync is bidirectional; review conflicts when switching branches or reopening Studio.
 
-List the same folder mappings in [script-sync.json](script-sync.json) so the command-line analyzer can resolve requires through the Studio hierarchy. Each key is a directory under `src/` and each value is the corresponding path in Studio. The prepared folders mirror Roblox service names; see [project structure](docs/PROJECT_STRUCTURE.md). Replace or remove entries to match your place. Use `{}` if you have no mapped folders yet. Directories that do not exist are skipped.
+`places.json` replaces the old single-place `script-sync.json`. Each place entry has `sync` (place folder → Studio path) and `shared` (explicit shared units to link). Links are local and Git-ignored; do not commit them. `lune run links --check` verifies links and the managed `.gitignore`/`selene.toml` blocks. See [docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md) and the [prototype notes](docs/SHARED_LINKS_PROTOTYPE.md).
 
-Script Sync covers scripts and folders, not models, parts, attributes, or tags. Save and manage the place separately. Setup copies ByteNet into `src/ReplicatedStorage/Packages/ByteNet` and ProfileStore into `src/ServerScriptService/ServerPackages/ProfileStore.luau` for Script Sync. These generated, Git-ignored files must not be edited directly. The other Wally packages are not copied automatically. See the [Studio Script Sync documentation](https://create.roblox.com/docs/scripting/sync) for details.
+Script Sync covers scripts and folders, not models, parts, attributes, or tags. Save and manage the place separately. Setup copies ByteNet and ProfileStore into `src/shared/ReplicatedStorage/Packages/ByteNet` and `src/shared/ServerScriptService/ServerPackages/ProfileStore.luau` for Script Sync. These generated, Git-ignored files must not be edited directly. The other Wally packages are not copied automatically. See the [Studio Script Sync documentation](https://create.roblox.com/docs/scripting/sync) for details.
 
-### Player profiles and analytics
-
-The server starts ProfileStore sessions on join and ends them on leave. Profiles are server-only and start without game fields; add defaults to `src/ServerScriptService/ProfileConfig.luau`. Unavailable or lost sessions disconnect the player instead of loading empty data. Studio uses ProfileStore's temporary mock by default. To test a real DataStore in Studio, enable `useLiveDataInStudio` deliberately and use a separate test experience or store. Configure a distinct `storeName` for each published environment; changing it selects a different store and does not migrate existing data. Consumers can require `PlayerProfiles` and call `get(player)`; it returns nil until the profile is loaded or after its session ends.
-
-ByteNet is available in `ReplicatedStorage.Packages.ByteNet`; no packets or example remotes are configured. Validate and rate-limit client requests on the server. Analytics is dormant until explicitly connected; see [analytics setup and limitations](docs/ANALYTICS.md).
-
-React Lua and ReactRoblox are pinned as the chosen GUI framework in `wally.toml`. Wally installs them to the local `Packages/` tree, but setup does not yet import their package tree into Studio Script Sync. They are not available to game scripts until a Studio-compatible import is implemented and tested. No GUI is included yet.
+**Not in this prototype branch:** the template's previous PlayerProfiles, Analytics, ProfileConfig, RoClicks adapter, Bootstrap and React integration are removed from `src/` here and remain on the main checkout; migrating them is a separate task. **Studio sync through junctions is not yet verified** — see the prototype notes for the remaining Studio check.
 
 <a id="game-documentation"></a>
 ## `📚` Game Documentation [🔼](#top)
@@ -177,21 +173,23 @@ The generated sourcemap describes the mapped scripts and folders. When accessing
 
 ### `🧪┃Unit Tests`
 
-Name Lune test scripts `*.spec.luau` anywhere under `tests/`. The check runs them in path order and returns an error when a test fails. Put helper modules in `tests/helpers/` and require them from your tests. If you used an older version of this template, rename your existing test scripts from `*.luau` to `*.spec.luau`. The runner prints a warning for skipped root-level `.luau` files. The template starts with no game code or Lune tests.
+Name Lune test scripts `*.spec.luau` anywhere under `tests/`. The check runs them in path order and returns an error when a test fails. Put helper modules in `tests/helpers/` and require them from your tests. If you used an older version of this template, rename your existing test scripts from `*.luau` to `*.spec.luau`. The runner prints a warning for skipped root-level `.luau` files. This prototype branch keeps one dummy test, `tests/shared_links.spec.luau`, for the manifest and sourcemap behaviour; the old template tests and checker regression suite are not on this branch.
 
-Use Lune to test game rules, edge cases and regressions. Test the Roblox engine, UI, Script Sync, RemoteEvents and multiplayer in Studio. To run the template checker's own regression suite after setup, use `lune run lune/tests/check.spec.luau`.
+Use Lune to test game rules, edge cases and regressions. Test the Roblox engine, UI, Script Sync, RemoteEvents and multiplayer in Studio.
 
 <a id="structure"></a>
 ## `💽` Structure [🔼](#top)
 
 ```text
-src/               Starting point for project code and synced scripts
+places.json        Places, Script Sync mappings and shared units
+src/shared/        Canonical shared code by Studio service path
+src/main/          Dummy main place
+src/maps/arena/    Dummy map place
 assets/images/     Generated images intended for the project
 localization/      Local localization exports (CSV and JSON ignored by Git)
 analytics/         Local Open Cloud reports and raw responses (ignored by Git)
 tests/             Lune game tests
-lune/              Setup and check scripts, plus checker regression tests
-script-sync.json   Folder mappings for command-line analysis
+lune/              Setup, links, check scripts and sourcemap generator
 builds/            Local place snapshots (contents ignored by Git)
 docs/              Plane page index, local technical architecture and agent workflow
 .bb/               BB instructions and project skills

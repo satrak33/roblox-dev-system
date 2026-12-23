@@ -1,0 +1,24 @@
+{
+    "main": {
+        "sync": {
+            "ReplicatedStorage": "ReplicatedStorage",
+            "ServerScriptService": "ServerScriptService",
+            "StarterPlayer/StarterPlayerScripts": "StarterPlayer/StarterPlayerScripts"
+        },
+        "shared": [
+            "ReplicatedStorage/Shared",
+            "ReplicatedStorage/Packages",
+            "ServerScriptService/ServerPackages"
+        ]
+    },
+    "maps/arena": {
+        "sync": {
+            "ReplicatedStorage": "ReplicatedStorage",
+            "StarterPlayer/StarterPlayerScripts": "StarterPlayer/StarterPlayerScripts"
+        },
+        "shared": [
+            "ReplicatedStorage/Shared",
+            "ReplicatedStorage/Packages"
+        ]
+    }
+}

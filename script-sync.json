@@ -1,8 +1,0 @@
-{
-    "src/ReplicatedStorage":  "ReplicatedStorage",
-    "src/ReplicatedFirst":  "ReplicatedFirst",
-    "src/ServerScriptService":  "ServerScriptService",
-    "src/ServerStorage":  "ServerStorage",
-    "src/StarterPlayer/StarterPlayerScripts":  "StarterPlayer/StarterPlayerScripts",
-    "src/StarterPlayer/StarterCharacterScripts":  "StarterPlayer/StarterCharacterScripts"
-}
