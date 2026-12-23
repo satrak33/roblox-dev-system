@@ -1,5 +1,9 @@
 # BB project instructions
 
+## First-run initialization
+
+This template starts with blank setup choices. Before project work in a fresh project, check [docs/INITIALIZATION.md](../docs/INITIALIZATION.md) and `.bb/MODELS.md`. If placeholders remain, run the first-run interview described there first: ask the user one question at a time through BB's question interface about role models, image/icon generators, localization and Open Cloud keys, Plane documentation links and MCP access/permissions. Verify providers, models and MCP connections instead of guessing, record only answers you received, and never ask for or print secrets in chat.
+
 For Roblox research where practical examples, failure modes or implementation tradeoffs would help, use the [LihFolk Vault skill](skills/lihfolk-vault/SKILL.md). Use its asset pack workflow when the user asks for LihFolk assets or to install the full package. Use Creator Docs for current platform facts and follow the project's decisions and Studio mappings.
 
 Read docs/AGENT_WORKFLOW.md and .bb/MODELS.md before working. Project skills are maintained in .bb/skills. When spawning BB children, apply the role's model preferences explicitly.

@@ -1,21 +1,21 @@
 ---
 name: orchestrator
-description: Run a large coding task with Opus as the planner and router and DeepSeek threads as coders and test writers. Use when the user runs /orchestrator, asks for the orchestrator or the Opus and DeepSeek workflow, or asks to split a large task across DeepSeek threads.
+description: Run a large coding task with a router/planner role and worker threads as coders and test writers. Use when the user runs /orchestrator, asks for the orchestrator workflow, or asks to split a large task across child threads.
 ---
 
-# Opus plans, DeepSeek builds
+# Router plans, workers build
 
 Trial workflow. The user starting it authorizes creating the coder and tester threads described here, with full access. It does not authorize merging into the user's branch, pushing or publishing.
 
-The user starts it with `/orchestrator <task>` in an Opus thread and only has to describe the task. If the task is missing, ask for it. If this thread is not running Opus, say so before planning.
+The user starts it with `/orchestrator <task>` in the router thread and only has to describe the task. If the task is missing, ask for it. If this thread is not running the router role configured in `.bb/MODELS.md`, say so before planning.
+
+Role providers, models and reasoning levels come from `.bb/MODELS.md`. If any role is still a placeholder or unavailable, stop and ask the user (or run first-run initialization from `docs/INITIALIZATION.md`) before planning or spawning threads.
 
 | Role | Runs on | Owns |
 | --- | --- | --- |
-| Router | Opus, the user's thread | Design, task split, seams, approvals, review, commits, Studio under the playtest lock |
-| Coder | DeepSeek V4.1 Flash 1214 | Internal contracts and code of one subtask |
-| Tester | DeepSeek V4.1 Flash 1214 | Unit tests of one subtask, written from the contract |
-
-Both DeepSeek roles use the `OpenCode Go / DeepSeek V4.1 Flash 1214` model (`opencode-go/deepseek-v4.1-flash`, provider `acp-opencode`) with reasoning `high`.
+| Router | this thread; see `.bb/MODELS.md` | Design, task split, seams, approvals, review, commits, Studio under the playtest lock |
+| Coder | coder role from `.bb/MODELS.md` | Internal contracts and code of one subtask |
+| Tester | tester role from `.bb/MODELS.md` | Unit tests of one subtask, written from the contract |
 
 A **seam** is what other subtasks or existing code call: public functions with types, remotes, saved data. An **internal contract** covers functions used only inside the subtask.
 
@@ -33,13 +33,15 @@ If you received a coder or tester brief, you are a worker: follow the brief and 
 
 ## 2. Start the coders
 
-Write one brief per subtask from [the coder brief](references/coder-brief.md) and save it in `$BB_THREAD_STORAGE`. Then, once per subtask:
+Write one brief per subtask from [the coder brief](references/coder-brief.md) and save it in `$BB_THREAD_STORAGE`. Then, once per subtask, substitute the coder provider, model and reasoning level recorded in `.bb/MODELS.md`:
 
 ```bash
 bb thread spawn --project "$BB_PROJECT_ID" --parent-self \
   --title "Code: <subtask>" \
-  --provider acp-opencode --model opencode-go/deepseek-v4.1-flash \
-  --reasoning-level high --permission-mode full \
+  --provider "<coder provider from .bb/MODELS.md>" \
+  --model "<coder model from .bb/MODELS.md>" \
+  --reasoning-level "<coder reasoning from .bb/MODELS.md>" \
+  --permission-mode full \
   --new-environment worktree --base-branch refs/heads/<current branch> \
   --prompt-file "$BB_THREAD_STORAGE/<subtask>-coder.md" --json
 ```
@@ -62,13 +64,15 @@ Send the coder the approval with the full approved contract:
 bb thread tell <coder thread> --message-file "$BB_THREAD_STORAGE/<subtask>-approval.md"
 ```
 
-If the subtask has logic that Lune can test, fill in [the tester brief](references/tester-brief.md) and start a tester in the coder's environment:
+If the subtask has logic that Lune can test, fill in [the tester brief](references/tester-brief.md) and start a tester in the coder's environment using the tester provider, model and reasoning level recorded in `.bb/MODELS.md`:
 
 ```bash
 bb thread spawn --project "$BB_PROJECT_ID" --parent-self \
   --title "Tests: <subtask>" \
-  --provider acp-opencode --model opencode-go/deepseek-v4.1-flash \
-  --reasoning-level high --permission-mode full \
+  --provider "<tester provider from .bb/MODELS.md>" \
+  --model "<tester model from .bb/MODELS.md>" \
+  --reasoning-level "<tester reasoning from .bb/MODELS.md>" \
+  --permission-mode full \
   --environment <coder environment> \
   --prompt-file "$BB_THREAD_STORAGE/<subtask>-tester.md" --json
 ```
@@ -107,4 +111,4 @@ Report what changed, passed and failed checks, what was not tested, and how the 
 
 `--permission-mode full` removes both approval prompts and the sandbox. A worktree separates files but does not protect the machine. Keep the limits in both briefs, and leave secrets out of briefs.
 
-If a DeepSeek model or full mode is unavailable, tell the user and ask before using another.
+If a configured role's model or full mode is unavailable, tell the user and ask before using another.

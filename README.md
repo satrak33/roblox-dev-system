@@ -32,7 +32,7 @@
 
 This is my personal starting point for Roblox development: a reusable repository template that brings game design, implementation, review, and project memory together. It is designed for use with BB, Roblox Studio, and shared game documentation in Plane.
 
-> **Shared-links branch:** this branch uses dummy `main` and `maps/arena` places to try the symlink/junction workflow described in [SHARED_LINKS_PROTOTYPE.md](docs/SHARED_LINKS_PROTOTYPE.md). The template's ProfileStore player profiles, analytics interface, RoClicks adapter, profile config and server bootstrap live under `src/shared/ServerScriptService/Shared/`; setup copies React Lua packages for Script Sync.
+> **Shared-links layout:** the template shares code between Roblox places with canonical files in `src/shared/`, per-place folders under `src/` (the repository starts with the `main` and `maps/arena` examples) and `places.json`, which drives local junctions/symlinks and per-place sourcemaps (`lune run setup` / `lune run links`). The template's ProfileStore player profiles, analytics interface, RoClicks adapter, profile config and server bootstrap live under `src/shared/ServerScriptService/Shared/`; setup copies React Lua packages for Script Sync. See [SHARED_LINKS_PROTOTYPE.md](docs/SHARED_LINKS_PROTOTYPE.md) for the workflow notes.
 
 **The idea:** clarify the task, make a short plan, implement it and verify the result. An independent reviewer or worker can help when useful. Plane pages preserve shared game decisions, and local Markdown keeps the technical architecture and agent workflow.
 
@@ -65,6 +65,18 @@ lune run check
 
 Change the package name in `wally.toml` for your game. Keep `wally.lock` in Git; `Packages/` and the downloaded type definitions are generated locally. Run setup again after changing dependencies. The template tracks placeholder files to preserve the starting directories; setup also recreates `src/` if needed.
 
+### First-run Initialization
+
+The template leaves project-specific choices blank: model/agent roles, image and icon generators, credentials and access permissions. After setup, open the repository in BB before the first project task. The agent checks [docs/INITIALIZATION.md](docs/INITIALIZATION.md) and runs a short interview through BB's question interface for:
+
+- providers, models and reasoning levels for each agent role and for image/icon generation, recorded in `.bb/MODELS.md`;
+- which MCP servers and permissions are actually available (Studio MCP, Plane and any optional services);
+- whether localization or Open Cloud keys are needed, configured locally in `.env` without sharing secrets in chat;
+- Plane documentation links for `docs/PLANE_PAGES.md`;
+- the project name, package name and place/Script Sync mappings.
+
+Until these are answered, the agent asks instead of guessing a model, key or permission.
+
 <a id="studio-sync"></a>
 ## `🔄` Studio Sync [🔼](#top)
 
@@ -75,7 +87,7 @@ Change the package name in `wally.toml` for your game. Keep `wally.lock` in Git;
 3. Shared folders inside a mapped service are junctions/symlinks to canonical files in `src/shared/`; Studio Script Sync sees ordinary folders there.
 4. Save the place, run Play, and inspect Script Analysis and Output. Script Sync is bidirectional; review conflicts when switching branches or reopening Studio.
 
-`places.json` replaces the old single-place `script-sync.json`. Each place entry has `sync` (place folder → Studio path) and `shared` (explicit shared units to link). Links are local and Git-ignored; do not commit them. `lune run links --check` verifies links and the managed `.gitignore`/`selene.toml` blocks. See [docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md) and the [prototype notes](docs/SHARED_LINKS_PROTOTYPE.md).
+`places.json` defines the places, their Script Sync mappings and explicit shared units; each place entry has `sync` (place folder → Studio path) and `shared` (shared units to link). Links are local and Git-ignored; do not commit them. `lune run links --check` verifies links and the managed `.gitignore`/`selene.toml` blocks. See [docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md) and the [shared-links notes](docs/SHARED_LINKS_PROTOTYPE.md).
 
 Script Sync covers scripts and folders, not models, parts, attributes, or tags. Save and manage the place separately. Setup copies ByteNet into `src/shared/ReplicatedStorage/Packages/ByteNet`, ProfileStore into `src/shared/ServerScriptService/ServerPackages/ProfileStore.luau`, and React Lua/ReactRoblox with their `jsdotlua_*` dependency closure into `src/shared/ReplicatedStorage/Packages/` for Script Sync. These generated, Git-ignored files must not be edited directly. The other Wally packages are not copied automatically. See the [Studio Script Sync documentation](https://create.roblox.com/docs/scripting/sync) for details.
 
@@ -94,7 +106,7 @@ React Lua and ReactRoblox are pinned as the chosen GUI framework in `wally.toml`
 <a id="game-documentation"></a>
 ## `📚` Game Documentation [🔼](#top)
 
-Keep the game's design, roadmap, feature briefs and game decisions in shared Plane pages. Create the pages in your Plane project, give collaborators access, and enter their links in [the page index](docs/PLANE_PAGES.md). Configure a Plane connection for the agent in BB; see [Plane's MCP documentation](https://developers.plane.so/dev-tools/mcp-server) and your installed BB version's connection instructions. The template does not configure or verify that connection. Keep credentials out of the repository.
+Keep the game's design, roadmap, feature briefs and game decisions in shared Plane pages. Create the pages in your Plane project, give collaborators access, and enter their links in [the page index](docs/PLANE_PAGES.md). Configure a Plane connection for the agent in BB; see [Plane's MCP documentation](https://developers.plane.so/dev-tools/mcp-server) and your installed BB version's connection instructions. The template does not configure or verify that connection. Keep credentials out of the repository. During [first-run initialization](docs/INITIALIZATION.md), the agent asks for these links and checks read access.
 
 The agent reads the relevant current pages before work and records agreed updates in Plane. It reports unavailable pages, failed updates or possible conflicts. Local `docs/` contains technical architecture, project structure, Studio mappings, technical decisions and agent instructions. The page index contains links only: neither it nor local technical documents automatically syncs with Plane or between computers. Share updates to these local files separately if both collaborators need them. No automatic file synchronization is included.
 
@@ -124,14 +136,15 @@ See [Agent Workflow](docs/AGENT_WORKFLOW.md) for child-chat setup, workspace saf
 ## `🫧` BB Setup [🔼](#top)
 
 1. Add this repository as a local project in BB and open a new chat with a suitable provider. BB reads project instructions from `.bb/AGENTS.md`.
-2. Describe the task in the project chat and resolve any open choices.
-3. Review the implementation and verification results in that chat.
+2. On a fresh project, let the agent run [first-run initialization](docs/INITIALIZATION.md) before the first task. It asks for the role models and image/icon generators, checks MCP access and permissions, and records the answers in `.bb/MODELS.md` and the project docs.
+3. Describe the task in the project chat and resolve any open choices.
+4. Review the implementation and verification results in that chat.
 
-BB project skills are in `.bb/skills/`, including [in-game UI icons](.bb/skills/roblox-icon/SKILL.md), [localization](.bb/skills/roblox-localization/SKILL.md) and the [Opus/DeepSeek orchestrator](.bb/skills/orchestrator/SKILL.md). See [model preferences](.bb/MODELS.md) for model selection and role models. Child chats are optional.
+BB project skills are in `.bb/skills/`, including [in-game UI icons](.bb/skills/roblox-icon/SKILL.md), [localization](.bb/skills/roblox-localization/SKILL.md) and the [orchestrator](.bb/skills/orchestrator/SKILL.md). [Model and generator preferences](.bb/MODELS.md) are chosen during first-run initialization; the template itself does not prescribe models or agents. Child chats are optional.
 
 ### Open Cloud keys
 
-For a new checkout, copy [.env.example](.env.example) to `.env` at the repository root if it does not exist. Fill in the needed fields locally, one `NAME=value` per line. Keep unused fields empty. Never share keys in chat, commit them or put them in Studio scripts.
+For a new checkout, copy [.env.example](.env.example) to `.env` at the repository root if it does not exist. Fill in the needed fields locally, one `NAME=value` per line. Keep unused fields empty. Never share keys in chat, commit them or put them in Studio scripts. First-run initialization asks which keys (if any) are needed.
 
 - Set `ROBLOX_UNIVERSE_ID` to the experience's Universe ID from Creator Dashboard.
 - For [localization](.bb/skills/roblox-localization/SKILL.md), set `ROBLOX_LOCALIZATION_TABLE_ID` and `ROBLOX_LOCALIZATION_API_KEY` as needed. Use `ROBLOX_LEGACY_UNIVERSE_MANAGE_API_KEY` for a separate key with `legacy-universe:manage` only where the [endpoint requires it](https://create.roblox.com/docs/cloud/reference/scopes).

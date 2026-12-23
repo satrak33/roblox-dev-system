@@ -1,15 +1,34 @@
 # BB model preferences
 
-Available model families are ChatGPT, Muse/Ember, Claude and DeepSeek (through OpenCode Go). For a child chat, prefer the parent chat's model by default. If the user requests a different model, use that model instead.
+<!--
+  This template intentionally leaves every model and agent choice blank.
+  Fill this file during the project's first-run initialization (see
+  docs/INITIALIZATION.md). Ask the user for each choice, verify the provider,
+  model and supported reasoning level in the actual environment with
+  `bb provider list` and `bb provider models <provider>`, and record only
+  answers you received. Never guess a model ID or copy choices from another
+  project.
+-->
 
-The [orchestrator skill](skills/orchestrator/SKILL.md) sets its own models, and starting it counts as the user's request for them:
+Default child chat model: <ask the user during initialization>
+
+## Role models
 
 | Role | Provider | Model | Reasoning |
 | --- | --- | --- | --- |
-| Router | `claude-code` | Opus 5.6 | the user's choice |
-| Coder | `acp-opencode` | `opencode-go/deepseek-v4.1-flash` | `high` |
-| Tester | `acp-opencode` | `opencode-go/deepseek-v4.1-flash` | `high` |
+| Router | <ask> | <ask> | <ask> |
+| Coder | <ask> | <ask> | <ask> |
+| Tester | <ask> | <ask> | <ask> |
 
-For Image Generation, always use ChatGPT.
+## Image and icon generation
 
-When spawning a child, pass its provider, model and supported reasoning level to `bb thread spawn`. Check available models and levels for the selected environment with `bb provider models`. If the requested selection is unavailable, report it and use a fallback only with the user's approval. Avoid unnecessary child chats and repeated reviews.
+- Image generation agent/tool: <ask the user during initialization>
+- In-game icon generator agent/tool: <ask the user during initialization>
+
+## Rules
+
+- If a role, agent or tool is still a placeholder or unavailable, stop and ask the user before using it.
+- When spawning a child, pass the provider, model and supported reasoning level recorded here to `bb thread spawn`.
+- Check available providers, models and reasoning levels with `bb provider list` and `bb provider models <provider>`.
+- If the requested selection is unavailable, report it and use a fallback only with the user's approval.
+- Avoid unnecessary child chats and repeated reviews.

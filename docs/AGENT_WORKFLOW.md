@@ -1,5 +1,9 @@
 # Simple BB agent workflow
 
+## First-run initialization
+
+Before the first task in a new project created from this template, check [`docs/INITIALIZATION.md`](INITIALIZATION.md) and [`.bb/MODELS.md`](../.bb/MODELS.md). If setup answers, credentials or integration choices are still placeholders, run the first-run interview described there first: ask the user which agents/models to use for each role and for image/icon generation, whether localization and Open Cloud keys are needed, and verify available MCP access and permissions.
+
 Describe the desired behavior in a project chat. For all but truly trivial edits, use [grill-me](../.bb/skills/grill-me/SKILL.md): inspect relevant code or Studio behavior and resolve open choices one at a time. Questions and answers are part of Grill Me; ask through BB's question interface as required by the skill. If the user has already settled a choice, do not ask again.
 
 Write a short plan covering the change and its verification. Implement the work the user has authorized, then always check the result and report what changed, checks run and limitations. Match the checks to the task: one focused check can be enough for a minor change; significant gameplay changes need meaningful tests when feasible and appropriate Studio checks. Automated tests are not mandatory for every small edit.
@@ -12,9 +16,9 @@ Consult `docs/PLANE_PAGES.md` when a task depends on a game design decision, roa
 
 For Roblox tasks that benefit from practical examples or troubleshooting, follow the [LihFolk Vault skill](../.bb/skills/lihfolk-vault/SKILL.md) during research. [Optional local setup](../README.md#lihfolk-vault) is shared by the agents working in this checkout.
 
-## Large tasks: Opus and DeepSeek (trial)
+## Large tasks: orchestrator (trial)
 
-When the user asks for it, use the [orchestrator skill](../.bb/skills/orchestrator/SKILL.md): Opus splits the task and fixes the contracts between subtasks, DeepSeek threads write the code and tests with full access in separate worktrees, and Opus reviews and integrates the result.
+When the user asks for it, use the [orchestrator skill](../.bb/skills/orchestrator/SKILL.md): the router thread splits the task and fixes the contracts between subtasks, worker threads write the code and tests with full access in separate worktrees, and the router reviews and integrates the result. Role providers, models and reasoning levels come from [.bb/MODELS.md](../.bb/MODELS.md); they are chosen during [first-run initialization](INITIALIZATION.md), so ask the user instead of assuming a model.
 
 ## Workspaces and integration
 
