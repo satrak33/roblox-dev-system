@@ -1,6 +1,14 @@
 # BB model preferences
 
-Available model families are ChatGPT and Muse/Ember. For a child chat, prefer the parent chat's model by default. If the user requests a different model, use that model instead.
+Available model families are ChatGPT, Muse/Ember, Claude and DeepSeek (through OpenCode Go). For a child chat, prefer the parent chat's model by default. If the user requests a different model, use that model instead.
+
+The [orchestrator skill](skills/orchestrator/SKILL.md) sets its own models, and starting it counts as the user's request for them:
+
+| Role | Provider | Model | Reasoning |
+| --- | --- | --- | --- |
+| Router | `claude-code` | Opus 5.6 | the user's choice |
+| Coder | `acp-opencode` | `opencode-go/deepseek-v4.1-flash` | `high` |
+| Tester | `acp-opencode` | `opencode-go/deepseek-v4.1-flash` | `high` |
 
 For Image Generation, always use ChatGPT.
 
