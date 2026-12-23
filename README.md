@@ -81,6 +81,8 @@ Script Sync covers scripts and folders, not models, parts, attributes, or tags. 
 
 **Not in this prototype branch:** the template's previous PlayerProfiles, Analytics, ProfileConfig, RoClicks adapter, Bootstrap and React integration are removed from `src/` here and remain on the main checkout; migrating them is a separate task. **Studio sync through junctions is not yet verified** — see the prototype notes for the remaining Studio check.
 
+Script Sync classifies synced files by suffix: `.local.luau`/`.local.lua` become `LocalScript`; `.client.luau`, `.server.luau`, `.legacy.luau` and `.plugin.luau` become `Script`; files without a recognized suffix become `ModuleScript` (the command-line analyzer follows the same table in `lune/sourcemap.luau`). A `.client.luau` file under `ReplicatedStorage` therefore syncs as a server `Script` and will not run on clients; put client entry points under `StarterPlayerScripts` with `.local.luau`.
+
 <a id="game-documentation"></a>
 ## `📚` Game Documentation [🔼](#top)
 
