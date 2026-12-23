@@ -1,6 +1,8 @@
 # Self-hosted analytics
 
-The template has a dormant server-side `Analytics` interface. No handler is registered, no SDK is started and no events are collected. `Analytics.track` forwards events to a future handler when one is explicitly registered; handler errors are logged and do not break gameplay. No game event collectors or A/B tests are included.
+The template has a dormant server-side `Analytics` interface in `src/shared/ServerScriptService/Shared/Analytics.luau`. No handler is registered, no SDK is started and no events are collected. `Analytics.track` forwards events to a future handler when one is explicitly registered; handler errors are logged once per kind and do not break gameplay. No game event collectors or A/B tests are included.
+
+The interface also exposes `getConfig(path, default, player?)`, `onConfigChanged(callback)` and `setConfigSource(get, changed)` for reading remote configuration without requiring the SDK directly. `RoClicksAdapter.attach(sdk)` in the same folder wires `sdk.Config.Get` and `sdk.Config.Changed` when present, and `detach()` clears both the handler and config source. Config reads and listeners are protected and fall back to defaults. These are Roblox-side interfaces only; they do not modify the RoClicks backend.
 
 ## RoClicks Analytics
 

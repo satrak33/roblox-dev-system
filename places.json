@@ -8,6 +8,7 @@
         "shared": [
             "ReplicatedStorage/Shared",
             "ReplicatedStorage/Packages",
+            "ServerScriptService/Shared",
             "ServerScriptService/ServerPackages"
         ]
     },

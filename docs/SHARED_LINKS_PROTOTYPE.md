@@ -1,6 +1,6 @@
 # Shared-links prototype
 
-This branch is an exploratory prototype of sharing code between several Roblox places in one repository. It replaces the template's single-place `src/` tree with dummy places; it is not the migration of the template's server, profile or analytics code.
+This branch uses dummy `src/main` and `src/maps/arena` places to demonstrate sharing code between Roblox places in one repository. The template's server modules (`Analytics`, `RoClicksAdapter`, `PlayerProfiles`, `ProfileConfig` and `Bootstrap`) live in the canonical shared unit `src/shared/ServerScriptService/Shared/` linked into `src/main`; setup also imports React Lua packages into `src/shared/ReplicatedStorage/Packages/`.
 
 See [places.json](../places.json) for the dummy setup, [docs/PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md) for the tree and [the decision record](decisions/2026-12-23-shared-links-prototype.md) for the agreed design.
 

@@ -32,7 +32,7 @@
 
 This is my personal starting point for Roblox development: a reusable repository template that brings game design, implementation, review, and project memory together. It is designed for use with BB, Roblox Studio, and shared game documentation in Plane.
 
-> **Shared-links prototype branch:** this branch replaces the single-place `src/` tree with dummy `main` and `maps/arena` places to try the symlink/junction template described in [SHARED_LINKS_PROTOTYPE.md](docs/SHARED_LINKS_PROTOTYPE.md). The template's server/profile/analytics code is not migrated here; the main checkout is unchanged.
+> **Shared-links branch:** this branch uses dummy `main` and `maps/arena` places to try the symlink/junction workflow described in [SHARED_LINKS_PROTOTYPE.md](docs/SHARED_LINKS_PROTOTYPE.md). The template's ProfileStore player profiles, analytics interface, RoClicks adapter, profile config and server bootstrap live under `src/shared/ServerScriptService/Shared/`; setup copies React Lua packages for Script Sync.
 
 **The idea:** clarify the task, make a short plan, implement it and verify the result. An independent reviewer or worker can help when useful. Plane pages preserve shared game decisions, and local Markdown keeps the technical architecture and agent workflow.
 
@@ -77,11 +77,19 @@ Change the package name in `wally.toml` for your game. Keep `wally.lock` in Git;
 
 `places.json` replaces the old single-place `script-sync.json`. Each place entry has `sync` (place folder → Studio path) and `shared` (explicit shared units to link). Links are local and Git-ignored; do not commit them. `lune run links --check` verifies links and the managed `.gitignore`/`selene.toml` blocks. See [docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md) and the [prototype notes](docs/SHARED_LINKS_PROTOTYPE.md).
 
-Script Sync covers scripts and folders, not models, parts, attributes, or tags. Save and manage the place separately. Setup copies ByteNet and ProfileStore into `src/shared/ReplicatedStorage/Packages/ByteNet` and `src/shared/ServerScriptService/ServerPackages/ProfileStore.luau` for Script Sync. These generated, Git-ignored files must not be edited directly. The other Wally packages are not copied automatically. See the [Studio Script Sync documentation](https://create.roblox.com/docs/scripting/sync) for details.
+Script Sync covers scripts and folders, not models, parts, attributes, or tags. Save and manage the place separately. Setup copies ByteNet into `src/shared/ReplicatedStorage/Packages/ByteNet`, ProfileStore into `src/shared/ServerScriptService/ServerPackages/ProfileStore.luau`, and React Lua/ReactRoblox with their `jsdotlua_*` dependency closure into `src/shared/ReplicatedStorage/Packages/` for Script Sync. These generated, Git-ignored files must not be edited directly. The other Wally packages are not copied automatically. See the [Studio Script Sync documentation](https://create.roblox.com/docs/scripting/sync) for details.
 
-**Not in this prototype branch:** the template's previous PlayerProfiles, Analytics, ProfileConfig, RoClicks adapter, Bootstrap and React integration are removed from `src/` here and remain on the main checkout; migrating them is a separate task. **Studio sync through junctions is not yet verified** — see the prototype notes for the remaining Studio check.
+**Template server code:** PlayerProfiles, Analytics, ProfileConfig, the RoClicks adapter and Bootstrap live in the canonical shared unit `src/shared/ServerScriptService/Shared/` and are linked into `src/main/ServerScriptService/Shared/`. **Studio sync through junctions is not yet verified** — see the prototype notes for the remaining Studio check.
 
 Script Sync classifies synced files by suffix: `.local.luau`/`.local.lua` become `LocalScript`; `.client.luau`, `.server.luau`, `.legacy.luau` and `.plugin.luau` become `Script`; files without a recognized suffix become `ModuleScript` (the command-line analyzer follows the same table in `lune/sourcemap.luau`). A `.client.luau` file under `ReplicatedStorage` therefore syncs as a server `Script` and will not run on clients; put client entry points under `StarterPlayerScripts` with `.local.luau`.
+
+### Player profiles and analytics
+
+In the `main` place the server starts ProfileStore sessions on join and ends them on leave. Profiles are server-only and start without game fields; add defaults to `src/shared/ServerScriptService/Shared/ProfileConfig.luau`. Unavailable or lost sessions disconnect the player instead of loading empty data. Studio uses ProfileStore's temporary mock by default. To test a real DataStore in Studio, enable `useLiveDataInStudio` deliberately and use a separate test experience or store. Configure a distinct `storeName` for each published environment; changing it selects a different store and does not migrate existing data. Consumers can require `ServerScriptService.Shared.PlayerProfiles` (the main place's `Bootstrap.server.luau` does this) and call `get(player)`, `wait(player, timeout)`, `save(player)`, `onLoaded(callback)` and `onReleasing(callback)`. `get` returns nil until the profile is loaded or after its session is released.
+
+The dormant analytics interface exposes `track`, `getConfig`, `onConfigChanged` and `setConfigSource`. `RoClicksAdapter.attach(sdk)` forwards markers through `Analytics.track` and, when the SDK exposes `Config.Get`/`Config.Changed`, bridges remote config reads and updates; `detach()` clears both. These are Roblox-side interfaces only and do not modify the RoClicks backend. See [analytics setup and limitations](docs/ANALYTICS.md).
+
+React Lua and ReactRoblox are pinned as the chosen GUI framework in `wally.toml`. `lune run setup` copies them and their `_Index` dependency closure into `src/shared/ReplicatedStorage/Packages/`; they are available to game scripts as `ReplicatedStorage.Packages.React`/`ReactRoblox` once setup has run. Verify the generated tree in Studio before relying on it.
 
 <a id="game-documentation"></a>
 ## `📚` Game Documentation [🔼](#top)
@@ -119,7 +127,7 @@ See [Agent Workflow](docs/AGENT_WORKFLOW.md) for child-chat setup, workspace saf
 2. Describe the task in the project chat and resolve any open choices.
 3. Review the implementation and verification results in that chat.
 
-BB project skills are in `.bb/skills/`, including [in-game UI icons](.bb/skills/roblox-icon/SKILL.md) and [localization](.bb/skills/roblox-localization/SKILL.md). See [model preferences](.bb/MODELS.md) for model selection, including ChatGPT and Muse/Ember. Child chats are optional.
+BB project skills are in `.bb/skills/`, including [in-game UI icons](.bb/skills/roblox-icon/SKILL.md), [localization](.bb/skills/roblox-localization/SKILL.md) and the [Opus/DeepSeek orchestrator](.bb/skills/orchestrator/SKILL.md). See [model preferences](.bb/MODELS.md) for model selection and role models. Child chats are optional.
 
 ### Open Cloud keys
 
@@ -175,7 +183,7 @@ The generated sourcemap describes the mapped scripts and folders. When accessing
 
 ### `🧪┃Unit Tests`
 
-Name Lune test scripts `*.spec.luau` anywhere under `tests/`. The check runs them in path order and returns an error when a test fails. Put helper modules in `tests/helpers/` and require them from your tests. If you used an older version of this template, rename your existing test scripts from `*.luau` to `*.spec.luau`. The runner prints a warning for skipped root-level `.luau` files. This prototype branch keeps one dummy test, `tests/shared_links.spec.luau`, for the manifest and sourcemap behaviour; the old template tests and checker regression suite are not on this branch.
+Name Lune test scripts `*.spec.luau` anywhere under `tests/`. The check runs them in path order and returns an error when a test fails. Put helper modules in `tests/helpers/` and require them from your tests. If you used an older version of this template, rename your existing test scripts from `*.luau` to `*.spec.luau`. The runner prints a warning for skipped root-level `.luau` files. The template includes tests for shared links, the analytics adapter (including remote config bridging) and the player profile lifecycle.
 
 Use Lune to test game rules, edge cases and regressions. Test the Roblox engine, UI, Script Sync, RemoteEvents and multiplayer in Studio.
 

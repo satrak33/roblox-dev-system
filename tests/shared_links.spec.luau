@@ -11,7 +11,7 @@ end
 
 local main = assert(byName.main, "main place must be configured")
 local arena = assert(byName["maps/arena"], "maps/arena place must be configured")
-assert(#main.shared == 3, "main must include three shared units")
+assert(#main.shared == 4, "main must include four shared units")
 assert(#arena.shared == 2, "maps/arena must include two shared units")
 assert(
 	places.sharedStudioPath(main, "ReplicatedStorage/Shared") == "ReplicatedStorage/Shared",
@@ -63,6 +63,17 @@ local mainServer = child(mainRoot, "ServerScriptService")
 assert(
 	child(mainServer, "Main").filePaths[1] == "src/main/ServerScriptService/Main.server.luau",
 	"place modules must point at their own files"
+)
+assert(
+	child(mainServer, "Bootstrap").filePaths[1]
+		== "src/main/ServerScriptService/Bootstrap.server.luau",
+	"main must expose its server bootstrap script"
+)
+local mainShared = child(mainServer, "Shared")
+assert(
+	child(mainShared, "PlayerProfiles").filePaths[1]
+		== "src/shared/ServerScriptService/Shared/PlayerProfiles.luau",
+	"server shared modules must point at canonical shared files"
 )
 
 local arenaRoot = decode(mapText(arena))

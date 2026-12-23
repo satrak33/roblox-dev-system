@@ -2,6 +2,7 @@
 local process = require("@lune/process")
 local net = require("@lune/net")
 local fs = require("@lune/fs")
+local serde = require("@lune/serde")
 
 -- Git does not preserve empty directories in a fresh clone.
 if not fs.isDir("src") then
@@ -24,8 +25,32 @@ local function copyScripts(source: string, destination: string)
 		local to = destination .. "/" .. name
 		if fs.isDir(from) then
 			copyScripts(from, to)
-		elseif name:match("%.luau?$") then
+		elseif name:match("%.luau?$") and not name:match("%.spec%.luau?$") then
 			fs.writeFile(to, fs.readFile(from))
+		end
+	end
+end
+
+-- Wally packages keep their Rojo tree under a project path (usually `src`);
+-- Script Sync expects the scripts directly inside the package folder.
+local function copyWallyPackage(sourcePackage: string, destinationPackage: string)
+	if not fs.isDir(destinationPackage) then
+		fs.writeDir(destinationPackage)
+	end
+	for _, entry in fs.readDir(sourcePackage) do
+		local path = sourcePackage .. "/" .. entry
+		if fs.isDir(path) then
+			local treePath = "src"
+			local projectPath = path .. "/default.project.json"
+			if fs.isFile(projectPath) then
+				local project = serde.decode("json", fs.readFile(projectPath))
+				if type(project.tree) == "table" and type(project.tree["$path"]) == "string" then
+					treePath = project.tree["$path"]:gsub("^%./", "")
+				end
+			end
+			copyScripts(path .. "/" .. treePath, destinationPackage .. "/" .. entry)
+		elseif entry:match("%.luau?$") then
+			fs.writeFile(destinationPackage .. "/" .. entry, fs.readFile(path))
 		end
 	end
 end
@@ -46,6 +71,19 @@ end
 copyScripts(
 	"Packages/_Index/ffrostflame_bytenet@0.4.6/bytenet/src",
 	"src/shared/ReplicatedStorage/Packages/ByteNet"
+)
+for _, name in fs.readDir("Packages/_Index") do
+	if name:match("^jsdotlua_") then
+		copyWallyPackage(
+			"Packages/_Index/" .. name,
+			"src/shared/ReplicatedStorage/Packages/_Index/" .. name
+		)
+	end
+end
+fs.writeFile("src/shared/ReplicatedStorage/Packages/React.lua", fs.readFile("Packages/React.lua"))
+fs.writeFile(
+	"src/shared/ReplicatedStorage/Packages/ReactRoblox.lua",
+	fs.readFile("Packages/ReactRoblox.lua")
 )
 fs.writeFile(
 	"src/shared/ServerScriptService/ServerPackages/ProfileStore.luau",
