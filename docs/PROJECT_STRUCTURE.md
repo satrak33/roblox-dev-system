@@ -3,8 +3,8 @@
 `places.json` is the source of truth for places and shared units. It replaces the single-place `script-sync.json`.
 
 - `src/shared/` - canonical shared code laid out by Studio service path, e.g. `ReplicatedStorage/Shared`, `ReplicatedStorage/Packages`, `ServerScriptService/Shared`, `ServerScriptService/ServerPackages`. Generated Wally packages are copied here by `setup`, not tracked by Git. `ServerScriptService/Shared` holds the template server modules: `Analytics`, `RoClicksAdapter`, `PlayerProfiles` and `ProfileConfig`.
-- `src/main/` - dummy main place with its own synced service folders (`ReplicatedStorage`, `ServerScriptService`, `StarterPlayer/StarterPlayerScripts`) and `Bootstrap.server.luau`.
-- `src/maps/arena/` — dummy map place with its own service folders (`ReplicatedStorage`, `StarterPlayer/StarterPlayerScripts`).
+- `src/main/` - dummy main place with its own synced source folders (`ReplicatedStorage`, `ServerScriptService`, `StarterPlayerScripts` mapped to Studio's `StarterPlayer/StarterPlayerScripts`) and `Bootstrap.server.luau`.
+- `src/maps/arena/` - dummy map place with its own source folders (`ReplicatedStorage`, `StarterPlayerScripts` mapped to Studio's `StarterPlayer/StarterPlayerScripts`).
 - Generated directory junctions (Windows) or symlinks (POSIX) inside place folders point into `src/shared/`. They are created by `lune run links` and ignored by Git; do not edit them as independent files.
 
 Each `places.json` entry has:

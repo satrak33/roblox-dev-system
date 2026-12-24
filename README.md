@@ -71,7 +71,7 @@ Change the package name in `wally.toml` for your game. Keep `wally.lock` in Git;
 ### `🛠️┃Connect a Place`
 
 1. Run `lune run setup` (or at least `lune run links`) before opening Studio. Generated links point from each place folder into `src/shared/`.
-2. Open a place in Roblox Studio and mirror that place's `sync` entries from `places.json`. For example, `main` maps `src/main/ReplicatedStorage` to `ReplicatedStorage`, `src/main/ServerScriptService` to `ServerScriptService`, and `src/main/StarterPlayer/StarterPlayerScripts` to `StarterPlayer/StarterPlayerScripts`.
+2. Open a place in Roblox Studio and mirror that place's `sync` entries from `places.json`. For example, `main` maps `src/main/ReplicatedStorage` to `ReplicatedStorage`, `src/main/ServerScriptService` to `ServerScriptService`, and `src/main/StarterPlayerScripts` to `StarterPlayer/StarterPlayerScripts`.
 3. Shared folders inside a mapped service are junctions/symlinks to canonical files in `src/shared/`; Studio Script Sync sees ordinary folders there.
 4. Save the place, run Play, and inspect Script Analysis and Output. Script Sync is bidirectional; review conflicts when switching branches or reopening Studio.
 
