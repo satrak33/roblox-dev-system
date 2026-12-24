@@ -65,18 +65,6 @@ lune run check
 
 Change the package name in `wally.toml` for your game. Keep `wally.lock` in Git; `Packages/` and the downloaded type definitions are generated locally. Run setup again after changing dependencies. The template tracks placeholder files to preserve the starting directories; setup also recreates `src/` if needed.
 
-### First-run Initialization
-
-The template leaves project-specific choices blank: model/agent roles, image and icon generators, credentials and access permissions. After setup, open the repository in BB before the first project task. The agent checks [docs/INITIALIZATION.md](docs/INITIALIZATION.md) and runs a short interview through BB's question interface for:
-
-- providers, models and reasoning levels for each agent role and for image/icon generation, recorded in `.bb/MODELS.md`;
-- which MCP servers and permissions are actually available (Studio MCP, Plane and any optional services);
-- whether localization or Open Cloud keys are needed, configured locally in `.env` without sharing secrets in chat;
-- Plane documentation links for `docs/PLANE_PAGES.md`;
-- the project name, package name and place/Script Sync mappings.
-
-Until these are answered, the agent asks instead of guessing a model, key or permission.
-
 <a id="studio-sync"></a>
 ## `🔄` Studio Sync [🔼](#top)
 
@@ -106,7 +94,7 @@ React Lua and ReactRoblox are pinned as the chosen GUI framework in `wally.toml`
 <a id="game-documentation"></a>
 ## `📚` Game Documentation [🔼](#top)
 
-Keep the game's design, roadmap, feature briefs and game decisions in shared Plane pages. Create the pages in your Plane project, give collaborators access, and enter their links in [the page index](docs/PLANE_PAGES.md). Configure a Plane connection for the agent in BB; see [Plane's MCP documentation](https://developers.plane.so/dev-tools/mcp-server) and your installed BB version's connection instructions. The template does not configure or verify that connection. Keep credentials out of the repository. During [first-run initialization](docs/INITIALIZATION.md), the agent asks for these links and checks read access.
+Keep the game's design, roadmap, feature briefs and game decisions in shared Plane pages. Create the pages in your Plane project, give collaborators access, and enter their links in [the page index](docs/PLANE_PAGES.md). Configure a Plane connection for the agent in BB; see [Plane's MCP documentation](https://developers.plane.so/dev-tools/mcp-server) and your installed BB version's connection instructions. The template does not configure or verify that connection. Keep credentials out of the repository.
 
 The agent reads the relevant current pages before work and records agreed updates in Plane. It reports unavailable pages, failed updates or possible conflicts. Local `docs/` contains technical architecture, project structure, Studio mappings, technical decisions and agent instructions. The page index contains links only: neither it nor local technical documents automatically syncs with Plane or between computers. Share updates to these local files separately if both collaborators need them. No automatic file synchronization is included.
 
@@ -126,25 +114,22 @@ If several places are open in Studio, add `--place-id PLACE_ID`. The script look
 
 ### `💬┃From Idea to Checked Change`
 
-1. Describe the task. Except for trivial edits, the agent uses [grill-me](.bb/skills/grill-me/SKILL.md) to clarify open choices, without repeating settled answers.
-2. The agent writes a short plan and implements the authorized work.
-3. The agent verifies the result with checks appropriate to the change and reports the outcome and limitations. A separate reviewer or worker can help when useful.
+For non-trivial tasks the default is the [reviewed-plan workflow](docs/AGENT_WORKFLOW.md): the main agent studies the request and writes a plan, a fresh reviewer agent returns at most five critical gaps, the main agent revises the plan, and the user approves it before implementation. After approval the main agent writes the contracts, starts separate tester and coder threads in parallel, then verifies, integrates and reports the result. Small, low-risk edits can skip the reviewer and worker threads.
 
-See [Agent Workflow](docs/AGENT_WORKFLOW.md) for child-chat setup, workspace safety, and worktree guidance.
+See [Agent Workflow](docs/AGENT_WORKFLOW.md) for the full process, briefs, check rules and workspace guidance.
 
 <a id="bb-setup"></a>
 ## `🫧` BB Setup [🔼](#top)
 
 1. Add this repository as a local project in BB and open a new chat with a suitable provider. BB reads project instructions from `.bb/AGENTS.md`.
-2. On a fresh project, let the agent run [first-run initialization](docs/INITIALIZATION.md) before the first task. It asks for the role models and image/icon generators, checks MCP access and permissions, and records the answers in `.bb/MODELS.md` and the project docs.
-3. Describe the task in the project chat and resolve any open choices.
-4. Review the implementation and verification results in that chat.
+2. Describe the task in the project chat and resolve any open choices.
+3. Review the implementation and verification results in that chat.
 
-BB project skills are in `.bb/skills/`, including [in-game UI icons](.bb/skills/roblox-icon/SKILL.md), [localization](.bb/skills/roblox-localization/SKILL.md) and the [orchestrator](.bb/skills/orchestrator/SKILL.md). [Model and generator preferences](.bb/MODELS.md) are chosen during first-run initialization; the template itself does not prescribe models or agents. Child chats are optional.
+BB project skills are in `.bb/skills/`, including [setup](.bb/skills/setup/SKILL.md), [in-game UI icons](.bb/skills/roblox-icon/SKILL.md), [localization](.bb/skills/roblox-localization/SKILL.md) and [grill-me](.bb/skills/grill-me/SKILL.md). See [model and generator preferences](.bb/MODELS.md). Child chats are optional.
 
 ### Open Cloud keys
 
-For a new checkout, copy [.env.example](.env.example) to `.env` at the repository root if it does not exist. Fill in the needed fields locally, one `NAME=value` per line. Keep unused fields empty. Never share keys in chat, commit them or put them in Studio scripts. First-run initialization asks which keys (if any) are needed.
+For a new checkout, copy [.env.example](.env.example) to `.env` at the repository root if it does not exist. Fill in the needed fields locally, one `NAME=value` per line. Keep unused fields empty. Never share keys in chat, commit them or put them in Studio scripts.
 
 - Set `ROBLOX_UNIVERSE_ID` to the experience's Universe ID from Creator Dashboard.
 - For [localization](.bb/skills/roblox-localization/SKILL.md), set `ROBLOX_LOCALIZATION_TABLE_ID` and `ROBLOX_LOCALIZATION_API_KEY` as needed. Use `ROBLOX_LEGACY_UNIVERSE_MANAGE_API_KEY` for a separate key with `legacy-universe:manage` only where the [endpoint requires it](https://create.roblox.com/docs/cloud/reference/scopes).

@@ -5,7 +5,7 @@ description: Generate or edit icons for a Roblox game's interface.
 
 # Roblox icons
 
-Create or edit the requested icon using the image or icon generator agent/tool chosen by the user during first-run initialization (see `.bb/MODELS.md` and `docs/INITIALIZATION.md`). If none is configured or available, ask the user before generating; do not assume a provider, agent or model. Follow the user's reference and the game's existing visual style, proportions, and color palette when provided.
+Create or edit the requested icon using the in-game icon generator agent or tool configured in `.bb/MODELS.md`. Follow the user's reference and the game's existing visual style, proportions, and color palette when provided.
 
 When generating multiple icons, prefer generating them together as an atlas where practical, with consistent sizing and enough separation to extract individual icons if needed.
 
