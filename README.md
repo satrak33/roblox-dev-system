@@ -114,7 +114,7 @@ If several places are open in Studio, add `--place-id PLACE_ID`. The script look
 
 ### `💬┃From Idea to Checked Change`
 
-For non-trivial tasks the default is the [reviewed-plan workflow](docs/AGENT_WORKFLOW.md): the main agent studies the request and writes a plan, a fresh reviewer agent returns at most five critical gaps, the main agent revises the plan, and the user approves it before implementation. After approval the main agent writes the contracts, starts separate tester and coder threads in parallel, then verifies, integrates and reports the result. Small, low-risk edits can skip the reviewer and worker threads.
+For non-trivial tasks the default is the [reviewed-plan workflow](docs/AGENT_WORKFLOW.md): the main agent studies the request and writes a plan, a fresh reviewer agent returns at most five critical gaps, the main agent revises the plan, and the user approves it before implementation. After approval the main agent writes the contracts, implements the change and starts a separate tester thread for tests, then verifies, integrates and reports the result. Small, low-risk edits can skip the reviewer and tester threads.
 
 See [Agent Workflow](docs/AGENT_WORKFLOW.md) for the full process, briefs, check rules and workspace guidance.
 

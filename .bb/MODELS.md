@@ -7,7 +7,6 @@ Default child chat model:
 | Role | Provider | Model | Reasoning |
 | --- | --- | --- | --- |
 | Plan reviewer | | | |
-| Coder | | | |
 | Tester | | | |
 | Translation worker | | | |
 

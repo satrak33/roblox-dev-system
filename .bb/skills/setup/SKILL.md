@@ -22,7 +22,6 @@ Ask for each blank slot:
 
 - default child chat model (provider, model and reasoning level if relevant);
 - plan reviewer role (provider, model and reasoning level);
-- coder role (provider, model and reasoning level);
 - tester role (provider, model and reasoning level);
 - translation worker role (provider, model and reasoning level);
 - image generation agent/tool;
