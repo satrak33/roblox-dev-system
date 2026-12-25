@@ -9,7 +9,7 @@ Run this during initial project setup (or when the user wants to change these ch
 
 ## 1. Inspect first
 
-- Read `.bb/MODELS.md`, `.env.example`, `docs/PLANE_PAGES.md`, `places.json` and `wally.toml`; check whether `.env` exists without printing its values.
+- Read `.bb/MODELS.md`, `.env.example`, `docs/PLANE_PAGES.md`, `places.json` and `wally.toml`; check whether `.env` exists without printing its values, and read `.bb/local/lihfolk-vault/settings.json` if present.
 - List available providers and models with `bb provider list` and `bb provider models <provider>`. Check which MCP servers and tools are connected (for example through the MCP gateway or the current tool list).
 
 ## 2. Ask questions one at a time
@@ -44,13 +44,25 @@ Ask which optional integrations the project uses and check actual access rather 
 - **Plane:** whether the project or workspace and its pages are reachable. Ask for links or IDs for Game design, Roadmap, Game decisions and Feature briefs and fill `docs/PLANE_PAGES.md` when provided. Verify read access and report missing pages or connections; do not invent page contents.
 - **Other MCP servers or key-backed services:** check each integration the project expects and report missing tools or permissions.
 
+### LihFolk Vault
+
+Ask where the main LihFolk Vault V2 files live: a local folder, a Git repository URL, a ZIP URL, or skip. Verify the source contains `INDEX_SLIM.md` (accept either the notes folder itself or a parent containing `LihFolk Vault V2/INDEX_SLIM.md`).
+
+- Local path: write it to `repositoryPath` in `.bb/local/lihfolk-vault/settings.json` (create the Git-ignored directory if needed). If the user has `LihFolk Asset Pack` with `INDEX.md`, write its directory to `assetPackPath` too.
+- Git URL: ask before cloning the pinned v2.5.0 release into `.bb/local/lihfolk-vault/repo`; never clone without confirmation.
+- ZIP URL or local ZIP: write `zipUrl` or `zipPath` in the same settings file.
+- Not wanted or unavailable: leave the settings blank and report it; do not block other work.
+
+Check whether `py -3` (Windows), `python3`/`python` or `rg` is available for vault search, run a sample lookup to verify it works, and report whether the vault is configured.
+
 ### Project identity and optional tools
 
 - Confirm the game or experience name, the `wally.toml` package name and the `places.json` places and Script Sync mappings. Replace the `main` and `maps/arena` examples only if the user wants.
-- Ask whether optional tools such as LihFolk Vault, the design canvas or RoClicks analytics are wanted.
+- Ask whether other optional tools such as the design canvas or RoClicks analytics are wanted.
 
 ## 3. Record and verify
 
 - Edit `.bb/MODELS.md` and `docs/PLANE_PAGES.md` with the answers received. Leave unanswered slots blank and report what was not filled to the user in chat.
+- Write `.bb/local/lihfolk-vault/settings.json` when a vault path or link was provided, validate `INDEX_SLIM.md`, and confirm a sample lookup or `rg` fallback works.
 - Confirm `rokit install`, `lune run setup` and `lune run check` status if not already verified.
 - Report what was filled, what was left blank or unavailable, and any missing MCP access. Keep secrets out of the report.

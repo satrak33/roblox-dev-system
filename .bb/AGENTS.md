@@ -1,6 +1,6 @@
 # BB project instructions
 
-For Roblox research where practical examples, failure modes or implementation tradeoffs would help, use the [LihFolk Vault skill](skills/lihfolk-vault/SKILL.md). Use its asset pack workflow when the user asks for LihFolk assets or to install the full package. Use Creator Docs for current platform facts and follow the project's decisions and Studio mappings.
+For any non-trivial Roblox task, proactively consult the [LihFolk Vault skill](skills/lihfolk-vault/SKILL.md) before planning or implementing: run a targeted lookup, read the matching note TL;DR and relevant sections, use its checklists and common mistakes, and record the note titles used in the plan and report. Skip the lookup only for routine local edits or when the vault is unavailable. Use its asset pack workflow when the user asks for LihFolk assets or to install the full package. On conflict, priority is current Creator Docs and Studio behavior, then project docs, decisions and Plane, then LihFolk Vault; use Creator Docs for current platform facts and follow the project's decisions and Studio mappings.
 
 Read docs/AGENT_WORKFLOW.md and .bb/MODELS.md before working. Project skills are maintained in .bb/skills. When spawning BB children, apply the role choices in `.bb/MODELS.md` explicitly.
 
