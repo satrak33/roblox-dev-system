@@ -114,7 +114,7 @@ If several places are open in Studio, add `--place-id PLACE_ID`. The script look
 
 ### `💬┃From Idea to Checked Change`
 
-For non-trivial tasks the default is the [reviewed-plan workflow](docs/AGENT_WORKFLOW.md): the main agent studies the request and writes a plan, a fresh reviewer agent returns at most five critical gaps, the main agent revises the plan, and the user approves it before implementation. After approval the main agent writes the contracts, implements the change and starts a separate tester thread for tests, then verifies, integrates and reports the result. Small, low-risk edits can skip the reviewer and tester threads.
+For non-trivial tasks the default is the [reviewed-plan workflow](docs/AGENT_WORKFLOW.md): the main agent studies the request and writes a plan, a fresh reviewer agent returns at most five critical gaps, the main agent revises the plan, and the user approves it before implementation. After approval the main agent writes the contracts, implements the change and starts a separate tester thread for tests; on attack-surface changes a fresh Attacker thread then performs a read-only red-team review for exploitable vulnerabilities, and Critical/High findings block the commit until fixed and rechecked. The main agent verifies, integrates and reports the result. Small, low-risk edits can skip the reviewer and tester threads.
 
 See [Agent Workflow](docs/AGENT_WORKFLOW.md) for the full process, briefs, check rules and workspace guidance.
 
@@ -125,7 +125,7 @@ See [Agent Workflow](docs/AGENT_WORKFLOW.md) for the full process, briefs, check
 2. Describe the task in the project chat and resolve any open choices.
 3. Review the implementation and verification results in that chat.
 
-BB project skills are in `.bb/skills/`, including [setup](.bb/skills/setup/SKILL.md), [in-game UI icons](.bb/skills/roblox-icon/SKILL.md), [localization](.bb/skills/roblox-localization/SKILL.md) and [grill-me](.bb/skills/grill-me/SKILL.md). See [model and generator preferences](.bb/MODELS.md). Child chats are optional.
+BB project skills are in `.bb/skills/`, including [setup](.bb/skills/setup/SKILL.md), [in-game UI icons](.bb/skills/roblox-icon/SKILL.md), [localization](.bb/skills/roblox-localization/SKILL.md), [attacker](.bb/skills/attacker/SKILL.md) and [grill-me](.bb/skills/grill-me/SKILL.md). See [model and generator preferences](.bb/MODELS.md). Child chats are optional.
 
 ### Open Cloud keys
 

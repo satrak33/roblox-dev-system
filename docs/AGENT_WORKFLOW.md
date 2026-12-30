@@ -14,8 +14,11 @@ Use this workflow for every non-trivial task: features, behavior changes, multi-
    - **Tester** writes tests from the approved contract, not from the main agent's implementation. It owns `tests/` only, must not edit `src/`, and must not weaken assertions to make a failing test pass. If the contract is contradictory or unclear, it reports that instead of guessing.
    - The tester does not commit, push or publish. Give it a focused brief and the limits below.
    - Spawn additional testers only when the plan has independent subtasks with non-overlapping test files (at most three in parallel).
-6. **Verify and integrate.** The main agent reads the diff, runs `lune run check` and the new tests, and compares both sides against the contract. Fix code failures itself and send test failures to the tester thread that is wrong. After two failed fix rounds on the same problem, take it over or ask the user. Never weaken a test to make it pass. Then integrate the changes, run checks again if needed, and commit the task's changes locally. Merge or push only with the user's authorization.
-7. **Report.** State what changed, which checks passed, failed, were skipped or unavailable, what remains untested, the review gaps and how they were resolved. List the LihFolk Vault notes used (if any) and note when the vault was unavailable or the lookup returned nothing.
+6. **Verify.** The main agent reads the diff, runs `lune run check` and the new tests, and compares both sides against the contract. Fix code failures itself and send test failures to the tester thread that is wrong. After two failed fix rounds on the same problem, take it over or ask the user. Never weaken a test to make it pass.
+7. **Attacker red-team review (attack surface only).** After checks and tests pass, if the change touches the attack surface — remotes/network or validation, server authority, player data/ProfileStore/DataStore, economy, purchases/receipts/odds, physics/movement/combat, client-server trust, or replicated secrets/admin config — spawn a fresh BB child thread using the Attacker role from [`.bb/MODELS.md`](../.bb/MODELS.md) in the same worktree. Give it the original request, the approved contract, changed files/diff, test and check results, and the LihFolk notes used. It follows [the Attacker skill](../.bb/skills/attacker/SKILL.md), is read-only (no repository edits, commits, pushes, saves or publishes), and returns ranked exploitable findings to the main agent. It may run Studio checks only under the playtest lock, only through in-memory `execute_luau` checks against the project's own handlers, and never against live data. Pure UI, docs, localization and trivial edits skip this step.
+8. **Resolve findings and recheck.** Confirmed **Critical/High** findings on the current task's attack surface block commit: the main agent fixes the code itself, reruns `lune run check` and the tests, and asks the same Attacker thread to recheck the fixes (at most two rounds). If a blocking finding remains after two rounds, take it over or ask the user. Medium/Low findings and accepted risks are recorded in the report; pre-existing/out-of-scope findings are reported separately and do not block the task. Never weaken a test to make the review pass.
+9. **Integrate and commit.** After checks and tests pass and no blocking Attacker finding remains (or the user explicitly accepts the risk), integrate the changes, run checks again if needed, and commit the task's changes locally. Merge or push only with the user's authorization.
+10. **Report.** State what changed, which checks passed, failed, were skipped or unavailable, what remains untested, the review gaps and how they were resolved, and the Attacker findings with their resolution (or that the task skipped Attacker review). List the LihFolk Vault notes used (if any) and note when the vault was unavailable or the lookup returned nothing.
 
 ## Briefs
 
@@ -53,9 +56,35 @@ Run stylua on the spec and run it with `lune run <spec>` if the module exists. I
 Reply with cases covered, the run result, unclear points and what Lune cannot test.
 ```
 
+### Attacker brief
+
+```text
+You are the Attacker, an independent red-team security reviewer for this task. Follow .bb/skills/attacker/SKILL.md. Read-only: do not edit repository files, commit, push, save or publish the place. Report exploitable vulnerabilities to the main agent; do not write exploit scripts or name exploit tools.
+
+Original request:
+<request>
+
+Approved contract:
+<path or inline contract>
+
+Changed files/diff:
+<paths and diff>
+
+Tests and checks already run:
+<commands and results>
+
+LihFolk notes used:
+<titles or "none">
+
+Attack surface in scope:
+<remotes/data/economy/physics/client-server trust/etc.>
+
+Find what a real Roblox exploiter could abuse in the current change, rank findings by severity, give concrete fixes, and list pre-existing/out-of-scope issues separately. Use Studio only under the playtest lock and only through in-memory execute_luau checks against the project's own handlers, never live data. Reply with checks performed, ranked findings (severity, confidence, file/line, boundary, scenario, impact, fix, verification), top fixes, pre-existing findings, and anything unverified.
+```
+
 ## Studio playtest lock
 
-Only one agent may use Studio or playtest the game at a time, because Script Sync connects one worktree to the Studio folders. This applies to the main agent's Studio checks and any worker using Studio. Testers do not use Studio.
+Only one agent may use Studio or playtest the game at a time, because Script Sync connects one worktree to the Studio folders. This applies to the main agent's Studio checks, the Attacker's in-memory Studio checks and any worker using Studio. Testers do not use Studio.
 
 The lock file is shared by every worktree at `$(git rev-parse --git-common-dir)/playtest.lock`. Before using Studio, create it with an exclusive create that fails if the file already exists, for example `set -o noclobber` in bash. Write:
 

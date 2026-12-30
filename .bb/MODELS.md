@@ -8,6 +8,7 @@ Default child chat model:
 | --- | --- | --- | --- |
 | Plan reviewer | | | |
 | Tester | | | |
+| Attacker | | | |
 | Translation worker | | | |
 
 ## Image and icon generation
